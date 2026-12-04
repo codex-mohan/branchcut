@@ -1519,11 +1519,15 @@ html > body[data-scroll-locked] {
   font-size: .88em;
 }
 
-#nd-docs-layout #nd-page pre {
+#nd-docs-layout #nd-page :is(figure.shiki, pre:not(figure.shiki pre)) {
   border: 1px solid var(--color-fd-border);
   border-radius: 0;
-  background: #030605;
+  background: var(--color-fd-card);
   box-shadow: none;
+}
+
+.dark #nd-docs-layout #nd-page :is(figure.shiki, pre:not(figure.shiki pre)) {
+  background: #030605;
 }
 
 #nd-docs-layout #nd-page pre code {
