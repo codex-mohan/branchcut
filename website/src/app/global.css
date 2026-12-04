@@ -13,6 +13,8 @@
   --branchcut-green: #087a52;
   --branchcut-green-soft: #0aa36c;
   --branchcut-amber: #ad6c05;
+  --bc-canvas: #080b09;
+  --bc-line: #2a362f;
   --color-fd-background: #f3f8f5;
   --color-fd-foreground: #102a23;
   --color-fd-primary: #087a52;
@@ -50,6 +52,40 @@
 
 html {
   font-family: Inter, "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+
+@media (forced-colors: none) {
+  html {
+    --branchcut-scroll-track: var(--branchcut-bg);
+    --branchcut-scroll-thumb: color-mix(in srgb, var(--branchcut-muted) 65%, var(--branchcut-scroll-track));
+  }
+
+  html:has(.bc-home-shell) {
+    --branchcut-scroll-track: var(--bc-canvas);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar { width: 10px; height: 10px; }
+    html::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-corner {
+      border-radius: 0;
+      background: var(--branchcut-scroll-track);
+    }
+    html::-webkit-scrollbar-thumb {
+      border: 1px solid var(--branchcut-muted);
+      border-radius: 0;
+      background: var(--branchcut-scroll-thumb);
+    }
+    html::-webkit-scrollbar-thumb:hover {
+      border-color: var(--branchcut-green);
+      background: color-mix(in srgb, var(--branchcut-green) 65%, var(--branchcut-scroll-track));
+    }
+    html::-webkit-scrollbar-button { display: none; }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--branchcut-scroll-thumb) var(--branchcut-scroll-track); }
+  }
 }
 
 body {
@@ -816,9 +852,9 @@ html > body[data-scroll-locked] {
 
 /* Branchcut campaign page — dark-first filesystem diagnostic desk. */
 .bc-home-shell {
-  --bc-canvas:#080b09; --bc-surface:#101512; --bc-terminal:#030605;
+  --bc-surface:#101512; --bc-terminal:#030605;
   --bc-ink:#f7fff9; --bc-muted:#a6b8ad; --bc-faint:#718278;
-  --bc-line:#2a362f; --bc-line-strong:#3c4c42;
+  --bc-line-strong:#3c4c42;
   --bc-mint:#57ef97; --bc-mint-soft:#9cffc2; --bc-lime:#c9ff55;
   --bc-cyan:#61d9ff; --bc-amber:#ffb32d; --bc-danger:#ff6978;
   background:var(--bc-canvas); color:var(--bc-ink);
@@ -895,6 +931,9 @@ html > body[data-scroll-locked] {
   width:min(100%,1380px); margin-inline:auto; overflow:clip; border-inline:1px solid var(--bc-line);
   background:linear-gradient(90deg,transparent calc(50% - .5px),rgb(87 239 151/.045) 50%,transparent calc(50% + .5px)),var(--bc-canvas);
 }
+@media (max-width: 1400px) {
+  .bc-landing { border-inline: 0; }
+}
 .bc-hero { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(390px,.9fr); min-height:760px; border-bottom:1px solid var(--bc-line); }
 .bc-hero::before { position:absolute; inset:0; z-index:0; content:""; pointer-events:none; opacity:.17; background:linear-gradient(var(--bc-line) 1px,transparent 1px),linear-gradient(90deg,var(--bc-line) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(130deg,black,transparent 72%); }
 .bc-hero-copy,.bc-install-stage { position:relative; z-index:1; }
@@ -921,13 +960,15 @@ html > body[data-scroll-locked] {
 .bc-window-controls i:nth-child(3),.bc-window-dots i:nth-child(3) { background:var(--bc-mint); }
 .bc-install-box { padding:clamp(1.4rem,2.5vw,2rem); }
 .bc-install-tabs,.bc-feature-tabs { display:grid; border:1px solid var(--bc-line); }
-.bc-install-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.bc-install-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .bc-install-tabs button,.bc-feature-tabs button { border:0; border-right:1px solid var(--bc-line); background:transparent; color:var(--bc-muted); cursor:pointer; font-size:.72rem; font-weight:620; transition:color .14s ease,background-color .14s ease; }
-.bc-install-tabs button:last-child,.bc-feature-tabs button:last-child { border-right:0; }
+.bc-install-tabs button:nth-child(2n),.bc-feature-tabs button:last-child { border-right:0; }
+.bc-install-tabs button:nth-child(-n+2) { border-bottom:1px solid var(--bc-line); }
 .bc-install-tabs button { min-height:42px; }
 .bc-install-tabs button:hover,.bc-feature-tabs button:hover { color:var(--bc-ink); background:rgb(87 239 151/.05); }
 .bc-install-tabs button.active,.bc-feature-tabs button.active { color:var(--bc-terminal); background:var(--bc-mint); }
-.bc-install-command { display:grid; grid-template-columns:auto minmax(0,1fr) 30px; align-items:center; gap:10px; min-height:68px; margin-top:12px; border:1px solid var(--bc-line); padding:10px 10px 10px 14px; background:#09100c; }
+.bc-install-tabs + :is(.bc-install-command,.bc-primary-action) { margin-top:12px; }
+.bc-install-command { display:grid; grid-template-columns:auto minmax(0,1fr) 30px; align-items:center; gap:10px; min-height:68px; border:1px solid var(--bc-line); padding:10px 10px 10px 14px; background:#09100c; }
 .bc-install-command>span { color:var(--bc-mint); font-family:var(--font-branchcut-mono),monospace; font-size:.85rem; }
 .bc-install-command code { min-width:0; overflow-wrap:anywhere; color:var(--bc-mint-soft); font-family:var(--font-branchcut-mono),monospace; font-size:.72rem; line-height:1.55; }
 .bc-install-command button,.bc-console-bar button,.bc-command-row button { display:inline-grid; width:30px; height:30px; place-items:center; border:1px solid var(--bc-line); padding:0; color:var(--bc-muted); background:transparent; cursor:pointer; }
@@ -1117,7 +1158,7 @@ html > body[data-scroll-locked] {
   .bc-close{grid-template-columns:68px minmax(0,1fr)}.bc-close-actions{grid-column:2;justify-content:flex-start}
 }
 @media (max-width:760px){
-  .bc-landing{border-inline:0}.bc-hero-copy{min-height:510px;padding:5rem 1.25rem 4rem}.bc-hero h1{max-width:8ch;font-size:clamp(3.55rem,17vw,5.1rem)}.bc-hero-copy>p{margin-top:1.4rem;font-size:.92rem}.bc-install-stage{padding:1.25rem}
+  .bc-hero-copy{min-height:510px;padding:5rem 1.25rem 4rem}.bc-hero h1{max-width:8ch;font-size:clamp(3.55rem,17vw,5.1rem)}.bc-hero-copy>p{margin-top:1.4rem;font-size:.92rem}.bc-install-stage{padding:1.25rem}
   .bc-install-window-bar{grid-template-columns:auto 1fr}.bc-install-window-bar>span:nth-child(2){justify-self:end}.bc-install-window-bar b{display:none}.bc-install-box{padding:1rem}.bc-install-command{grid-template-columns:auto minmax(0,1fr) 30px;padding-left:11px}.bc-install-command code{font-size:.61rem}.bc-install-facts{grid-template-columns:1fr}.bc-install-facts span{border-right:0;border-bottom:1px solid var(--bc-line)}.bc-install-facts span:last-child{border-bottom:0}
   .bc-performance-heading,.bc-feature-heading,.bc-boundary-intro{grid-template-columns:1fr;gap:1.4rem;padding:4.5rem 1.25rem 3rem}.bc-performance-heading h2,.bc-feature-heading h2,.bc-boundary-intro h2{font-size:clamp(2.7rem,13vw,4.2rem)}
   .bc-summary-grid{grid-template-columns:1fr}.bc-summary-card,.bc-summary-card:nth-child(2){border-right:0;border-bottom:1px solid var(--bc-line)}.bc-summary-card:last-child{border-bottom:0}.bc-summary-value{font-size:4.3rem}
@@ -1353,6 +1394,33 @@ html > body[data-scroll-locked] {
   margin-top:2px;
 }
 /* Documentation system: longer-form reading, clearer hierarchy, and brand-native surfaces. */
+:is(#nd-docs-layout, body:has(#nd-docs-layout) #fd-search-dialog-content),
+:is(#nd-docs-layout, body:has(#nd-docs-layout) #fd-search-dialog-content) :where([class*='rounded']) {
+  border-radius: 0;
+}
+
+.dark :is(#nd-docs-layout, body:has(#nd-docs-layout) #fd-search-dialog-content) {
+  --color-fd-border: var(--bc-line);
+}
+
+#nd-docs-layout :where([data-search], [data-search-full], #nd-subnav button, .shiki button) {
+  border: 1px solid var(--color-fd-border);
+}
+
+#nd-docs-layout :where([data-search], [data-search-full], #nd-subnav button, .shiki button):hover {
+  border-color: var(--color-fd-primary);
+}
+
+#nd-docs-layout [role='tab'] {
+  border-inline-end: 1px solid var(--color-fd-border);
+  padding-inline: .75rem;
+}
+
+#nd-docs-layout [role='tab'][aria-selected='true'] {
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+
 #nd-docs-layout {
   background:
     linear-gradient(90deg, transparent calc(50% - .5px), rgb(61 220 151 / .025) 50%, transparent calc(50% + .5px)),
@@ -1444,6 +1512,7 @@ html > body[data-scroll-locked] {
 
 #nd-docs-layout #nd-page :not(pre) > code {
   border: 1px solid rgb(61 220 151 / .16);
+  border-radius: 0;
   padding: .12em .35em;
   color: #b6ffd3;
   background: rgb(61 220 151 / .07);

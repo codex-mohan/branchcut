@@ -51,7 +51,7 @@ None. `--exec` and `--exec-batch` parse an argv template and call a process dire
 
 ## Why can a no-match query succeed?
 
-No matches is a valid completed selection and exits `0`. Invalid input and enforced filesystem or child-command failures exit `2`.
+An ordinary filename query with no matches exits `0`. `branchcut grep` and quiet filename queries exit `1` when they find no result. Invalid input and enforced filesystem or child-command failures exit `2`. See [exit behavior](../reference/exit-behavior.md).
 
 ## Is Windows, Linux, and macOS supported equally?
 

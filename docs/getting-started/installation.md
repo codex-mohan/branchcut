@@ -54,7 +54,7 @@ Branchcut uses Rust edition 2024. Development and release gates have been exerci
 
 If `cargo` is not recognized after installing Rust, restart the terminal before changing `PATH` manually.
 
-## Recommended: install with the repository script
+## Build from source with the repository script
 
 These commands start from any directory and point directly to the checked-in installer. Rust is installed only when Cargo is unavailable. Each script installs Branchcut into the active Cargo root and verifies the resulting executable.
 
@@ -221,7 +221,7 @@ PowerShell example:
 branchcut --cwd C:\path\to\project --glob "**/*.rs" --first
 ```
 
-The version command should print `branchcut 0.3.0`. The final command should print at most one matching Rust path and exit successfully.
+The version command prints the installed version, for example `branchcut 0.4.0` for the v0.4.0 archive. The final command should print at most one matching Rust path and exit successfully.
 
 ## Upgrade
 

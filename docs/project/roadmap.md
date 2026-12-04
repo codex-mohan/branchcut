@@ -22,7 +22,7 @@ The [feature reference](../reference/feature-status.md) covers the published CLI
 | Parallel traversal | Implemented | Bounded workers, streaming coordinator, sequential compatibility fallback |
 | Performance work | Measured on Windows | Raw results and losses retained; broader platforms remain separate evidence |
 | Cross-platform confidence | Native CI passes | [Windows, Linux and Intel macOS](https://github.com/codex-mohan/branchcut/actions/runs/44349839187); release artifact builds remain separate gates |
-| Release artifacts and packaging | v0.3.0 release work | Four target archives with SHA-256 checksums, with regex included in the default CLI. Publication and platform checks are release gates. |
+| Release artifacts and packaging | [v0.4.0 published](https://github.com/codex-mohan/branchcut/releases/tag/v0.4.0) | Four target archives with SHA-256 checksums and regex in the default CLI |
 
 ## Completed foundations
 
@@ -43,7 +43,7 @@ The active phase is release quality and onboarding:
 - expand public-repository and cross-platform benchmark evidence;
 - keep tutorials and installation paths synchronized with tested behavior.
 
-## v0.3.0 content search and regex
+## Content search and regex in v0.4.0
 
 `branchcut grep PATTERN [PATH...]` searches selected regular files with any/all/none selection, word/line bounds, inversion, context, case modes, encoding detection, stdin/path-list inputs, bounded workers, and exact limits. Results include text, JSONL, JSON, CSV, TSV, templates, match spans with pattern IDs, explanations, and summaries. The default CLI includes filename/path regex and line-oriented content regex.
 
