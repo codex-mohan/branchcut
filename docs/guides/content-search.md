@@ -4,7 +4,7 @@ description: Search selected files with explicit patterns, encodings, inputs, an
 icon: Search
 ---
 
-`branchcut grep PATTERN [PATH...]` searches file contents. `branchcut find PATTERN [PATH...]` searches names, with `--full-path` selecting root-relative paths. Globs, ignores, exclusions, type, extension, size, and time filters narrow selected files before content scanning. Paths default to the current directory.
+`branchcut grep PATTERN [PATH...]` searches file contents. `branchcut find PATTERN [PATH...]` searches names, with `--full-path` selecting root-relative paths. Globs, ignores, exclusions, type, extension, size, and time filters narrow selected files before content scanning. Paths default to the current directory. With content search, `--why PATH` explains file eligibility without reading the contents.
 
 ```sh
 branchcut grep TODO src/ --glob '**/*.rs' -C 2
@@ -23,9 +23,9 @@ branchcut grep -f patterns.txt logs/
 branchcut grep timeout application.log -c
 ```
 
-`find` treats its pattern literally by default, including glob punctuation. Add `--glob` as a separate filter. An empty `find` pattern selects every name, for example `branchcut find '' src/ --glob '**/*.rs'`.
+`find` treats its pattern literally by default, including glob punctuation. Add `--glob` as a separate filter. With a leading `--glob`, all positional arguments are roots: `branchcut find --glob '**/*.rs' src/`. To combine a name and a glob, put the name first: `branchcut find config --glob '**/*.toml' src/`.
 
-Bare `branchcut grep` and `branchcut find` preserve the original one-word filename shortcut. To search for those words alongside other literal terms, use `branchcut -- grep find`. Command-specific help is available with `branchcut grep --help` and `branchcut find --help`.
+Bare `branchcut grep` and `branchcut find` show command-specific help. Use `branchcut -- grep` or `branchcut -- find` for literal filename searches.
 
 ## Patterns and regex
 
@@ -33,24 +33,24 @@ The ordinary `branchcut` executable searches literal patterns. Use `grep -e PATT
 
 `--word-regexp` (`-w`) requires word boundaries and `--line-regexp` (`-x`) requires the entire line. These flags also work with literals. `-i` enables ASCII case-insensitive matching, `--smart-case` inspects content patterns for uppercase letters, and `--unicode` enables Unicode-aware matching where supported. Simple Unicode lowercase matching does not provide normalization or full case-fold expansions.
 
-The optional `branchcut-regex` executable adds Rust regex syntax. From a source checkout, install it with the following command.
+Use `-E` with the default build of Branchcut for Rust regex syntax. From a source checkout, explicitly select only the regex feature with the following command.
 
 ```sh
-cargo install --locked --path integrations/content-regex
+cargo install --locked --path . --no-default-features --features regex
 ```
 
 It uses its own Cargo manifest and lockfile with the `regex` dependency. The core library and ordinary CLI use the standard library.
 
 ```sh
-branchcut-regex find -E '^test_.*\.rs$'
-branchcut-regex find -E '^src/.+\.rs$' --full-path
-branchcut-regex grep -E 'TODO|FIXME' src/ --glob '**/*.rs'
-branchcut-regex grep -E 'ERROR [0-9]+' --glob '**/*.log'
+branchcut find -E '^test_.*\.rs$'
+branchcut find -E '^src/.+\.rs$' --full-path
+branchcut grep -E 'TODO|FIXME' src/ --glob '**/*.rs'
+branchcut grep -E 'ERROR [0-9]+' --glob '**/*.log'
 ```
 
-`branchcut-regex find -E PATTERN [PATH...]` matches the entry name. `--full-path` selects a slash-separated root-relative path. `branchcut-regex grep -E PATTERN [PATH...]` applies regex to file contents. `-F` (`--fixed-strings`) selects literals explicitly. Other filters combine with the selected name or content pattern. Use regex alternation to express several filename alternatives.
+`branchcut find -E PATTERN [PATH...]` matches the entry name. `--full-path` selects a slash-separated root-relative path. `branchcut grep -E PATTERN [PATH...]` applies regex to file contents. `-F` (`--fixed-strings`) selects literals explicitly. Other filters combine with the selected name or content pattern. Use regex alternation to express several filename alternatives.
 
-Content regexes run one line at a time. Anchors, groups, alternation, character classes, and repetitions follow Rust regex syntax. Results report full-expression spans with pattern IDs. Capture-group output, multiline content matching, replacement, PCRE lookaround, and backreferences are unsupported. Patterns that match zero bytes can select a line, while `--only-matching` emits only nonempty spans.
+Content regexes run one line at a time. Anchors, groups, alternation, character classes, and repetitions follow Rust regex syntax. Results report full-expression spans with pattern IDs, including overlapping matches at different start positions. Capture-group output, multiline content matching, replacement, PCRE lookaround, and backreferences are unsupported. Patterns that match zero bytes can select a line, while `--only-matching` emits only nonempty spans.
 
 ## Inputs
 
@@ -78,7 +78,7 @@ Unix NUL path lists preserve native filename bytes. Windows path lists must be v
 | `windows-1252` | Decode Windows-1252 to UTF-8. |
 | `raw`, `bytes` | Preserve all bytes, including a BOM. |
 
-Malformed UTF-16 produces replacement characters. Without a UTF-16 encoding, a NUL byte in the first 8 KiB identifies binary input and skips it. `--text` disables that binary skip. This probe is bounded and does not establish that the rest of a file is textual.
+Malformed UTF-16 produces replacement characters. Without a UTF-16 encoding, a NUL byte in the first 8 KiB identifies binary input and skips it. `--text` disables that binary skip. For live stdin, the probe uses the first available buffer, up to 8 KiB. A partial byte-order mark is completed before decoding. Later NUL bytes do not reclassify a stream.
 
 Line endings are removed from emitted text, including CRLF. Line numbers start at 1. Columns count decoded bytes starting at 1. `byte_offset` counts decoded stream bytes from 0, after BOM removal. These coordinates differ from original file byte offsets when decoding changes the input.
 

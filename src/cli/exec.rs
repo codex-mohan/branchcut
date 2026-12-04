@@ -210,12 +210,19 @@ pub(crate) fn parse_command_line(command: &str) -> Result<Vec<String>> {
     let mut quote = None;
     let mut escaped = false;
     let mut started = false;
-    for character in command.chars() {
+    let mut characters = command.chars().peekable();
+    while let Some(character) = characters.next() {
         if escaped {
             started = true;
             word.push(character);
             escaped = false;
-        } else if character == '\\' && quote != Some('\'') {
+        } else if character == '\\'
+            && quote != Some('\'')
+            && (!cfg!(windows)
+                || characters
+                    .peek()
+                    .is_some_and(|next| *next == '"' || quote.is_none() && next.is_whitespace()))
+        {
             escaped = true;
         } else if let Some(active) = quote {
             if character == active {
@@ -253,6 +260,15 @@ pub(crate) fn parse_command_line(command: &str) -> Result<Vec<String>> {
 #[cfg(test)]
 mod workflow_tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_templates_keep_native_separators() {
+        assert_eq!(
+            parse_command_line(r#""C:\Program Files\bin\tool.exe" \\server\share {}"#).unwrap(),
+            [r"C:\Program Files\bin\tool.exe", r"\\server\share", "{}"]
+        );
+    }
 
     #[test]
     fn command_parser_preserves_empty_quoted_arguments() {

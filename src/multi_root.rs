@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 /// deduplicated lexically. Symlink aliases remain distinct paths.
 #[derive(Clone, Debug)]
 pub struct MultiRootQuery {
-    plans: Vec<CompiledQuery>,
+    plan: CompiledQuery,
+    inputs: Vec<PathBuf>,
 }
 
 impl Query {
@@ -17,19 +18,7 @@ impl Query {
         I: IntoIterator<Item = P>,
         P: AsRef<Path>,
     {
-        let plans = roots
-            .into_iter()
-            .map(|root| {
-                let mut query = self.clone();
-                query.cwd = std::path::absolute(self.cwd.join(root))
-                    .map_err(|error| QueryError(error.to_string()))?;
-                query.compile()
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        if plans.is_empty() {
-            return Err(QueryError("at least one search root is required".into()));
-        }
-        Ok(MultiRootQuery { plans })
+        MultiRootQuery::rebase(&self.compile()?, roots)
     }
 }
 impl MultiRootQuery {
@@ -38,24 +27,31 @@ impl MultiRootQuery {
         I: IntoIterator<Item = P>,
         P: AsRef<Path>,
     {
-        let plans = roots
+        let inputs = roots
             .into_iter()
             .map(|root| {
-                let absolute = std::path::absolute(plan.query().cwd.join(root))
-                    .map_err(|error| QueryError(error.to_string()))?;
-                plan.for_input(absolute)
+                std::path::absolute(plan.query().cwd.join(root))
+                    .map_err(|error| QueryError(error.to_string()))
             })
             .collect::<Result<Vec<_>, _>>()?;
-        if plans.is_empty() {
+        if inputs.is_empty() {
             return Err(QueryError("at least one search root is required".into()));
         }
-        Ok(Self { plans })
+        let mut plan = plan.clone();
+        // User-specified rule files belong to the original query directory.
+        plan.ignore_files = plan
+            .ignore_files
+            .iter()
+            .map(std::path::absolute)
+            .collect::<io::Result<Vec<_>>>()
+            .map_err(|error| QueryError(error.to_string()))?;
+        Ok(Self { plan, inputs })
     }
     pub fn roots(&self) -> impl Iterator<Item = &Path> {
-        self.plans.iter().map(|plan| plan.query().cwd.as_path())
+        self.inputs.iter().map(PathBuf::as_path)
     }
     pub fn visit<V: Visitor>(&self, visitor: &mut V) -> io::Result<SearchReport> {
-        self.run(visitor, None)
+        self.run(visitor, None, |_, _| {})
     }
     pub fn visit_parallel<V: Visitor>(
         &self,
@@ -69,27 +65,46 @@ impl MultiRootQuery {
                 "threads must be between 1 and 64",
             ));
         }
-        self.run(visitor, Some((threads, strict)))
+        self.run(visitor, Some((threads, strict)), |_, _| {})
     }
-    fn run<V: Visitor>(
+    pub(crate) fn run<V: Visitor>(
         &self,
         visitor: &mut V,
         parallel: Option<(usize, bool)>,
+        mut begin_root: impl FnMut(&mut V, &CompiledQuery),
     ) -> io::Result<SearchReport> {
-        let mut seen = HashSet::new();
+        let mut seen = (self.inputs.len() > 1).then(HashSet::new);
         let mut stats = Stats::default();
         let mut completion = Completion::Complete;
-        for plan in &self.plans {
+        for input in &self.inputs {
+            if self.plan.cancelled() {
+                completion = Completion::Stopped;
+                break;
+            }
+            stats.metadata_calls += 1;
+            let plan = match self.plan.for_input(input.clone()) {
+                Ok(plan) => plan,
+                Err(error) => {
+                    if parallel.is_some_and(|(_, strict)| strict) {
+                        return Err(error);
+                    }
+                    visitor.error(input, &error)?;
+                    stats.errors += 1;
+                    completion = Completion::Incomplete;
+                    continue;
+                }
+            };
+            begin_root(visitor, &plan);
             let mut adapter = RootVisitor {
                 root: &plan.query().cwd,
                 visitor,
-                seen: &mut seen,
+                seen: seen.as_mut(),
             };
             let report = match parallel {
                 Some((threads, strict)) => plan.visit_parallel(threads, strict, &mut adapter)?,
                 None => plan.visit(&mut adapter)?,
             };
-            merge_stats(&mut stats, &report.stats);
+            stats.merge(report.stats);
             if report.completion == Completion::Stopped {
                 completion = Completion::Stopped;
                 break;
@@ -98,19 +113,25 @@ impl MultiRootQuery {
                 completion = Completion::Incomplete;
             }
         }
-        stats.matches = seen.len() as u64;
+        if let Some(seen) = seen {
+            stats.matches = seen.len() as u64;
+        }
         Ok(SearchReport { stats, completion })
     }
 }
 struct RootVisitor<'a, V> {
     root: &'a Path,
     visitor: &'a mut V,
-    seen: &'a mut HashSet<PathBuf>,
+    seen: Option<&'a mut HashSet<PathBuf>>,
 }
 impl<V: Visitor> Visitor for RootVisitor<'_, V> {
     fn matched(&mut self, relative: &Path) -> io::Result<ControlFlow<()>> {
         let absolute = self.root.join(relative);
-        if !self.seen.insert(absolute.clone()) {
+        if self
+            .seen
+            .as_mut()
+            .is_some_and(|seen| !seen.insert(absolute.clone()))
+        {
             return Ok(ControlFlow::Continue(()));
         }
         self.visitor.matched(&absolute)
@@ -118,18 +139,4 @@ impl<V: Visitor> Visitor for RootVisitor<'_, V> {
     fn error(&mut self, path: &Path, error: &io::Error) -> io::Result<()> {
         self.visitor.error(path, error)
     }
-}
-fn merge_stats(total: &mut Stats, next: &Stats) {
-    total.matches += next.matches;
-    total.dirs_seen += next.dirs_seen;
-    total.dirs_opened += next.dirs_opened;
-    total.dirs_pruned_positive += next.dirs_pruned_positive;
-    total.dirs_pruned_exclude += next.dirs_pruned_exclude;
-    total.dirs_pruned_ignore += next.dirs_pruned_ignore;
-    total.dirs_pruned_depth += next.dirs_pruned_depth;
-    total.dirs_pruned_policy += next.dirs_pruned_policy;
-    total.entries_seen += next.entries_seen;
-    total.candidate_files += next.candidate_files;
-    total.metadata_calls += next.metadata_calls;
-    total.errors += next.errors;
 }

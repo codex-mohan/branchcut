@@ -24,6 +24,8 @@ mod metadata;
 mod multi_root;
 mod path;
 mod pattern;
+mod predicate;
+pub use predicate::Predicate;
 mod query;
 mod stats;
 mod walk;

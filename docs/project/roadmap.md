@@ -17,10 +17,12 @@ The [feature reference](../reference/feature-status.md) covers the published CLI
 | Explain and why diagnostics | Implemented | Plan inspection and candidate-path explanation |
 | Machine output and commands | Implemented | JSON Lines, NUL output, absolute paths, shell-free execution, batching, preview, and completions |
 | Rust integrations | Implemented | Standalone path matcher, multi-root search, metadata-record visitors, and cooperative cancellation |
+| Python SDK | Implemented, Windows x64 verified | Local wheels expose the Rust engine through PyO3, with reusable queries and streaming iteration. Registry distribution and Linux/macOS validation are pending. |
+| JavaScript and TypeScript SDK | Implemented, Windows x64 verified | A locally built npm package exposes the Rust engine through Node-API, with async iteration and TypeScript declarations. Registry distribution and Linux/macOS validation are pending. |
 | Parallel traversal | Implemented | Bounded workers, streaming coordinator, sequential compatibility fallback |
 | Performance work | Measured on Windows | Raw results and losses retained; broader platforms remain separate evidence |
 | Cross-platform confidence | Native CI passes | [Windows, Linux and Intel macOS](https://github.com/codex-mohan/branchcut/actions/runs/44349839187); release artifact builds remain separate gates |
-| Release artifacts and packaging | v0.3.0 release work | Four target archives with SHA-256 checksums, including the optional regex executable. Publication and platform checks are release gates. |
+| Release artifacts and packaging | v0.3.0 release work | Four target archives with SHA-256 checksums, with regex included in the default CLI. Publication and platform checks are release gates. |
 
 ## Completed foundations
 
@@ -43,9 +45,9 @@ The active phase is release quality and onboarding:
 
 ## v0.3.0 content search and regex
 
-`branchcut grep PATTERN [PATH...]` searches selected regular files with any/all/none selection, word/line bounds, inversion, context, case modes, encoding detection, stdin/path-list inputs, bounded workers, and exact limits. Results include text, JSONL, JSON, CSV, TSV, templates, match spans with pattern IDs, explanations, and summaries. The optional `branchcut-regex` executable adds filename/path regex and line-oriented content regex.
+`branchcut grep PATTERN [PATH...]` searches selected regular files with any/all/none selection, word/line bounds, inversion, context, case modes, encoding detection, stdin/path-list inputs, bounded workers, and exact limits. Results include text, JSONL, JSON, CSV, TSV, templates, match spans with pattern IDs, explanations, and summaries. The default CLI includes filename/path regex and line-oriented content regex.
 
-Filename and metadata queries perform no content reads. The ordinary library and CLI retain a zero-crate dependency graph, while the regex executable declares its own dependencies. Capture-group output, multiline content matching, and replacement remain candidates. See [content search and regex](../guides/content-search.md) for exact semantics and bounds. Publication status is established by the release tag and completed artifacts.
+Filename and metadata queries perform no content reads. The minimal build has a zero-crate dependency graph. Capture-group output, multiline content matching, and replacement remain candidates. See [content search and regex](../guides/content-search.md) for exact semantics and bounds. Publication status is established by the release tag and completed artifacts.
 
 ## Demand-driven candidates
 
@@ -62,7 +64,7 @@ The ordinary CLI remains a normal executable. Agents and scripts can consume its
 
 ## Scope guardrails
 
-- Keep the core engine and ordinary CLI free of third-party crates.
+- Keep the core engine and minimal CLI free of third-party crates.
 - Do not trade documented semantics for new syntax.
 - Keep losing benchmark results and environment limitations public.
 - Preserve simple filename search while adding advanced capability.

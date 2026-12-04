@@ -62,6 +62,28 @@ fn stdout_lines(output: &Output) -> Vec<&str> {
         .collect()
 }
 
+#[test]
+fn no_arguments_show_help_and_explicit_wildcard_lists_files() {
+    let fixture = Fixture::new();
+    let filename = "only-listed-with-a-query.txt";
+    fixture.write(filename, b"fixture");
+    let output = Command::new(env!("CARGO_BIN_EXE_branchcut"))
+        .current_dir(&fixture.0)
+        .output()
+        .expect("run branchcut without arguments");
+
+    assert!(output.status.success());
+    assert!(output.stderr.is_empty());
+    let lines = stdout_lines(&output);
+    assert!(lines.contains(&"USAGE:"));
+    assert!(lines.contains(&"EXAMPLES:"));
+    assert!(!lines.iter().any(|line| line.contains(filename)));
+
+    let output = fixture.run(&["--glob", "**/*"]);
+    assert!(output.status.success());
+    assert_eq!(stdout_lines(&output), [filename]);
+}
+
 fn stat_value(output: &Output, label: &str) -> u64 {
     String::from_utf8_lossy(&output.stderr)
         .lines()
@@ -342,11 +364,8 @@ fn parallel_limits_handle_missing_roots_without_an_option_conflict() {
         .output()
         .expect("run branchcut CLI with a missing root");
 
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("does not exist"));
     assert!(output.stdout.is_empty());
 }
 

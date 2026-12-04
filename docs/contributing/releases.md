@@ -15,7 +15,7 @@ Branchcut's release workflow builds executables after an owner pushes a version 
 | macOS Intel | `macos-15-intel` | `branchcut-vVERSION-x86_64-apple-darwin.tar.gz` |
 | macOS Apple Silicon | `macos-15-intel` (cross-build) | `branchcut-vVERSION-aarch64-apple-darwin.tar.gz` |
 
-Each archive contains `branchcut` and `branchcut-regex` executables, `LICENSE`, English and translated README files, optional-regex usage in `REGEX.md`, and `THIRD_PARTY_LICENSES.txt` for the separately built integration. The release also includes `SHA256SUMS`. Windows, Linux and Intel macOS builds run natively. The Apple Silicon binary is cross-built on Intel macOS using Apple's SDK, compile-checked for its target, architecture-checked with `lipo`, and ad-hoc signed. Native ARM execution is not claimed. Rust documents this toolchain in its [Apple target reference](https://doc.rust-lang.org/rustc/platform-support/apple-darwin.html). Runner labels follow [GitHub's hosted-runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+Each new archive contains the `branchcut` executable with all default features, `LICENSE`, English and translated README files, and `THIRD_PARTY_LICENSES.txt`. The release also includes `SHA256SUMS`. The published v0.3.0 archive used a separate `branchcut-regex` executable. Windows, Linux and Intel macOS builds run natively. The Apple Silicon binary is cross-built on Intel macOS using Apple's SDK, compile-checked for its target, architecture-checked with `lipo`, and ad-hoc signed. Native ARM execution is not claimed. Rust documents this toolchain in its [Apple target reference](https://doc.rust-lang.org/rustc/platform-support/apple-darwin.html). Runner labels follow [GitHub's hosted-runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
 ## Release a version
 
@@ -53,7 +53,7 @@ On macOS, compare that output with the matching filename's line in `SHA256SUMS`;
 Get-Content .\SHA256SUMS
 ```
 
-Extract the archive and place `branchcut` (or `branchcut.exe`) in a directory on your `PATH`. Put `branchcut-regex` (or `branchcut-regex.exe`) there as well to use optional filename/path and content regex. The archive does not install or modify `PATH` automatically. For a source-built installation, use the [installation guide](../getting-started/installation.md).
+Extract the archive and place `branchcut` (or `branchcut.exe`) in a directory on your `PATH`. The archive does not install or modify `PATH` automatically. For a source-built installation, use the [installation guide](../getting-started/installation.md).
 
 ## Release checklist
 

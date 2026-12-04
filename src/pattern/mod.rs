@@ -488,6 +488,20 @@ impl Pattern {
         if segments.is_empty() {
             return Err(AppError(format!("empty pattern: {source}")));
         }
+        if query_syntax {
+            for segment in &segments {
+                if let Segment::Match(matcher) = segment
+                    && let Some(bytes) = matcher.literal()
+                {
+                    let name = crate::path::os_string_from_pattern_bytes(bytes);
+                    if std::path::Path::new(&name).file_name() != Some(name.as_os_str()) {
+                        return Err(AppError(format!(
+                            "expected a single filename component in pattern: {source}"
+                        )));
+                    }
+                }
+            }
+        }
         let literal_prefix: Vec<Vec<u8>> = segments
             .iter()
             .map_while(|segment| match segment {

@@ -262,7 +262,7 @@ async function main() {
   if (process.platform === 'win32') {
     try {
       system.filesystem_type = run('pwsh', ['-NoProfile', '-NonInteractive', '-Command',
-        "(Get-Volume -DriveLetter (Split-Path -Qualifier $env:TEMP).TrimEnd(':')).FileSystem"]).stdout.trim() || 'unknown';
+        "[IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetTempPath())).DriveFormat"]).stdout.trim() || 'unknown';
     } catch { system.filesystem_type = 'unknown'; }
   } else {
     try { system.filesystem_type = `0x${Number((await statfs(root)).type).toString(16)}`; } catch { system.filesystem_type = 'unknown'; }

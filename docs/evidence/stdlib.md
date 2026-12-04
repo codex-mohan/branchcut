@@ -26,4 +26,4 @@ The documentation site has JavaScript dependencies because it is a separate Fuma
 
 Content serialization implements schema-versioned JSONL, JSON documents, CSV, and TSV in `src/cli/content_format.rs`. The streaming decoder provides UTF BOM detection, UTF-16, Latin-1, Windows-1252, and raw input.
 
-`integrations/content-regex` is a separate package whose manifest declares `regex` and whose own lockfile pins the dependency graph. It adds filename/path and line-oriented content regex to the `branchcut-regex` executable. The core dependency graph is empty. See `STDLIB.md` in the repository and the [content guide](../guides/content-search.md).
+The default CLI enables `regex` for filename, path, and content regular expressions. Build with `--no-default-features` for a zero-crate dependency graph. See the [content guide](../guides/content-search.md).

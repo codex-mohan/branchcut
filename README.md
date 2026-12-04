@@ -4,7 +4,7 @@
 
 # Branchcut
 
-**Compile the query. Cut the tree.**
+**Find files and search their contents with globs, ignore rules, and metadata filters.**
 
 <p>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-2024-DEA584?style=for-the-badge&amp;logo=rust&amp;logoColor=white&amp;labelColor=0A1220" alt="Rust 2024" /></a>
@@ -28,13 +28,13 @@
 
 Branchcut is a native filesystem query engine for everyday search, development workflows, and scripts. It compiles patterns, exclusions, ignore rules, entry filters, and stopping conditions into one traversal plan. It can prune directories that cannot contribute to a result, stream matching paths, and explain the work it performed.
 
-The library and CLI are split into focused Rust modules. The core engine and ordinary CLI use only the Rust standard library; no third-party crates are in the runtime dependency graph.
+The default CLI includes regex support. The core engine uses only the Rust standard library and can be built with zero third-party crates.
 
 [Website and docs](https://codex-mohan.github.io/branchcut/) · [Releases](https://github.com/codex-mohan/branchcut/releases) · [Feature inventory](docs/reference/feature-status.md) · [Report a bug](https://github.com/codex-mohan/branchcut/issues)
 
 ## Installation
 
-Download the archive for your system from [GitHub Releases](https://github.com/codex-mohan/branchcut/releases/latest), verify it against `SHA256SUMS`, extract it, and put the executable on your `PATH`. Prebuilt binaries do not require Rust or Cargo. See the [archive instructions](docs/contributing/releases.md#verify-and-install-an-archive).
+Download the archive for your system from [GitHub Releases](https://github.com/codex-mohan/branchcut/releases/latest), verify it against `SHA256SUMS`, extract it, and put the executable on your `PATH`. Prebuilt binaries do not require Rust or Cargo. The v0.3.0 archive used `branchcut-regex` for regex. The current source and new release workflow include regex in `branchcut`. See the [archive instructions](docs/contributing/releases.md#verify-and-install-an-archive).
 
 The script installers can bootstrap Rust when Cargo is missing. Direct Cargo installation requires an existing Rust toolchain. Each method builds Branchcut from source:
 
@@ -101,13 +101,13 @@ branchcut --glob '**/*.rs' --stats
 ```sh
 branchcut grep TODO src/ --glob '**/*.rs' -C 2
 branchcut grep -e ERROR -e timeout logs/ --content-mode all --output jsonl --summary
-branchcut-regex find -E '^test_.*\.rs$'
-branchcut-regex grep -E 'TODO|FIXME' src/ --glob '**/*.rs' --output jsonl
+branchcut find -E '^test_.*\.rs$'
+branchcut grep -E 'TODO|FIXME' src/ --glob '**/*.rs' --output jsonl
 ```
 
 `find` searches names and `grep` searches contents. Both accept paths after the pattern and use literals by default. `grep -e` adds repeatable patterns, `-f` reads a pattern file, and positional `-` reads stdin. `grep` returns 0 for a result, 1 for none, and 2 for errors. Use `branchcut grep --help` and `branchcut find --help` for focused examples.
 
-`branchcut` keeps a zero-crate core and ordinary CLI. Build the optional regex executable from a checkout with `cargo install --locked --path integrations/content-regex`. Its separately declared `regex` dependency stays outside the core dependency graph. See the [content-search guide](docs/guides/content-search.md) for inputs, encodings, schemas, and installation details.
+The default build enables all CLI features, including regex. From a checkout, use `cargo install --locked --path . --no-default-features` for a dependency-free build. See the [content-search guide](docs/guides/content-search.md) for regex syntax and examples.
 
 ### Everyday recipes and saved queries
 
@@ -140,6 +140,8 @@ Then run the profile:
 branchcut --config .branchcut-queries --profile workspace --explain
 ```
 
+In the development checkout, `branchcut --where '(ext log and size >100MiB) or (type dir and empty)'` finds large logs and empty directories in one traversal. See [grouped predicates](docs/reference/cli.md#grouped-file-predicates).
+
 More recipes are in [Everyday search](docs/guides/everyday-search.md), [ignore and hidden paths](docs/guides/ignore-and-hidden.md), and [saved project queries](docs/guides/project-queries.md).
 
 ### Pipelines and commands
@@ -156,10 +158,10 @@ Use JSON Lines when downstream tools need structured paths, or add filesystem fa
 branchcut --glob '**/*.log' --json-metadata
 ```
 
-Run a command with each result as an argument without a shell interpreting the path:
+Preview the arguments Branchcut would pass to a command for each result:
 
 ```sh
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 For large selections, `--exec-batch` groups paths into bounded invocations. Use `--exec-preview` to inspect the argv without running commands. See [output and execution](docs/guides/output-and-exec.md) for placeholders, platform details, and failure behavior.
@@ -168,7 +170,7 @@ For large selections, `--exec-batch` groups paths into bounded invocations. Use 
 
 - **Glob search:** `*`, `?`, `**`, character classes, nested braces and bounded ranges, plus component-local extglobs.
 - **Composed queries:** multiple positive patterns, exclusions, extension and type selection, depth, literal terms, and metadata filters in one query.
-- **Content search:** opt-in literal matching with any/all/none selection, word and whole-line modes, context, inversion, encoding detection, stdin and path-list inputs, and bounded workers. The optional `branchcut-regex` executable adds regex matching for filenames, paths, and file contents.
+- **Content search:** opt-in literal matching with any/all/none selection, word and whole-line modes, context, inversion, encoding detection, stdin and path-list inputs, and bounded workers. Use `-E` for regex matching for filenames, paths, and file contents.
 - **Content results:** text, JSON Lines, JSON documents, CSV, TSV, templates, highlighted matches, byte spans with pattern IDs, selection explanations, and summaries. See [content search](docs/guides/content-search.md).
 - **Ignore controls:** hidden paths are excluded by default; opt into Git ignore sources, `.ignore`, or explicit ignore files.
 - **Traversal controls:** streaming output, `--first`, `--limit`, sorting, worker selection, symlink following, one-filesystem traversal on Unix, and bounded open-directory handling.
@@ -260,7 +262,7 @@ Branchcut is a focused filesystem query tool, not a drop-in replacement for the 
 - Decimal size thresholds are exact and must resolve to whole bytes. Modification dates support UTC dates, RFC3339 offsets/fractions, and Unix `@seconds` instants.
 - Directory symlinks are not followed unless requested. Following links uses sequential traversal with cycle detection. `--one-file-system` is Unix-only.
 - A finite `--max-open` bounds directory handles by spilling pending entries to memory and resuming buffered frames; this trades memory for fewer open handles.
-- Content reads are opt-in and apply only to selected regular files. The ordinary CLI uses literal patterns. The optional `branchcut-regex` executable uses Rust regex syntax for `find -E` and `grep -E`. Content matching is line-oriented. Capture-group output, multiline content matching, PCRE lookaround/backreferences, replacement, indexing, watchers, and a GUI remain outside this release.
+- Content reads are opt-in and apply only to selected regular files. Literal patterns are the default. Use `find -E` or `grep -E` for Rust regex syntax. Content matching is line-oriented. Capture-group output, multiline content matching, PCRE lookaround/backreferences, replacement, indexing, watchers, and a GUI remain outside this release.
 - Content offsets refer to decoded UTF-8 bytes after BOM removal. Limits count matching lines, or matching files in file-list modes. Context and matched-span output do not increase that count. Resource bounds and output interactions are documented in the [content guide](docs/guides/content-search.md).
 
 - Without `--strict`, filesystem errors are reported while discovery continues. Sorting scans before output; ordinary unsorted queries stream.

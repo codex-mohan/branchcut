@@ -148,7 +148,7 @@ impl<'a, V: Visitor> Runner<'a, V> {
                 && self
                     .plan
                     .depth_matches(self.plan.root_relative.components().count())
-                && self.passes_metadata(&self.plan.root, Some(&root.metadata))?
+                && self.passes_metadata(&self.plan.root, root_type, Some(&root.metadata))?
             {
                 if visitor_needs_path {
                     self.emit(self.plan.root_relative.clone())?;
@@ -171,7 +171,7 @@ impl<'a, V: Visitor> Runner<'a, V> {
             && self
                 .plan
                 .depth_matches(self.plan.root_relative.components().count())
-            && self.passes_metadata(&self.plan.root, Some(&root.metadata))?;
+            && self.passes_metadata(&self.plan.root, root_type, Some(&root.metadata))?;
         let root_postorder = if root_matches && self.plan.contents_first {
             Some(self.plan.root_relative.clone())
         } else {
@@ -305,7 +305,7 @@ impl<'a, V: Visitor> Runner<'a, V> {
                             &child_relative,
                         ) && self.plan.extension_matches(&name)
                             && self.plan.depth_matches(frame.depth + 1))
-                    && self.passes_entry_metadata(&entry, followed_metadata.as_ref())?;
+                    && self.passes_entry_metadata(&entry, file_type, followed_metadata.as_ref())?;
                 let postorder = if matched_directory && self.plan.contents_first {
                     Some(child_relative.clone())
                 } else {
@@ -375,7 +375,7 @@ impl<'a, V: Visitor> Runner<'a, V> {
                                     )
                                 },
                             ))
-                    && self.passes_entry_metadata(&entry, followed_metadata.as_ref())?
+                    && self.passes_entry_metadata(&entry, file_type, followed_metadata.as_ref())?
                 {
                     if visitor_needs_path {
                         if let Some(child_relative) = child_relative {
@@ -564,9 +564,10 @@ impl<'a, V: Visitor> Runner<'a, V> {
     fn passes_metadata(
         &mut self,
         absolute: &Path,
+        kind: fs::FileType,
         cached: Option<&fs::Metadata>,
     ) -> io::Result<bool> {
-        match metadata_matches(self.plan, absolute, &mut self.stats, self.now, cached) {
+        match metadata_matches(self.plan, absolute, kind, &mut self.stats, self.now, cached) {
             Ok(matches) => Ok(matches),
             Err(error) => {
                 self.stats.errors += 1;
@@ -579,12 +580,13 @@ impl<'a, V: Visitor> Runner<'a, V> {
     fn passes_entry_metadata(
         &mut self,
         entry: &WalkEntry,
+        kind: fs::FileType,
         cached: Option<&fs::Metadata>,
     ) -> io::Result<bool> {
-        if !self.plan.needs_metadata() {
+        if self.plan.query().predicate.is_none() && !self.plan.needs_metadata() {
             return Ok(true);
         }
-        self.passes_metadata(&entry.path(), cached)
+        self.passes_metadata(&entry.path(), kind, cached)
     }
 }
 
@@ -637,7 +639,8 @@ mod cached_metadata_tests {
                 paths: Vec::new(),
             };
             let mut runner = Runner::new(&plan, &mut visitor, SystemTime::now());
-            let result = runner.passes_entry_metadata(&entry, Some(&metadata));
+            let result =
+                runner.passes_entry_metadata(&entry, metadata.file_type(), Some(&metadata));
             if strict {
                 assert_eq!(result.unwrap_err().kind(), io::ErrorKind::NotFound);
             } else {
@@ -673,7 +676,7 @@ mod cached_metadata_tests {
         let mut runner = Runner::new(&plan, &mut visitor, SystemTime::now());
         assert!(
             runner
-                .passes_entry_metadata(&entry, Some(&metadata))
+                .passes_entry_metadata(&entry, metadata.file_type(), Some(&metadata))
                 .unwrap()
         );
         assert_eq!(runner.stats.metadata_calls, 0);

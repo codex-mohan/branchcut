@@ -15,7 +15,7 @@ Composed negated extglobs use component-local language complement, consistent wi
 | `[a-z]` | Supported | Inclusive byte ranges |
 | `[!abc]` / `[^abc]` | Supported | Negated classes |
 | Braces and ranges | Supported | Multiple/nested alternatives; inclusive stepped integer/ASCII-letter ranges; bounded expansion |
-| Extglobs | Supported subset | Component-local `@`, `?`, `+`, `*`, and whole-component `!`; prefix/suffix negation rejected |
+| Extglobs | Supported subset | Component-local `@`, `?`, `+`, `*`, and `!`, including nested negation and prefixes/suffixes |
 | Multiple `--glob` | Supported | Compiled into one shared program |
 | `--exclude` | Supported | Trailing `/**` exclusions prune subtrees |
 | `--type file` | Supported | Default type |
@@ -55,8 +55,8 @@ Composed negated extglobs use component-local language complement, consistent wi
 | `--exec-batch`, `--batch-size` | Supported | Sorted or traversal-order batches with native argv expansion and a fixed size budget |
 | `--threads N` | Supported | Adaptive bounded parallel traversal by default; `1` forces sequential; explicit counts above one are incompatible with CLI `--limit` and `--exec` |
 | `--content PATTERN`, `--grep` | Supported | Opt-in literal content search after path selection; any/all/none, word/line matching, inversion, and context |
-| `branchcut-regex find -E PATTERN` | Optional integration | Repeatable filename regex filters in `branchcut-regex`; `--full-path` selects slash-separated relative paths |
-| `branchcut-regex grep -E PATTERN` | Optional integration | Rust regex syntax in `branchcut-regex`; line-oriented content matching |
+| `branchcut find -E PATTERN` | Default feature | Repeatable filename regex filters; `--full-path` selects slash-separated relative paths |
+| `branchcut grep -E PATTERN` | Default feature | Rust regex syntax; line-oriented content matching |
 | Content inputs and encodings | Supported | stdin, explicit paths, newline/NUL path lists; UTF BOM detection, explicit UTF-16, Latin-1, Windows-1252, and raw bytes |
 | Content result formats | Supported | Text, JSONL, JSON, CSV, TSV, templates, spans, explanations, and summaries |
 | `-a`, `--text` | Supported | Scan binary-looking files as text instead of skipping them |
@@ -65,11 +65,11 @@ Composed negated extglobs use component-local language complement, consistent wi
 ## Deliberate gaps
 
 - Advanced `.gitignore` escaping and every Git edge case are not claimed.
-- Prefix/suffix negated extglobs such as `!(foo).rs` are rejected. Positive repetition uses component-local language semantics, not a claim of every shell/micromatch dialect edge case.
+- Composed negated extglobs such as `!(foo).rs` use component-local complement. Positive repetition uses component-local language semantics, not a claim of every shell/micromatch dialect edge case.
 - Brace expansion is capped at 256 results, eight expansion levels, and 1 MiB. Extended-glob components are capped at 4,096 bytes, 512 nodes, and 16 nesting levels.
 - No full `fast-glob` options/API compatibility.
 - No captures or watch mode.
-- Content search runs after path selection and reads selected regular files. The ordinary CLI matches literals; the optional `branchcut-regex` executable adds filename/path and line-oriented content regex. Capture-group output, multiline matching, PCRE lookaround/backreferences, and replacement are unsupported. Encodings, decoded-byte offsets, resource bounds, output formats, and option interactions are defined in the [content guide](docs/guides/content-search.md). `--print0` is available with content file-list modes; content templates use `--format`. Content scans cannot be combined with command execution.
+- Content search runs after path selection and reads selected regular files. Text patterns are literal by default. Use `-E` for filename/path and line-oriented content regex. Capture-group output, multiline matching, PCRE lookaround/backreferences, and replacement are unsupported. Encodings, decoded-byte offsets, resource bounds, output formats, and option interactions are defined in the [content guide](docs/guides/content-search.md). `--print0` is available with content file-list modes; content templates use `--format`. Content scans cannot be combined with command execution.
 - Without `--unicode`, matching is byte-oriented. `--unicode` opts valid UTF-8 names into Unicode scalar wildcard matching and simple lowercase case matching; it does not implement full Unicode case folding, normalization, or grapheme matching. Invalid native byte names retain byte matching. Smart-case examines positive patterns and literal search terms, not exclusions. Ignore-file rules remain case-sensitive.
 - `--size` accepts exact decimal fractions when the unit conversion resolves to an integral byte threshold; sub-byte thresholds are rejected. `K`, `M`, `G`, `T` and `kB`/`KB` etc. are decimal; `KiB`, `MiB`, `GiB`, and `TiB` are binary. Size filters require regular-file selection.
 - Relative durations use fixed units `ms`, `s`, `m`, `h`, `d`, and `w`; calendar months and years are unsupported. `--modified-within` includes the exact cutoff, while `--modified-before` is strict. Absolute cutoffs are UTC dates (`YYYY-MM-DD`), RFC3339 timestamps with `Z` or numeric offsets and up to nine fractional digits, or signed Unix seconds using `@` notation. Calendar date forms are limited to years 1970–9999; Unix instants may precede the epoch when representable.

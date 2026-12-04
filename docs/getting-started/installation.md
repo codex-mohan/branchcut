@@ -4,7 +4,7 @@ description: Install, upgrade, verify, or uninstall the Branchcut command.
 icon: Download
 ---
 
-Branchcut installs as one user-level command. Cargo is needed to compile or install it, but the resulting executable has **zero third-party runtime dependencies** and can be copied or invoked on its own.
+Branchcut installs as one user-level command. Cargo builds the CLI from source. Prebuilt downloads run directly and use the platform's system libraries.
 
 ## Platform support
 
@@ -82,7 +82,7 @@ This method does not require cloning the repository:
 cargo install --locked --git https://github.com/codex-mohan/branchcut.git
 ```
 
-`--locked` makes Cargo use the repository's committed lockfile. Because Branchcut's dependency table is empty, the build compiles only Branchcut itself and the Rust standard library.
+`--locked` makes Cargo use the repository's committed lockfile. The default build also compiles the Rust regex crate and its supporting crates.
 
 Cargo writes the executable and its installation receipt beneath the active Cargo home:
 
@@ -342,10 +342,10 @@ The executable may have been copied manually or installed under a different Carg
 From a checkout:
 
 ```bash
-cargo metadata --no-deps --format-version 1
+cargo tree --locked --no-default-features -e normal
 ```
 
-The root package should report `"dependencies":[]`. The Fumadocs application under `website/` is an independently deployed documentation project; it is not part of the Rust binary and does not alter `Cargo.toml`.
+The output lists only Branchcut. The default build enables regex support.
 
 ## Development build
 
@@ -357,16 +357,19 @@ cargo run -- --glob 'src/**/*.rs'
 
 Use the release build for performance measurements. Debug builds intentionally prioritize compilation speed and diagnostics over traversal throughput.
 
-## Optional regex executable
+## Cargo features
 
-The ordinary `branchcut` command uses a zero-crate core and literal content matching. The separately built `branchcut-regex` command adds filename/path and line-oriented content regex. It declares the `regex` crate in its own manifest and lockfile.
-
-From a source checkout, run the following command.
+The standard CLI enables the `full` feature, which currently includes `regex`. All builds install the same `branchcut` executable.
 
 ```sh
-cargo install --locked --path integrations/content-regex
-branchcut-regex find -E '^test_.*\.rs$'
-branchcut-regex grep -E 'TODO|FIXME' src/ --glob '**/*.rs'
+# All features (default)
+cargo install --locked --path .
+
+# No third-party crates
+cargo install --locked --path . --no-default-features
+
+# Enable only regex
+cargo install --locked --path . --no-default-features --features regex
 ```
 
-See the [content guide](../guides/content-search.md) for supported patterns, output schemas, encodings, inputs, and limits. Source bootstrap installers install the ordinary command. Consult the release archive contents for prebuilt optional executables.
+Use `branchcut find -E PATTERN` for filename/path regex and `branchcut grep -E PATTERN` for content regex. See the [content guide](../guides/content-search.md) for examples.

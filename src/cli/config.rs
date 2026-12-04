@@ -2,69 +2,14 @@ use super::args::Options;
 use crate::error::{AppError, Result};
 use crate::{CaseMode, EntryType, ModifiedBefore, SearchTarget, SizeFilter, parse_duration};
 use std::collections::HashSet;
-use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::path::PathBuf;
 
-pub(crate) struct ConfigSelection {
-    path: PathBuf,
-    profile: Option<String>,
-}
-
-pub(crate) fn find_selection(args: &[OsString]) -> Result<Option<ConfigSelection>> {
-    let mut path = None;
-    let mut profile = None;
-    let mut index = 0;
-    while index < args.len() {
-        let argument = &args[index];
-        if argument == OsStr::new("--") {
-            break;
-        }
-        if argument == OsStr::new("--config") {
-            if path.is_some() {
-                return Err(AppError("--config may be specified only once".to_owned()));
-            }
-            index += 1;
-            path =
-                Some(PathBuf::from(args.get(index).ok_or_else(|| {
-                    AppError("missing value for --config".to_owned())
-                })?));
-        } else if argument == OsStr::new("--profile") {
-            if profile.is_some() {
-                return Err(AppError("--profile may be specified only once".to_owned()));
-            }
-            index += 1;
-            let value = args
-                .get(index)
-                .ok_or_else(|| AppError("missing value for --profile".to_owned()))?;
-            profile = Some(
-                value
-                    .to_str()
-                    .ok_or_else(|| AppError("--profile must be valid UTF-8".to_owned()))?
-                    .to_owned(),
-            );
-        }
-        index += 1;
-    }
-    match (path, profile) {
-        (Some(path), profile) => Ok(Some(ConfigSelection { path, profile })),
-        (None, Some(_)) => Err(AppError(
-            "--profile requires an explicit --config file".to_owned(),
-        )),
-        (None, None) => Ok(None),
-    }
-}
-
-pub(crate) fn load(selection: &ConfigSelection) -> Result<Options> {
-    let contents = fs::read_to_string(&selection.path).map_err(|error| {
-        AppError(format!(
-            "cannot read config {}: {error}",
-            selection.path.display()
-        ))
-    })?;
-    let selected_profile = selection.profile.as_deref().unwrap_or("default");
-    let config_directory = selection
-        .path
+pub(crate) fn load(path: &std::path::Path, profile: Option<&str>) -> Result<Options> {
+    let contents = fs::read_to_string(path)
+        .map_err(|error| AppError(format!("cannot read config {}: {error}", path.display())))?;
+    let selected_profile = profile.unwrap_or("default");
+    let config_directory = path
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| std::path::Path::new("."))
@@ -94,7 +39,7 @@ pub(crate) fn load(selection: &ConfigSelection) -> Result<Options> {
         if let Some(name) = parse_profile_header(line) {
             if !seen_profiles.insert(name.to_owned()) {
                 return Err(config_error(
-                    &selection.path,
+                    path,
                     line_number,
                     format!("profile {name:?} is defined more than once"),
                 ));
@@ -112,7 +57,7 @@ pub(crate) fn load(selection: &ConfigSelection) -> Result<Options> {
             &mut options,
             &mut seen_scalars,
             line,
-            &selection.path,
+            path,
             &config_root,
             line_number,
         )?;
@@ -122,7 +67,7 @@ pub(crate) fn load(selection: &ConfigSelection) -> Result<Options> {
         let mut profiles = seen_profiles.into_iter().collect::<Vec<_>>();
         profiles.sort_unstable();
         return Err(config_error(
-            &selection.path,
+            path,
             1,
             format!(
                 "profile {selected_profile:?} was not found{}",
@@ -170,6 +115,16 @@ fn apply_line(
             options
                 .extensions
                 .push(extension.trim_start_matches('.').as_bytes().to_vec());
+        }
+        "where" => {
+            scalar_once(seen_scalars, "where", path, line_number)?;
+            options.predicate = Some(
+                required_value(value, path, line_number, key)?
+                    .parse()
+                    .map_err(|e: crate::QueryError| {
+                        config_error(path, line_number, e.to_string())
+                    })?,
+            );
         }
         "search" => options
             .simple_terms

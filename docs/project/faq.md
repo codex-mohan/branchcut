@@ -14,13 +14,13 @@ It supports globs, but that is only one input. Branchcut also owns traversal, ig
 
 ## Does zero crates mean zero runtime requirements?
 
-The core engine and ordinary CLI depend only on Rust's standard library. The compiled executable has no third-party runtime library requirement. Cargo is needed to build or install it from source.
+The core engine uses Rust's standard library. The default CLI enables statically linked regex support. The minimal build has zero third-party crates. The compiled executable has no third-party runtime library requirement. Cargo is needed to build or install it from source.
 
 ## Does Branchcut search inside files?
 
 Yes. `branchcut grep PATTERN [PATH...]` searches regular files selected by globs, ignores, type, extension, size, and time filters. It supports any/all/none selection, word/line bounds, inversion, context, case modes, stdin, path lists, and encoding detection. Output includes text, JSONL, JSON, CSV, TSV, templates, spans, and summaries. Binary-looking inputs are skipped unless `--text` is passed.
 
-The optional `branchcut-regex` executable adds `find -E` for names/paths and `grep -E` for line-oriented content regex. Its manifest declares the separate `regex` dependency. Capture-group output, multiline matching, PCRE lookaround/backreferences, and replacement remain unsupported. See the [content guide](../guides/content-search.md).
+The default `branchcut` build supports `find -E` for names and paths and `grep -E` for line-oriented content regex through the optional `regex` Cargo feature. Capture-group output, multiline matching, PCRE lookaround/backreferences, and replacement remain unsupported. See the [content guide](../guides/content-search.md).
 
 ## Why is `.gitignore` support opt-in?
 

@@ -270,17 +270,31 @@ impl ContentQuery {
         reader: R,
         options: &ContentScanOptions,
         stop_after: Option<u64>,
-        mut on_record: F,
+        on_record: F,
     ) -> io::Result<ScanStats>
     where
         R: Read,
+        F: FnMut(ContentRecord<'_>) -> io::Result<ControlFlow<()>>,
+    {
+        self.scan_with_probe(reader, options, stop_after, BINARY_PROBE, on_record)
+    }
+
+    pub(crate) fn scan_with_probe<R: Read, F>(
+        &self,
+        reader: R,
+        options: &ContentScanOptions,
+        stop_after: Option<u64>,
+        probe: usize,
+        mut on_record: F,
+    ) -> io::Result<ScanStats>
+    where
         F: FnMut(ContentRecord<'_>) -> io::Result<ControlFlow<()>>,
     {
         if stop_after == Some(0) {
             return Ok(ScanStats::default());
         }
         validate_scan_options(options)?;
-        let prepared = encoding::prepare(reader, options.encoding, self.text, BINARY_PROBE)?;
+        let prepared = encoding::prepare(reader, options.encoding, self.text, probe)?;
         let input = match prepared {
             PreparedInput::Text(input) => input,
             PreparedInput::Binary { bytes_read } => {

@@ -79,6 +79,12 @@ branchcut --glob 'src/**/*.rs'
 branchcut config
 ```
 
+
+```sh
+branchcut grep TODO src/ --glob '**/*.rs'
+branchcut grep -E 'TODO|FIXME' src/
+```
+
 将模式、排除条件、文件筛选条件和结果数量上限组合起来。
 
 ```sh
@@ -146,7 +152,7 @@ branchcut --glob '**/*.log' --json-metadata
 将每条结果作为参数传给命令，直接执行，无需由 shell 解释路径。
 
 ```sh
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 当结果很多时，`--exec-batch` 会将路径分组，每次调用的规模有上限。使用 `--exec-preview` 可以在不执行命令的情况下查看参数列表。有关占位符、平台细节和失败时的行为，请参阅[输出和执行](docs/guides/output-and-exec.md)。

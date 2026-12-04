@@ -247,6 +247,20 @@ pub(crate) fn prepare_root<V: Visitor>(
     stats: &mut Stats,
     visitor: &mut V,
 ) -> io::Result<Option<RootStart>> {
+    stats.metadata_calls += 1;
+    let cwd_metadata = fs::symlink_metadata(&plan.cwd).map_err(|error| {
+        io::Error::new(
+            error.kind(),
+            format!("cannot read query root {}: {error}", plan.cwd.display()),
+        )
+    })?;
+    if !cwd_metadata.is_dir() && !cwd_metadata.is_symlink() {
+        return Err(io::Error::new(
+            io::ErrorKind::NotADirectory,
+            format!("query root is not a directory: {}", plan.cwd.display()),
+        ));
+    }
+    let mut initial_metadata = Some(cwd_metadata);
     if plan
         .max_depth
         .is_some_and(|max| plan.root_relative.components().count() > max)
@@ -275,11 +289,15 @@ pub(crate) fn prepare_root<V: Visitor>(
     };
     let mut components = plan.root_relative.components().peekable();
     loop {
-        stats.metadata_calls += 1;
-        let link_metadata = match fs::symlink_metadata(&absolute) {
-            Ok(metadata) => metadata,
-            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
-            Err(error) => return Err(error),
+        let link_metadata = if let Some(metadata) = initial_metadata.take() {
+            metadata
+        } else {
+            stats.metadata_calls += 1;
+            match fs::symlink_metadata(&absolute) {
+                Ok(metadata) => metadata,
+                Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
+                Err(error) => return Err(error),
+            }
         };
         let metadata = if plan.follow_symlinks && link_metadata.file_type().is_symlink() {
             stats.metadata_calls += 1;
@@ -321,6 +339,23 @@ pub(crate) fn prepare_root<V: Visitor>(
                 }
             }
         }
+        // A successful lookup can have different spelling on a case-insensitive volume.
+        // Compare directory entries before adopting a pattern-provided component.
+        if !plan.case_insensitive {
+            let entries = fs::read_dir(&absolute)?;
+            stats.dirs_opened += 1;
+            let mut found = false;
+            for entry in entries {
+                stats.entries_seen += 1;
+                if entry?.file_name() == component.as_os_str() {
+                    found = true;
+                    break;
+                }
+            }
+            if !found {
+                return Ok(None);
+            }
+        }
         absolute.push(component.as_os_str());
         relative.push(component.as_os_str());
     }
@@ -329,16 +364,36 @@ pub(crate) fn prepare_root<V: Visitor>(
 pub(crate) fn metadata_matches(
     plan: &CompiledQuery,
     absolute: &Path,
+    kind: fs::FileType,
     stats: &mut Stats,
     now: SystemTime,
     cached: Option<&fs::Metadata>,
 ) -> io::Result<bool> {
+    let mut loaded = None;
+    if let Some(predicate) = &plan.query().predicate {
+        let mut calls = 0;
+        let mut size = || -> io::Result<u64> {
+            if let Some(m) = cached {
+                return Ok(m.len());
+            }
+            if loaded.is_none() {
+                calls += 1;
+                loaded = Some(fs::symlink_metadata(absolute)?);
+            }
+            Ok(loaded.as_ref().unwrap().len())
+        };
+        let result = predicate.matches(plan, absolute, kind, &mut size, stats);
+        stats.metadata_calls += calls;
+        if !result? {
+            return Ok(false);
+        }
+    }
     if !plan.needs_metadata() {
         return Ok(true);
     }
-    if let Some(metadata) = cached {
-        return plan.matches_metadata(metadata, absolute, now);
+    if let Some(metadata) = cached.or(loaded.as_ref()) {
+        return plan.matches_metadata(metadata, absolute, now, stats);
     }
     stats.metadata_calls += 1;
-    plan.matches_metadata(&fs::symlink_metadata(absolute)?, absolute, now)
+    plan.matches_metadata(&fs::symlink_metadata(absolute)?, absolute, now, stats)
 }

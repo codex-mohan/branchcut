@@ -79,6 +79,12 @@ El texto simple se busca literalmente en los nombres de archivo.
 branchcut config
 ```
 
+
+```sh
+branchcut grep TODO src/ --glob '**/*.rs'
+branchcut grep -E 'TODO|FIXME' src/
+```
+
 Combina patrones, exclusiones, filtros de archivos y un límite de resultados.
 
 ```sh
@@ -146,7 +152,7 @@ branchcut --glob '**/*.log' --json-metadata
 Ejecuta un comando con cada resultado como argumento, sin pasar la ruta por un intérprete de comandos.
 
 ```sh
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 Para selecciones grandes, `--exec-batch` agrupa las rutas en invocaciones de tamaño limitado. Usa `--exec-preview` para inspeccionar los argumentos (`argv`) sin ejecutar los comandos. Consulta [salida y ejecución](docs/guides/output-and-exec.md) para conocer los marcadores de posición, los detalles de cada plataforma y el comportamiento en caso de error.

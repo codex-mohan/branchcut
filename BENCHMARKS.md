@@ -8,6 +8,12 @@ The [2026-11-11 native-tool investigation](docs/evidence/search-performance.md) 
 
 The historical [12 November direct CLI comparison](docs/evidence/cli-comparison.md) uses official `zlob`, `rg`, `fd`, fast-glob, and tinyglobby entry points without a lower-level walker adapter. It records all tested worker configurations and verifies every selected path set.
 
+## 24 November 2026 development checkout
+
+On Windows 11 and NTFS, Branchcut and fast-glob 3.3.3 selected the same 10,000 paths from a 16,000-file fixture. Both tools then counted matches in a fresh process. Branchcut's median was 52.33 ms in the first run and 44.98 ms in the repeat. Fast-glob's medians were 380.01 ms and 315.40 ms. Each run used two warmups and seven timed samples. The first run overlapped website build activity. [Filename samples](benchmarks/results/2026-11-24-filename-correctness-pass-windows.json) · [Repeat](benchmarks/results/2026-11-24-filename-correctness-pass-windows-repeat.json)
+
+The content runner checked every result against expected paths, line numbers, byte columns, and text derived from the generated fixture. On the sparse-literal search across 96 MiB, the repeat took 87.20 ms at one worker on the revised binary and 82.51 ms on the retained baseline binary. At eight workers the same query took 58.57 ms and 57.48 ms respectively. Ripgrep 15.1.0 took 107.90 ms and 65.49 ms with the runner's fixed-string settings. The records include the absent-literal, eight-literal and single-shard cases, all process-inclusive timings, executable hashes, and hardware details. [Content samples](benchmarks/results/2026-11-24-content-correctness-pass-windows.json) · [Repeat](benchmarks/results/2026-11-24-content-correctness-pass-windows-repeat.json)
+
 ## v0.3.0 literal content search
 
 These medians are process-inclusive wall-clock milliseconds on Windows 11 and NTFS. The fixture is 96 MiB across 96 log files, or one 8 MiB shard in the last row. The runner interleaves two warmups and seven timed samples per configuration. It checks the exact normalized path, line, byte column, and text from every invocation. Cache state was uncontrolled. Ripgrep 15.1.0 ran with `-F --no-mmap --no-encoding` on ASCII input. The Branchcut baseline is the original local literal implementation at `55bf549`, rebuilt with the same release compiler as `34923d9`.
@@ -143,11 +149,7 @@ count-only output
 | Branchcut traversal (`--count --stats`) | 22.079 ms median | 13,000 |
 | zlob v1.6.3 public `match` API | 133.408 ms average | 13,000 |
 
-Observed startup-excluded ratio:
-
-```text
-133.408 / 22.079 = 6.04x
-```
+The historical summary pairs a count-only median with an API average. The temporary zlob harness and its individual samples were not retained. Use the dated CLI comparison above for a reproducible cross-tool result.
 
 This is a narrow Windows workload. zlob's official README describes additional SIMD, platform-specific, and parallel walker paths that were not exercised by this direct single-threaded `match` API harness. Its official C-compatible benchmark path returned zero matches for the Windows drive-letter path, and the official tree-size benchmark is disabled on Windows because it requires libc glob; neither invalid result was used.
 

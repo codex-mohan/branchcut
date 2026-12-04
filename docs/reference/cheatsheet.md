@@ -59,8 +59,8 @@ Different filter families combine with AND. Metadata is requested only after che
 | Show surrounding lines | `branchcut grep --context 2 TODO` |
 | Require every term | `branchcut grep --content-mode all -e ERROR -e timeout` |
 | Export spans and totals | `branchcut grep --output jsonl --summary TODO` |
-| Search with content regex | `branchcut-regex grep -E 'TODO|FIXME'` |
-| Find regex filenames | `branchcut-regex find -E '^test_.*\.rs$'` |
+| Search with content regex | `branchcut grep -E 'TODO|FIXME'` |
+| Find regex filenames | `branchcut find -E '^test_.*\.rs$'` |
 
 Content search runs after path selection. Repeated patterns default to OR. `--content-mode all` requires all patterns on one line. `--count` counts selected lines and file-list modes count files for limits. `-l --print0` emits native NUL-delimited paths. Templates use `--format`; structured formats use `--output`. Content mode rejects command execution and preview. See the [content guide](../guides/content-search.md).
 
@@ -127,7 +127,7 @@ branchcut --config .branchcut-queries --profile source
 - Matching is byte-oriented by default, with opt-in Unicode scalar matching and simple lowercase comparison for valid UTF-8 names; no normalization or multi-character case folding is performed.
 - Default case options fold ASCII only. With `--unicode`, smart-case detection and lowercase matching also use Unicode scalars; invalid native byte names fall back to byte matching.
 - `--gitignore` loads supported Git sources and nested `.gitignore`; `--ignore` adds `.ignore`; explicit ignore files have higher precedence. Advanced Git configuration and escaping boundaries remain documented.
-- `branchcut grep` uses literal patterns. `branchcut-regex grep -E PATTERN` adds line-oriented regex, and `branchcut-regex find -E PATTERN` selects names or paths. Multiline content, capture-group output, and replacement are unsupported. BOMs and explicit encodings are supported, and binary detection is bounded to the first 8 KiB.
-- Prefix/suffix negated extglobs and Unicode case folding are unsupported.
+- `branchcut grep` uses literal patterns. `branchcut grep -E PATTERN` adds line-oriented regex, and `branchcut find -E PATTERN` selects names or paths. Multiline content, capture-group output, and replacement are unsupported. BOMs and explicit encodings are supported, and binary detection is bounded to the first 8 KiB.
+- Composed negated extglobs use component-local complement. Unicode case matching uses simple lowercase conversion.
 
 See the [CLI reference](./cli.md) and [glob syntax](./glob-syntax.md) for exact constraints.

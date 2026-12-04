@@ -18,23 +18,15 @@ use std::process::ExitCode;
 use std::sync::Arc;
 use std::time::Instant;
 
+const REGEX_UNAVAILABLE: &str =
+    "regex support is disabled in this build. Rebuild Branchcut with --features regex.";
+
 pub(crate) fn execute<W: Write>(
     plan: &CompiledQuery,
     options: &Options,
     sink: &mut Output<W>,
 ) -> io::Result<Stats> {
     sink.set_content_plan(plan);
-    if options.command != SearchCommand::Legacy {
-        for path in &options.search_paths {
-            let input = options.cwd.join(path);
-            if let Err(error) = std::fs::symlink_metadata(&input)
-                && error.kind() == io::ErrorKind::NotFound
-            {
-                sink.error(path, &error)?;
-                sink.content_errors += 1;
-            }
-        }
-    }
     if options.content_options.stdin {
         sink.scan_stdin()?;
     }
@@ -47,12 +39,14 @@ pub(crate) fn execute<W: Write>(
             cwd: std::path::absolute(&options.cwd)?,
             sink,
         };
-        if options.threads > 1 {
-            roots.visit_parallel(options.threads.min(64), options.strict, &mut adapter)?
-        } else {
-            roots.visit(&mut adapter)?
-        }
-        .stats
+        roots
+            .run(
+                &mut adapter,
+                (options.threads > 1 || options.strict)
+                    .then_some((options.threads.min(64), options.strict)),
+                |adapter, root| adapter.sink.set_content_plan(root),
+            )?
+            .stats
     } else if options.content_options.stdin || !options.content_options.paths_from.is_empty() {
         Stats::default()
     } else if options.threads > 1 {
@@ -107,7 +101,7 @@ fn real_main(factory: Option<ContentMatcherFactory>) -> Result<ExitCode> {
     }
     let mut plan = options.query().compile()?;
     if let Some(pattern) = &options.path_regex {
-        let factory = factory.ok_or_else(|| AppError("regex search requires branchcut-regex; install it from the Branchcut release archive".into()))?;
+        let factory = factory.ok_or_else(|| AppError(REGEX_UNAVAILABLE.into()))?;
         let case_insensitive = match options.case_mode {
             crate::CaseMode::Sensitive => false,
             crate::CaseMode::Insensitive => true,
@@ -139,7 +133,8 @@ fn real_main(factory: Option<ContentMatcherFactory>) -> Result<ExitCode> {
         let explanation = plan
             .explain_path(path)
             .map_err(|error| AppError(format!("cannot explain {}: {error}", path.display())))?;
-        print_why(&explanation);
+        options.content_query()?;
+        print_why(&explanation, !options.content.is_empty());
         return Ok(ExitCode::SUCCESS);
     }
     if options.explain {
@@ -148,7 +143,10 @@ fn real_main(factory: Option<ContentMatcherFactory>) -> Result<ExitCode> {
             print_explain(&plan, &options);
         } else {
             for root in &options.search_paths {
-                print_explain(&plan.for_input(options.cwd.join(root))?, &options);
+                let input_plan = plan
+                    .for_input(options.cwd.join(root))
+                    .map_err(|error| AppError(error.to_string()))?;
+                print_explain(&input_plan, &options);
             }
         }
         return Ok(ExitCode::SUCCESS);
@@ -186,8 +184,7 @@ pub fn run() -> ExitCode {
     run_inner(None)
 }
 
-/// Run the CLI with an optional regex implementation. The ordinary binary
-/// uses [run] and keeps the core dependency graph empty.
+/// Run the CLI with the supplied regex implementation.
 pub fn run_with_content_matcher(factory: ContentMatcherFactory) -> ExitCode {
     run_inner(Some(factory))
 }

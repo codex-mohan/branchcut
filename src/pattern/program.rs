@@ -172,10 +172,12 @@ impl PatternProgram {
         if scratch.states.is_empty() {
             return false;
         }
-        for component in path.components().filter_map(|component| match component {
-            Component::Normal(component) => Some(component),
-            _ => None,
-        }) {
+        for component in path.components() {
+            let component = match component {
+                Component::Normal(name) => name,
+                Component::CurDir => continue,
+                _ => return false,
+            };
             self.advance_into_with_mode(
                 &scratch.states,
                 component,

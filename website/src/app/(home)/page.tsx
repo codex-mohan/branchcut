@@ -65,9 +65,8 @@ export default function HomePage() {
             Branchcut is a filesystem query engine. It compiles globs,
             exclusions, ignores, filters, and limits into one traversal plan.
             Opt-in content search adds context, encoding detection, and
-            structured results for the files that plan selects. The optional
-            <code>branchcut-regex</code> executable adds filename, path, and
-            line-oriented content regex. Supported behavior and remaining
+            structured results for the files that plan selects. Use <code>-E</code>
+            for filename, path, or line-oriented content regex. Supported behavior and remaining
             limits are documented with the feature inventory.
           </p>
           <Link href="/docs/reference/feature-status">
@@ -98,8 +97,8 @@ export default function HomePage() {
           </div>
           <div role="row" className="bc-boundary-row">
             <span role="cell">Content or structure</span>
-            <strong role="cell">Filesystem metadata and path semantics</strong>
-            <span role="cell">You need text search, parsing, indexing, or a service protocol</span>
+            <strong role="cell">Literal text, context lines, and regex</strong>
+            <span role="cell">You need multiline matching, syntax-aware parsing, or an index</span>
           </div>
         </div>
       </section>
@@ -131,7 +130,7 @@ export default function HomePage() {
         <div className="bc-footer-brand">
           <Image src={withBasePath('/branchcut-icon.svg')} alt="" width={88} height={48} />
           <strong>Branchcut</strong>
-          <p>Compile the query. Cut the tree.</p>
+          <p>Find files and search their contents.</p>
         </div>
         <nav aria-label="Documentation">
           <strong>Learn</strong>

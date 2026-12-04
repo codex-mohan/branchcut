@@ -10,8 +10,42 @@ The package is not yet published to crates.io. From a checkout, add a local path
 
 ```toml
 [dependencies]
-branchcut = { path = "../branchcut" }
+branchcut = { path = "../branchcut", default-features = false }
 ```
+
+## Search by name or glob
+
+The following convenience constructors are available in the development checkout after v0.3.0.
+
+```rust
+use branchcut::Query;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let files = Query::glob("src/**/*.rs").compile()?.collect_parallel(1, true)?;
+    for path in files.paths { println!("{}", path.display()); }
+    Ok(())
+}
+```
+
+Use `Query::name("config")` for a literal filename search. Both constructors return a normal `Query` that you can customize before compiling. Single-root visitors return cwd-relative paths. `PathMatcher` accepts relative descendants, and rejects rooted paths and parent-directory components.
+
+## Group filters
+
+```rust
+use branchcut::{EntryType, Predicate, Query};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let filter = Predicate::Any(vec![
+        Predicate::All(vec![Predicate::Extension("log".into()), Predicate::Size(">100MiB".parse()?)]),
+        Predicate::All(vec![Predicate::Type(EntryType::Dir), Predicate::Empty]),
+    ]);
+    let plan = Query::matching(filter).compile()?;
+    for path in plan.collect_parallel(1, true)?.paths { println!("{}", path.display()); }
+    Ok(())
+}
+```
+
+`Query::matching` starts with all supported entry types. Setting `predicate` on an existing query keeps its existing type selection. To accept a CLI-style expression, parse a string into `Predicate`.
 
 ## Compile and stream
 
@@ -99,7 +133,7 @@ Unicode matching is opt-in. Valid UTF-8 paths use scalar wildcards and simple lo
 
 ## Search multiple roots
 
-`Query::compile_roots` builds one plan per root. Results are absolute native paths and duplicate lexical paths are delivered only once:
+`Query::compile_roots` accepts files and directories, and applies the compiled selection to each input when traversal reaches it. Results are absolute native paths and duplicate lexical paths are delivered only once:
 
 ```rust
 use branchcut::Query;
@@ -122,7 +156,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`visit_parallel(threads, strict, visitor)` is also available. Root plans run independently and are combined in input order. Deduplication retains a set of emitted absolute paths in memory, so memory use grows with unique results; symlink aliases remain distinct lexical paths.
+`visit_parallel(threads, strict, visitor)` is also available. Root plans run independently and are combined in input order. One explicit input streams without a deduplication set. With multiple inputs, deduplication retains a set of emitted absolute paths in memory, so memory use grows with unique results; symlink aliases remain distinct lexical paths.
 
 ## Include selected-entry metadata
 

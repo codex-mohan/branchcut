@@ -2,10 +2,16 @@
 name = "branchcut"
 version = "0.3.0"
 edition = "2024"
-description = "A zero-dependency filesystem query engine"
+description = "Find files and search their contents with globs, ignore rules, and metadata filters"
 license = "MIT"
 
+[features]
+default = ["full"]
+full = ["regex"]
+regex = ["dep:regex"]
+
 [dependencies]
+regex = { version = "1.13.2", optional = true }
 
 [profile.release]
 opt-level = 3

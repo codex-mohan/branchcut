@@ -76,14 +76,14 @@ The format is JSON Lines, not one enclosing array, so streaming remains possible
 ## Command execution
 
 ```bash
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 `{}` is replaced with the relative path rooted at `--cwd`. Branchcut builds each argument as an `OsString`, preserving native path data, and sets the child process working directory to the query root. It parses the command into arguments and calls `std::process::Command` directly; it never invokes a shell.
 
 Consequences:
 
-- quoting and escaped characters are supported by a small argument parser;
+- on Windows, double-quote executable names containing spaces, for example `--exec '"C:\Program Files\Tools\inspect.exe" {}'`. Ordinary path separators and UNC prefixes are preserved;
 - shell pipelines, redirection, expansion, and operators are not supported;
 - unsuccessful child commands make the query fail;
 - with `--sort`, commands are selected from the sorted result set; sorted limits run after full traversal;

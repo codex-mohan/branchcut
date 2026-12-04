@@ -207,6 +207,9 @@ pub(crate) fn print_explain(plan: &CompiledQuery, options: &Options) {
         println!("  explicit override: {}", path.display());
     }
     println!("\nLEAF FILTERS");
+    if let Some(p) = &plan.query().predicate {
+        println!("  grouped predicate: {p} (short-circuits left to right)");
+    }
     if plan.entry_types.len() == 1 {
         println!("  type: {:?}", plan.wanted_type);
     } else {
@@ -259,7 +262,15 @@ pub(crate) fn print_explain(plan: &CompiledQuery, options: &Options) {
         println!("  extensions: {}", extensions.join(", "));
     }
     println!("\nMETADATA");
-    if !plan.needs_metadata() && !options.json_metadata {
+    let grouped_io = plan
+        .query()
+        .predicate
+        .as_ref()
+        .is_some_and(crate::Predicate::reads_metadata);
+    if grouped_io {
+        println!("  grouped size and emptiness checks read on demand");
+    }
+    if !plan.needs_metadata() && !options.json_metadata && !grouped_io {
         println!("  not required");
     } else {
         if plan.metadata.sizes.is_empty() {
@@ -345,12 +356,14 @@ pub(crate) fn print_explain(plan: &CompiledQuery, options: &Options) {
     }
 }
 
-pub(crate) fn print_why(explanation: &PathExplanation) {
+pub(crate) fn print_why(explanation: &PathExplanation, content: bool) {
     println!("WHY\n");
     println!("PATH\n  {}", display_path(&explanation.path));
     println!(
         "\nRESULT\n  {}",
-        if explanation.selected {
+        if content && explanation.selected {
+            "ELIGIBLE FOR CONTENT SEARCH (contents not scanned)"
+        } else if explanation.selected {
             "MATCHED"
         } else {
             "EXCLUDED"
@@ -415,6 +428,7 @@ pub(crate) struct Output<W: Write> {
     pub(crate) content_errors: u64,
     content: Option<ContentQuery>,
     content_plan: Option<CompiledQuery>,
+    sorted_eligibility: std::collections::HashMap<PathBuf, String>,
     content_workers: Option<ContentWorkers>,
     pending_content: VecDeque<PendingContent>,
     content_format_state: ContentFormatState,
@@ -515,6 +529,7 @@ impl<W: Write> Output<W> {
             content_errors: 0,
             content,
             content_plan: None,
+            sorted_eligibility: Default::default(),
             content_workers,
             pending_content: VecDeque::new(),
             content_format_state: ContentFormatState::default(),
@@ -757,6 +772,9 @@ impl<W: Write> Visitor for Output<W> {
     fn matched(&mut self, path: &Path) -> io::Result<ControlFlow<()>> {
         if self.content.is_some() {
             if self.options.sort && !self.options.count {
+                if let Some(reason) = self.content_eligibility(path) {
+                    self.sorted_eligibility.insert(path.to_owned(), reason);
+                }
                 self.output.push(path.to_owned());
                 return Ok(ControlFlow::Continue(()));
             }

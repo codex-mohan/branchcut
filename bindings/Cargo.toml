@@ -1,0 +1,7 @@
+[workspace]
+members = ["shared", "python", "node"]
+resolver = "3"
+
+[workspace.dependencies]
+branchcut = { path = "..", default-features = false }
+branchcut-binding = { path = "shared" }

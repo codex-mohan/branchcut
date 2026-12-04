@@ -5,14 +5,19 @@ import { useState } from 'react';
 import { copyText } from '@/lib/clipboard';
 
 type InstallMethod = {
-  id: 'windows' | 'unix' | 'cargo';
+  id: 'archive' | 'windows' | 'unix' | 'cargo';
   label: string;
-  command: string;
+  command?: string;
   note: string;
   scriptUrl?: string;
 };
 
 const methods: readonly InstallMethod[] = [
+  {
+    id: 'archive',
+    label: 'Download',
+    note: 'Choose your OS and architecture, verify SHA256SUMS, then put the branchcut executable on your PATH. No Rust installation is required.',
+  },
   {
     id: 'windows',
     label: 'Windows',
@@ -41,12 +46,12 @@ const methods: readonly InstallMethod[] = [
 ] as const;
 
 export function InstallTabs() {
-  const [selectedId, setSelectedId] = useState<InstallMethod['id']>('windows');
+  const [selectedId, setSelectedId] = useState<InstallMethod['id']>('archive');
   const [copied, setCopied] = useState(false);
   const selected = methods.find((method) => method.id === selectedId) ?? methods[0];
 
   async function copyCommand() {
-    if (!(await copyText(selected.command))) return;
+    if (!selected.command || !(await copyText(selected.command))) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
   }
@@ -70,13 +75,17 @@ export function InstallTabs() {
           </button>
         ))}
       </div>
-      <div className="bc-install-command">
+      {selected.command ? <div className="bc-install-command">
         <span aria-hidden="true">$</span>
         <code>{selected.command}</code>
         <button type="button" aria-label="Copy install command" onClick={copyCommand}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         </button>
-      </div>
+      </div> : (
+        <a className="bc-primary-action" href="https://github.com/codex-mohan/branchcut/releases/latest">
+          Download a release archive
+        </a>
+      )}
       <p>
         {selected.note}
         {selected.scriptUrl && (

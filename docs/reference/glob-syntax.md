@@ -49,13 +49,14 @@ Ranges include endpoints when reached by the positive step and may descend. Expa
 
 Within one component, `@(a|b)` matches one alternative, `?(a)` zero or one, `+(a)` one or more, and `*(a)` zero or more. Groups can nest and positive groups can have prefixes or suffixes. Whole-component `!(foo|bar)` rejects complete alternative matches.
 
-Negation with a prefix or suffix, such as `!(foo).rs`, is rejected because its semantics differ between mature glob implementations. Use explicit exclusions when they express the desired selection. These groups do not cross separators. Limits are 4,096 bytes per extended-glob component, 512 compiled nodes, and 16 nested groups; evaluation memoizes reachable offsets instead of exponential backtracking. Ignore files use Git syntax, so extglob operators there are literal punctuation.
+Negation can be composed with other tokens. For example, `!(foo).rs` accepts `bar.rs` and excludes `foo.rs`. Branchcut uses component-local complement semantics. For `a!(a).rs`, it accepts `a.rs` and `aaa.rs` and excludes `aa.rs`. These groups do not cross separators. Limits are 4,096 bytes per extended-glob component, 512 compiled nodes, and 16 nested groups; evaluation memoizes reachable offsets instead of exponential backtracking. Ignore files use Git syntax, so extglob operators there are literal punctuation.
 
 ## Not supported
 
-- prefix/suffix negated extglobs;
 - captures;
 - regex syntax;
-- portable backslash escaping.
+- grapheme-cluster wildcards.
+
+Use `--escaped-globs` for backslash quoting, with forward slashes as separators.
 
 Matching is byte-oriented by default. With `--unicode`, valid UTF-8 names use Unicode scalar wildcard matching and simple lowercase conversion for case-insensitive comparison; no normalization or full case-fold expansion is performed. Invalid native byte names use byte matching. Neither mode counts grapheme clusters. `--ignore-case` and `--smart-case` select the case mode; case-sensitive matching is the default. See the [CLI reference](./cli.md) for mode details.

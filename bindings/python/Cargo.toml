@@ -1,0 +1,13 @@
+[package]
+name = "branchcut-python"
+version = "0.3.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+branchcut-binding.workspace = true
+pyo3 = { version = "0.27", features = ["extension-module", "abi3-py310"] }

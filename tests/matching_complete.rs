@@ -133,3 +133,55 @@ fn escaped_patterns_keep_globs_while_quoting_selected_characters() {
     assert!(!matcher.is_match("data/xliteralx/one.rs"));
     assert!(!matcher.is_match("data/[literal]/one.txt"));
 }
+
+#[test]
+fn pure_matcher_requires_relative_descendant_components() {
+    let matcher = PathMatcher::new(&["src/lib.rs"]).unwrap();
+    for path in ["src/../lib.rs", "../src/lib.rs", "/src/lib.rs"] {
+        assert!(!matcher.is_match(path));
+        assert!(matcher.matching_patterns(path).is_empty());
+    }
+    assert!(matcher.is_match("./src/lib.rs"));
+    let escaped = Query {
+        patterns: vec![r"\.\./src".into()],
+        escape_patterns: true,
+        ..Query::default()
+    };
+    assert!(escaped.compile().is_err());
+}
+
+#[test]
+fn prefix_spelling_matches_enumerated_names_and_explicit_file_inputs_work() {
+    let fixture = Fixture::new();
+    fs::create_dir_all(fixture.0.join("source")).unwrap();
+    fs::write(fixture.0.join("source/lib.rs"), b"").unwrap();
+    let query = Query {
+        cwd: fixture.0.clone(),
+        ..Query::glob("SOURCE/*.rs")
+    };
+    assert!(
+        query
+            .compile()
+            .unwrap()
+            .collect_parallel(2, true)
+            .unwrap()
+            .paths
+            .is_empty()
+    );
+    let query = Query {
+        cwd: fixture.0.clone(),
+        ..Query::name("lib")
+    };
+    let input = fixture.0.join("source/lib.rs");
+    let roots = query.compile_roots([&input]).unwrap();
+    assert_eq!(roots.roots().next(), Some(input.as_path()));
+    let mut selected = Vec::new();
+    let report = roots
+        .visit(&mut |path: &std::path::Path| {
+            selected.push(path.to_owned());
+            Ok(std::ops::ControlFlow::Continue(()))
+        })
+        .unwrap();
+    assert_eq!(report.stats.matches, 1);
+    assert_eq!(selected, [input]);
+}

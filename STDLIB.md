@@ -1,6 +1,6 @@
 # Standard-Library Ledger
 
-Branchcut's core library and ordinary CLI have no third-party crate dependencies. This ledger describes behavior implemented with Rust's standard library; it does not claim full API compatibility with the packages listed.
+Branchcut's core library and minimal CLI build use only Rust's standard library. This ledger describes behavior implemented with Rust's standard library; it does not claim full API compatibility with the packages listed.
 
 | Commonly used package | Branchcut implementation | Boundary |
 |---|---|---|
@@ -23,15 +23,13 @@ Branchcut's core library and ordinary CLI have no third-party crate dependencies
 
 The public library API consists of `Query`, `CompiledQuery`, `EntryType`, `Stats`, `Visitor`, `Completion`, `SearchReport`, `FilesystemError`, and `CollectedMatches`. `Query::compile()` produces an immutable compiled query. `CompiledQuery::visit()` streams native paths to a visitor. `collect_parallel()` opts into bounded, buffered parallel collection. The core does not print, serialize, or launch commands.
 
-## Optional integration dependencies
+## Optional CLI dependencies
 
-`integrations/content-regex` is a separate Cargo package and executable. Its manifest declares the `regex` crate and a path dependency on Branchcut, and its own lockfile pins the resolved graph. `regex` provides regular-expression compilation and matching for filenames, paths, and file contents. The ordinary package does not depend on this integration.
-
-Verify both graphs independently.
+The default CLI enables `full`, which includes the `regex` Cargo feature. Compare the two build configurations:
 
 ```sh
-cargo tree -e normal
-cargo tree --locked -e normal --manifest-path integrations/content-regex/Cargo.toml
+cargo tree --locked -e normal
+cargo tree --locked --no-default-features -e normal
 ```
 
 External decompression and preprocessing use explicitly requested subprocesses. `--decompress` requires the relevant gzip, bzip2, xz, or zstd executable on `PATH`. `--preprocess PROGRAM` invokes that executable with the selected file as an argument.

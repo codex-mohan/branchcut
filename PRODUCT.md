@@ -26,12 +26,18 @@ Branchcut is not only a glob matcher or a faster directory walker. It combines
 pattern compilation, exclusions, ignore policy, predicates, termination, output,
 and diagnostics into one filesystem query plan and proves the work it avoided.
 
+Use a task-first description. The CLI help and README should say that users can find files and search their contents with globs, ignore rules, and metadata filters. Explain directory pruning after those capabilities.
+
+Suggested GitHub About description
+
+> Find files and search their contents with globs, ignore rules, and metadata filters. Built in Rust to skip directories your query cannot match.
+
 ## Operating Context
 
 People use Branchcut in terminals, scripts, build tooling, editor integrations,
 and Rust applications on Windows, Linux, and macOS. Queries commonly target
 source trees, generated-code directories, dependency directories, and large
-monorepos. The ordinary CLI and core library use only Rust's standard library.
+monorepos. The core uses Rust's standard library.
 
 ## Capabilities and Constraints
 
@@ -41,8 +47,7 @@ filters, depth, size and modification-time predicates, hidden-path policy,
 smart case, exact limits, sorting, plain/count/JSON Lines/NUL output, native
 command execution, explain/why diagnostics, statistics, sequential and bounded
 parallel traversal, and opt-in literal content search over selected files. The
-core uses Rust's standard library. The optional `branchcut-regex` binary adds
-regular expressions for filenames, full paths, and individual content lines.
+default CLI supports regular expressions for filenames, full paths, and individual content lines.
 Capture output, multiline matching, indexing, a GUI/TUI, and watchers remain
 separate product decisions.
 

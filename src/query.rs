@@ -23,7 +23,41 @@ pub enum EntryType {
     CharDevice,
 }
 
+impl std::str::FromStr for EntryType {
+    type Err = crate::QueryError;
+    fn from_str(value: &str) -> Result<Self> {
+        Ok(match value {
+            "file" | "f" => EntryType::File,
+            "dir" | "directory" | "d" => EntryType::Dir,
+            "symlink" | "link" | "l" => EntryType::Symlink,
+            "socket" | "s" => EntryType::Socket,
+            "fifo" | "pipe" | "p" => EntryType::Fifo,
+            "block-device" | "b" => EntryType::BlockDevice,
+            "char-device" | "c" => EntryType::CharDevice,
+            other => {
+                return Err(AppError(format!(
+                    "invalid --type {other}; expected file, dir, symlink, socket, fifo, block-device, or char-device"
+                )));
+            }
+        })
+    }
+}
 impl EntryType {
+    pub(crate) fn supported() -> Vec<Self> {
+        vec![
+            Self::File,
+            Self::Dir,
+            Self::Symlink,
+            #[cfg(unix)]
+            Self::Socket,
+            #[cfg(unix)]
+            Self::Fifo,
+            #[cfg(unix)]
+            Self::BlockDevice,
+            #[cfg(unix)]
+            Self::CharDevice,
+        ]
+    }
     pub(crate) fn matches_type(self, kind: &std::fs::FileType) -> bool {
         match self {
             Self::File => kind.is_file(),
@@ -75,6 +109,7 @@ pub struct Query {
     /// Nonempty selections override entry_type and form a union.
     pub entry_types: Vec<EntryType>,
     pub and_terms: Vec<String>,
+    pub predicate: Option<crate::Predicate>,
     pub require_empty: bool,
     pub require_executable: bool,
     pub owner: Option<u32>,
@@ -112,6 +147,7 @@ impl Default for Query {
             entry_type: EntryType::File,
             entry_types: Vec::new(),
             and_terms: Vec::new(),
+            predicate: None,
             require_empty: false,
             require_executable: false,
             owner: None,
@@ -138,6 +174,31 @@ impl Default for Query {
     }
 }
 impl Query {
+    /// Select all supported entry types through a grouped filter.
+    pub fn matching(predicate: crate::Predicate) -> Self {
+        Self {
+            predicate: Some(predicate),
+            entry_types: EntryType::supported(),
+            ..Self::default()
+        }
+    }
+
+    /// Select filenames containing a literal term.
+    pub fn name(term: impl Into<String>) -> Self {
+        Self {
+            search_terms: vec![term.into()],
+            ..Self::default()
+        }
+    }
+
+    /// Select entries matching one cwd-relative glob.
+    pub fn glob(pattern: impl Into<String>) -> Self {
+        Self {
+            patterns: vec![pattern.into()],
+            ..Self::default()
+        }
+    }
+
     /// Compile once and reuse the immutable plan for repeated executions.
     pub fn compile(&self) -> Result<CompiledQuery> {
         CompiledQuery::compile(self)
@@ -148,6 +209,7 @@ impl Query {
 #[derive(Clone, Debug)]
 pub struct CompiledQuery {
     source_query: Query,
+    pub(crate) predicate_globs: std::collections::BTreeMap<String, crate::PathMatcher>,
     pub(crate) cwd: PathBuf,
     pub(crate) root: PathBuf,
     pub(crate) root_relative: PathBuf,
@@ -214,35 +276,54 @@ impl CompiledQuery {
             .as_ref()
             .is_some_and(crate::CancellationToken::is_cancelled)
     }
-    /// Recompile this selection against another root; relative ignore files
+    /// Reuse this compiled selection against another root; relative ignore files
     /// are resolved there, as they would be in a fresh Query.
     pub fn for_root(&self, root: impl Into<PathBuf>) -> Result<Self> {
-        let mut query = self.source_query.clone();
-        query.cwd = root.into();
-        let plan = query.compile()?;
-        Ok(match &self.path_matcher {
-            Some(matcher) => plan.with_path_matcher(matcher.0.clone()),
-            None => plan,
-        })
+        let mut plan = self.clone();
+        plan.cwd = root.into();
+        plan.root = plan.cwd.join(&plan.root_relative);
+        plan.source_query.cwd = plan.cwd.clone();
+        plan.ignore_files = plan
+            .source_query
+            .ignore_files
+            .iter()
+            .map(|path| plan.cwd.join(path))
+            .collect();
+        Ok(plan)
+    }
+
+    /// Attach an independent cancellation token to this execution plan.
+    pub fn with_cancellation(mut self, token: crate::CancellationToken) -> Self {
+        self.source_query.cancellation = Some(token);
+        self
     }
 
     /// Rebase a directory input or plan an explicitly named entry as a single
     /// candidate. An explicit file still goes through glob and ignore checks.
-    pub(crate) fn for_input(&self, input: PathBuf) -> Result<Self> {
+    pub(crate) fn for_input(&self, input: PathBuf) -> io::Result<Self> {
         let metadata = if self.follow_symlinks {
             fs::metadata(&input)
         } else {
             fs::symlink_metadata(&input)
-        };
-        if metadata.is_ok_and(|metadata| !metadata.is_dir())
+        }
+        .map_err(|error| {
+            io::Error::new(
+                error.kind(),
+                format!("cannot read input {}: {error}", input.display()),
+            )
+        })?;
+        let mut plan = self.clone();
+        let mut cwd = input.clone();
+        if !metadata.is_dir()
             && let (Some(parent), Some(name)) = (input.parent(), input.file_name())
         {
-            let mut plan = self.for_root(parent)?;
+            cwd = parent.to_owned();
             plan.root_relative = PathBuf::from(name);
-            plan.root = input;
-            return Ok(plan);
         }
-        self.for_root(input)
+        plan.root = cwd.join(&plan.root_relative);
+        plan.cwd = cwd.clone();
+        plan.source_query.cwd = cwd;
+        Ok(plan)
     }
 
     pub fn query(&self) -> &Query {
@@ -267,6 +348,7 @@ impl CompiledQuery {
         metadata: &fs::Metadata,
         path: &Path,
         now: SystemTime,
+        stats: &mut crate::Stats,
     ) -> io::Result<bool> {
         if !self.metadata.matches(metadata, now)? {
             return Ok(false);
@@ -295,11 +377,7 @@ impl CompiledQuery {
         }
         if self.require_empty {
             return if metadata.is_dir() {
-                match fs::read_dir(path)?.next() {
-                    None => Ok(true),
-                    Some(Ok(_)) => Ok(false),
-                    Some(Err(error)) => Err(error),
-                }
+                crate::predicate::directory_empty(path, stats)
             } else {
                 Ok(metadata.is_file() && metadata.len() == 0)
             };
@@ -317,6 +395,9 @@ impl CompiledQuery {
         } else {
             options.entry_types.clone()
         };
+        if let Some(predicate) = &options.predicate {
+            predicate.validate(0)?;
+        }
         if options.max_open == 0 {
             return Err(AppError("--max-open must be greater than zero".into()));
         }
@@ -352,6 +433,12 @@ impl CompiledQuery {
         {
             return Err(AppError("extension filters cannot be empty".into()));
         }
+        let mut grouped_globs = std::collections::BTreeSet::new();
+        if let Some(p) = &options.predicate {
+            p.visit_globs(&mut |s| {
+                grouped_globs.insert(s.to_owned());
+            });
+        }
         let case_insensitive = match options.case_mode {
             CaseMode::Sensitive => false,
             CaseMode::Insensitive => true,
@@ -360,6 +447,7 @@ impl CompiledQuery {
                 .iter()
                 .chain(&options.search_terms)
                 .chain(&options.and_terms)
+                .chain(&grouped_globs)
                 .any(|text| {
                     if options.unicode {
                         text.chars().any(char::is_uppercase)
@@ -368,6 +456,22 @@ impl CompiledQuery {
                     }
                 }),
         };
+        let mut predicate_globs = std::collections::BTreeMap::new();
+        for glob in grouped_globs {
+            let matcher = crate::PathMatcher::with_options(
+                &[&glob],
+                crate::MatchOptions {
+                    case_mode: if case_insensitive {
+                        CaseMode::Insensitive
+                    } else {
+                        CaseMode::Sensitive
+                    },
+                    unicode: options.unicode,
+                    escaped_patterns: options.escape_patterns,
+                },
+            )?;
+            predicate_globs.insert(glob, matcher);
+        }
         let mut positives = Vec::new();
         for source in &options.patterns {
             for expanded in if options.escape_patterns {
@@ -438,6 +542,7 @@ impl CompiledQuery {
         let negative_program = PatternProgram::compile(&negatives);
         Ok(Self {
             source_query: options.clone(),
+            predicate_globs,
             cwd: options.cwd.clone(),
             root,
             root_relative,
@@ -612,29 +717,37 @@ impl CompiledQuery {
             return true;
         }
         with_os_bytes(name, |bytes| {
+            bytes.iter().rposition(|b| *b == b'.').is_some_and(|dot| {
+                self.extensions
+                    .iter()
+                    .any(|wanted| self.extension_equal(&bytes[dot + 1..], wanted))
+            })
+        })
+    }
+
+    pub(crate) fn one_extension_matches(&self, name: &OsStr, wanted: &[u8]) -> bool {
+        with_os_bytes(name, |bytes| {
             bytes
                 .iter()
-                .rposition(|byte| *byte == b'.')
-                .map(|dot| &bytes[dot + 1..])
-                .is_some_and(|ext| {
-                    self.extensions.iter().any(|wanted| {
-                        if self.case_insensitive
-                            && self.unicode
-                            && let (Ok(wanted), Ok(ext)) =
-                                (std::str::from_utf8(wanted), std::str::from_utf8(ext))
-                        {
-                            wanted
-                                .chars()
-                                .map(crate::pattern::simple_lower)
-                                .eq(ext.chars().map(crate::pattern::simple_lower))
-                        } else if self.case_insensitive {
-                            wanted.eq_ignore_ascii_case(ext)
-                        } else {
-                            wanted == ext
-                        }
-                    })
-                })
+                .rposition(|b| *b == b'.')
+                .is_some_and(|dot| self.extension_equal(&bytes[dot + 1..], wanted))
         })
+    }
+
+    fn extension_equal(&self, ext: &[u8], wanted: &[u8]) -> bool {
+        if self.case_insensitive
+            && self.unicode
+            && let (Ok(wanted), Ok(ext)) = (std::str::from_utf8(wanted), std::str::from_utf8(ext))
+        {
+            wanted
+                .chars()
+                .map(crate::pattern::simple_lower)
+                .eq(ext.chars().map(crate::pattern::simple_lower))
+        } else if self.case_insensitive {
+            wanted.eq_ignore_ascii_case(ext)
+        } else {
+            wanted == ext
+        }
     }
 
     pub(crate) fn depth_matches(&self, depth: usize) -> bool {

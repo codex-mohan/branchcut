@@ -8,7 +8,7 @@ The competition sections below remain historical context for the submission. Whe
 
 ### Current product and architecture rules
 
-- The core engine and ordinary CLI currently use only Rust's standard library. A dependency may be added when a concrete user need justifies it, but it must be disclosed in `Cargo.toml`, kept out of paths that do not need it, and never added silently. The zero-crate core remains the default, not a veto on shipping useful behavior.
+- The core engine and minimal CLI use only Rust's standard library. The default `full` Cargo feature enables regex for the CLI. Disclose CLI dependencies in `Cargo.toml` and keep them out of the minimal build.
 - End the single-source-file constraint. Use one Cargo package initially, with a library crate and a thin binary. Introduce modules according to stable responsibilities rather than splitting code mechanically.
 - Keep query compilation, matching, traversal, filtering, ignores, paths, and execution results independent from CLI parsing and presentation. Preserve streaming behavior and metadata avoidance when a query does not request metadata.
 - Preserve the simple filename-search experience while adding composable filters and opt-in content search for people who need them.
@@ -42,7 +42,7 @@ cargo clippy --locked --all-targets -- -D warnings
 
 When a change touches matching, traversal, exclusions, ignore rules, content scanning, output paths, or command execution, run its focused regression tests and the supported-semantics differential suite. Run the cross-platform CI matrix before declaring a platform-sensitive fix complete. Record any environment limitation plainly.
 
-Confirm the core remains free of third-party dependencies with `Cargo.toml` and `cargo tree -e normal`; development-only tools and separately built optional integrations must be identified as such. Keep benchmark methods and raw samples in the repository. Do not edit, stage, or remove unrelated user files.
+Confirm the core remains free of third-party dependencies with `Cargo.toml` and `cargo tree --no-default-features -e normal`; development-only tools and separately built optional integrations must be identified as such. Keep benchmark methods and raw samples in the repository. Do not edit, stage, or remove unrelated user files.
 
 > **Branchcut — compile the query, cut the tree.**
 >

@@ -21,7 +21,7 @@ struct FileOutput {
 
 impl<W: Write> Output<W> {
     pub(crate) fn set_content_plan(&mut self, plan: &CompiledQuery) {
-        if self.options.content_options.explain_matches && self.options.search_paths.is_empty() {
+        if self.options.content_options.explain_matches {
             self.content_plan = Some(plan.clone());
         }
     }
@@ -43,7 +43,10 @@ impl<W: Write> Output<W> {
         let scan = self.content_scan_options();
         let stop_after = self.scan_limit();
         let _ = self.scan_inline(&input, |on_record| {
-            query.scan_reader(io::stdin().lock(), &scan, stop_after, on_record)
+            use std::io::BufRead;
+            let mut stdin = io::stdin().lock();
+            let probe = stdin.fill_buf()?.len().min(crate::BINARY_PROBE);
+            query.scan_with_probe(stdin, &scan, stop_after, probe, on_record)
         })?;
         Ok(())
     }
@@ -62,6 +65,26 @@ impl<W: Write> Output<W> {
                 .limit
                 .map(|n| (n as u64).saturating_sub(self.matched))
         }
+    }
+
+    pub(super) fn content_eligibility(&self, path: &Path) -> Option<String> {
+        let plan = self.content_plan.as_ref()?;
+        let absolute = std::path::absolute(self.options.cwd.join(path)).ok()?;
+        let explanation = plan.explain_path(&absolute);
+        Some(match explanation {
+            Ok(result) => result
+                .checks
+                .iter()
+                .filter_map(|check| {
+                    check
+                        .detail
+                        .as_ref()
+                        .map(|detail| format!("{}: {detail}", check.label))
+                })
+                .collect::<Vec<_>>()
+                .join(" | "),
+            Err(error) => format!("selected during traversal; explanation unavailable: {error}"),
+        })
     }
 
     pub(super) fn scan_content(&mut self, path: &Path) -> io::Result<ControlFlow<()>> {
@@ -86,27 +109,10 @@ impl<W: Write> Output<W> {
         } else {
             None
         };
-        let eligibility = self.options.content_options.explain_matches.then(|| {
-            if let Some(plan) = &self.content_plan {
-                match plan.explain_path(path) {
-                    Ok(explanation) => {
-                        return explanation
-                            .checks
-                            .iter()
-                            .filter_map(|check| {
-                                check
-                                    .detail
-                                    .as_ref()
-                                    .map(|detail| format!("{}: {detail}", check.label))
-                            })
-                            .collect::<Vec<_>>()
-                            .join(" | ");
-                    }
-                    Err(_) => return "selected by traversal; detailed checks unavailable".into(),
-                }
-            }
-            "selected by the compiled query for an explicit root".into()
-        });
+        let eligibility = self
+            .sorted_eligibility
+            .remove(path)
+            .or_else(|| self.content_eligibility(path));
         let display = self.output_path(path).into_owned();
         let stop_after = self.scan_limit();
         if let Some(workers) = &self.content_workers {
@@ -154,7 +160,13 @@ impl<W: Write> Output<W> {
     ) -> io::Result<ControlFlow<()>> {
         let mut write_error = None;
         let result = scan(&mut |record| {
-            if let Err(error) = self.content_record(input, record) {
+            let written = self.content_record(input, record).and_then(|()| {
+                if self.options.content_options.stdin && input.display == Path::new("-") {
+                    self.writer.flush()?;
+                }
+                Ok(())
+            });
+            if let Err(error) = written {
                 write_error = Some(error);
                 return Ok(ControlFlow::Break(()));
             }

@@ -79,6 +79,12 @@ branchcut --glob 'src/**/*.rs'
 branchcut config
 ```
 
+
+```sh
+branchcut grep TODO src/ --glob '**/*.rs'
+branchcut grep -E 'TODO|FIXME' src/
+```
+
 एक ही क्वेरी में पैटर्न, बाहर रखने की शर्तें, फ़ाइल फ़िल्टर और नतीजों की सीमा लगाएँ।
 
 ```sh
@@ -146,7 +152,7 @@ branchcut --glob '**/*.log' --json-metadata
 हर नतीजे को आर्ग्युमेंट के तौर पर देकर कमांड चलाएँ। शेल पाथ की व्याख्या नहीं करेगा।
 
 ```sh
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 नतीजे बहुत हों, तो `--exec-batch` पाथ को ऐसे समूहों में बाँटता है जिनका आकार सीमित है। कमांड चलाए बिना आर्ग्युमेंट सूची (argv) देखने के लिए `--exec-preview` लगाएँ। प्लेसहोल्डर, प्लेटफ़ॉर्म के विवरण और विफलता की स्थिति में व्यवहार के लिए [आउटपुट और कमांड चलाना](docs/guides/output-and-exec.md) देखें।

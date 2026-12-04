@@ -15,11 +15,13 @@ const fixture = path.resolve('target/content-benchmark-fixture');
 const line = '0123456789abcdef'.repeat(7) + 'abcdefghijklmno\n';
 const hitLine = line.slice(0, 12) + 'ERROR_BRANCHCUT' + line.slice(27);
 const file = line.repeat(8192);
+const hitPaths = [];
 for (let group = 0; group < 12; group++) {
   const dir = path.join(fixture, `shard-${group}`);
   mkdirSync(dir, { recursive: true });
   for (let entry = 0; entry < 8; entry++) {
     const contents = (entry + group) % 4 === 0 ? hitLine + file.slice(128) : file;
+    if (contents !== file) hitPaths.push(`shard-${group}/file-${entry}.log`);
     writeFileSync(path.join(dir, `file-${entry}.log`), contents);
   }
 }
@@ -65,7 +67,13 @@ function run(scenario, config) {
 const warmups = 2;
 const samples = 7;
 const reports = scenarios.map((scenario) => {
-  const expected = run(scenario, configurations[0]).outputHash;
+  const column = hitLine.indexOf('ERROR_BRANCHCUT') + 1;
+  const expectedRows = scenario.terms.includes('ERROR_BRANCHCUT')
+    ? hitPaths.filter((name) => !scenario.dir || name.startsWith(scenario.dir + '/'))
+      .map((name) => `${name}:1:${column}:${hitLine.trimEnd()}`).sort()
+    : [];
+  if (expectedRows.length !== scenario.matches) throw Error(`Fixture mismatch for ${scenario.id}`);
+  const expected = sha256(expectedRows.join('\n'));
   const timings = configurations.map(({ tool, threads }) => ({ tool, threads, milliseconds: [] }));
   for (let iteration = 0; iteration < warmups + samples; iteration++) {
     const order = configurations.map((_, index) => (index + iteration) % configurations.length);

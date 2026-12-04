@@ -6,13 +6,15 @@ icon: CircleAlert
 
 ## Exit codes
 
+Running `branchcut` without arguments prints help and exits with status 0 without searching. Use `branchcut --glob '**/*'` to explicitly list files under the current directory.
+
 | Code | Meaning |
 |---:|---|
 | `0` | Successful filename query, a selected `grep` result, or a clean broken output pipe. |
 | `1` | `grep` selected no result, or a quiet filename query found no result. |
 | `2` | Invalid input, compilation failure, strict filesystem error, traversal failure, output failure, or unsuccessful child command. |
 
-`branchcut grep` and `branchcut-regex grep` return 0 for a selected result, 1 for no result, and 2 for errors. With `--count` or `-c`, a zero result still returns 1. Ordinary filename queries succeed when the result is empty, while `--quiet` requests an existence status. Legacy flag-based content queries retain their previous exit-code behavior. Scan errors produce diagnostics and structured error records where applicable; `--strict` fails on any unreadable input.
+`branchcut grep` returns 0 for a selected result, 1 for no result, and 2 for errors. With `--count` or `-c`, a zero result still returns 1. Ordinary filename queries succeed when the result is empty, while `--quiet` requests an existence status. Legacy flag-based content queries retain their previous exit-code behavior. Scan errors produce diagnostics and structured error records where applicable; `--strict` fails on any unreadable input.
 
 ## Best-effort filesystem behavior
 
@@ -21,6 +23,8 @@ By default, unreadable entries increment the filesystem error counter and traver
 ```bash
 branchcut --glob '**/*' --stats
 ```
+
+A missing or non-directory `--cwd` is an error. A glob whose prefix is missing under an existing cwd returns an empty result.
 
 Use `--strict` when incomplete traversal must fail:
 

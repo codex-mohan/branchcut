@@ -14,26 +14,16 @@ cargo test --locked
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
-## Optional regex integration gates
-
-Run the separate package gates for changes to regex matching or shared content APIs.
+## Feature builds
 
 ```sh
-cargo fmt --manifest-path integrations/content-regex/Cargo.toml -- --check
-cargo test --locked --manifest-path integrations/content-regex/Cargo.toml
-cargo clippy --locked --manifest-path integrations/content-regex/Cargo.toml --all-targets -- -D warnings
-cargo tree --locked -e normal --manifest-path integrations/content-regex/Cargo.toml
+cargo test --locked --no-default-features
+cargo test --locked --no-default-features --features regex --test regex_cli
+cargo clippy --locked --no-default-features --all-targets -- -D warnings
+cargo tree --locked --no-default-features -e normal
 ```
 
-The optional package declares its own dependency graph and lockfile. Verify filename/path and content regex through the executable, together with literal content, encoding, context, input, and serializer regressions in the ordinary package.
-
-## Constraint proof
-
-```bash
-cargo metadata --no-deps --format-version 1
-```
-
-The core library and ordinary CLI must not depend on third-party crates. Confirm the production dependency graph with `cargo tree -e normal` and inspect `Cargo.toml`. Optional integrations and development tools must be clearly separated from the core.
+The dependency tree for the minimal build lists only Branchcut. The default build enables `full`, which enables the CLI's `regex` feature. The core traversal and query engine use the Rust standard library.
 
 The one-source-file requirement belongs to the completed competition artifact. New Rust modules are expected in current development.
 

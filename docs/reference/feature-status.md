@@ -4,7 +4,7 @@ description: Implemented capabilities, dependable alternatives, and remaining fi
 icon: ListChecks
 ---
 
-This page covers Branchcut v0.2.1. See the [roadmap](../project/roadmap.md) for work in development and the [validation record](../evidence/gap-closure.md) for platform checks.
+This page covers the current source checkout. See the [roadmap](../project/roadmap.md) for release status and the [validation record](../evidence/gap-closure.md) for platform checks.
 
 ## Complete implemented surface
 
@@ -17,7 +17,7 @@ This page covers Branchcut v0.2.1. See the [roadmap](../project/roadmap.md) for 
 | Case | Sensitive by default; ASCII-insensitive/smart modes; opt-in Unicode scalar wildcards/classes and single-scalar lowercase comparisons; native invalid-UTF-8 fallback |
 | Extension | Repeatable extension filters, optional leading dot, selected case mode |
 | Content search | Opt-in literals over selected regular files; any/all/none patterns; word/line bounds; inversion; context; case modes; BOM and explicit encodings; stdin and path lists; bounded workers; exact limits |
-| Regex integration | Separate `branchcut-regex` executable with filename/path regex via `find -E` and line-oriented content regex via `grep -E` |
+| Regex integration | Enabled in the default build, with filename/path regex via `find -E` and line-oriented content regex via `grep -E` |
 | Content results | Text, JSONL, JSON, CSV, TSV, templates, matching-file/no-match-file lists, line counts, spans with pattern IDs, selection explanations, and summaries |
 | Depth | Inclusive minimum/maximum depth measured from cwd; maximum depth also bounds descent |
 | Size | Equality and ordered comparisons; decimal/binary units; exact decimal fractions that resolve to whole bytes; regular files only |
@@ -62,7 +62,7 @@ An alternative is useful only within its stated boundary. These do not establish
 | Bindings, virtual filesystem adapters, POSIX glob ABI | Invoke the executable or Rust API | JavaScript/C/Zig bindings, custom filesystem adapters, and POSIX/glibc API compatibility are not shipped |
 | Package-manager installation | [GitHub release archives](https://github.com/codex-mohan/branchcut/releases/latest), source installers and Cargo installation | Package-manager submissions remain open |
 
-Content search reads only selected regular files. The ordinary CLI uses literals, and the optional `branchcut-regex` executable adds filename/path and line-oriented content regex. See the [content guide](../guides/content-search.md) for the complete input, encoding, result-schema, and resource-bound contract. Multiline matching, capture-group output, replacement, indexing, GUI/TUI, watchers, and service protocols remain outside this release.
+Content search reads only selected regular files. Patterns are literal by default. Pass `-E` for filename/path and line-oriented content regex. See the [content guide](../guides/content-search.md) for the complete input, encoding, result-schema, and resource-bound contract. Multiline matching, capture-group output, replacement, indexing, GUI/TUI, watchers, and service protocols remain outside this release.
 
 ## Recent reliability correction
 

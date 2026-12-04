@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "measurement": "fresh process per sample; includes startup, query, and count output; engine order alternates by iteration; filesystem cache state is uncontrolled",
+  "correctness": {
+    "passed": true,
+    "result_count": 10000,
+    "comparison": "complete sorted path sets before timing"
+  },
+  "git": {
+    "commit": "1a19bbb33f0ea1aa0545dcd10724f8f2e67dffc8",
+    "source_tree_dirty": true,
+    "working_tree_dirty": true
+  },
+  "system": {
+    "os": "Windows_NT 10.0.26200 (x64)",
+    "cpu_model": "Intel(R) Core(TM) 5 210H",
+    "logical_cpu_count": 12,
+    "ram_bytes": 16788987904,
+    "node": "v25.2.1",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "filesystem": {
+      "name": "unknown",
+      "detail": "Get-Volume was unavailable or returned no filesystem name"
+    }
+  },
+  "fast_glob": {
+    "version": "3.3.3"
+  },
+  "branchcut": {
+    "binary_label": "correctness-pass",
+    "binary_name": "branchcut.exe",
+    "binary_sha256": "974231bb2059bcb5587180cdbe30c1ee06b5c85ca66f739d0ccfc364436502a6",
+    "query": [
+      "branchcut",
+      "--cwd",
+      "$FIXTURE",
+      "--glob",
+      "**/*.rs",
+      "--glob",
+      "**/*.toml",
+      "--exclude",
+      "**/target/**",
+      "--exclude",
+      "**/node_modules/**",
+      "--type",
+      "file",
+      "--count",
+      "--stats"
+    ],
+    "stats_from_last_sample": {
+      "matches": 10000,
+      "directories_considered": 142,
+      "directories_opened": 102,
+      "directories_pruned": 40,
+      "entries_inspected": 10141,
+      "candidate_files": 10000,
+      "metadata_calls": 1,
+      "filesystem_errors": 0,
+      "branchcut_internal_elapsed_ms": 13.265
+    }
+  },
+  "fast_glob_query": {
+    "process": "node --eval <worker>",
+    "patterns": [
+      "**/*.rs",
+      "**/*.toml"
+    ],
+    "options": {
+      "cwd": "$FIXTURE",
+      "ignore": [
+        "**/target/**",
+        "**/node_modules/**"
+      ],
+      "dot": false,
+      "onlyFiles": true,
+      "unique": true,
+      "followSymbolicLinks": false
+    }
+  },
+  "corpus": {
+    "shape": "20 packages; per package: src/{250 .rs,250 .toml}, target/debug/150 .rs, node_modules/dep/150 .ts",
+    "total_files": 16000,
+    "expected_matches": 10000
+  },
+  "warmup_iterations": 2,
+  "measured_iterations": 7,
+  "output_mode": "count only for both tools; all matching paths enumerated; no path serialization during timing",
+  "results": {
+    "branchcut": {
+      "samples_ms": [
+        51.298,
+        53.125,
+        61.07,
+        52.524,
+        40.116,
+        52.33,
+        49.079
+      ],
+      "median_ms": 52.33,
+      "p90_ms": 56.303000000000004,
+      "p95_ms": 58.686499999999995,
+      "mean_ms": 51.363142857142854,
+      "standard_deviation_ms": 5.748656897262958,
+      "dispersion_percent": 11.192182910714383
+    },
+    "fast_glob": {
+      "samples_ms": [
+        416.852,
+        431.702,
+        397.705,
+        380.007,
+        302.968,
+        355.208,
+        352.089
+      ],
+      "median_ms": 380.007,
+      "p90_ms": 422.792,
+      "p95_ms": 427.24699999999996,
+      "mean_ms": 376.6472857142857,
+      "standard_deviation_ms": 40.69669193195045,
+      "dispersion_percent": 10.804987444625272
+    }
+  }
+}

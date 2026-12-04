@@ -49,6 +49,7 @@ pub(crate) struct Options {
     pub(crate) extensions: Vec<Vec<u8>>,
     pub(crate) wanted_type: EntryType,
     pub(crate) entry_types: Vec<EntryType>,
+    pub(crate) predicate: Option<crate::Predicate>,
     pub(crate) require_empty: bool,
     pub(crate) require_executable: bool,
     pub(crate) owner: Option<u32>,
@@ -111,6 +112,7 @@ impl Default for Options {
             extensions: Vec::new(),
             wanted_type: EntryType::File,
             entry_types: Vec::new(),
+            predicate: None,
             require_empty: false,
             require_executable: false,
             owner: None,
@@ -194,9 +196,12 @@ impl Options {
             },
             entry_types: if content {
                 Vec::new()
+            } else if self.predicate.is_some() && self.entry_types.is_empty() {
+                EntryType::supported()
             } else {
                 self.entry_types.clone()
             },
+            predicate: self.predicate.clone(),
             require_empty: self.require_empty,
             require_executable: self.require_executable,
             owner: self.owner,
@@ -247,9 +252,10 @@ impl Options {
             .map(|pattern| pattern.as_bytes().to_vec())
             .collect::<Vec<_>>();
         let query = if self.content_options.regex {
-            let factory = self.content_options.factory.ok_or_else(|| {
-                AppError("regex search requires branchcut-regex; install it from the Branchcut release archive".into())
-            })?;
+            let factory = self
+                .content_options
+                .factory
+                .ok_or_else(|| AppError(super::REGEX_UNAVAILABLE.into()))?;
             let matcher =
                 factory(&patterns, matching).map_err(|error| AppError(error.to_string()))?;
             ContentQuery::with_matcher(patterns, matcher, matching, self.content_text)
@@ -404,29 +410,32 @@ fn validate_content(options: &Options) -> Result<()> {
 }
 pub(crate) fn parse_args() -> Result<Options> {
     let mut arguments: Vec<OsString> = env::args_os().skip(1).collect();
-    // Preserve the single-word filename shortcut, including `grep` and `find`.
-    let command = if arguments.len() > 1 {
-        match arguments[0].to_str() {
-            Some("grep") => SearchCommand::Grep,
-            Some("find") => SearchCommand::Find,
-            _ => SearchCommand::Legacy,
-        }
-    } else {
-        SearchCommand::Legacy
+    let command = match arguments.first().and_then(|arg| arg.to_str()) {
+        Some("grep") => SearchCommand::Grep,
+        Some("find") => SearchCommand::Find,
+        _ => SearchCommand::Legacy,
     };
     if command != SearchCommand::Legacy {
         arguments.remove(0);
     }
-    let mut options = if has_immediate_control(&arguments) {
-        Options::default()
-    } else if let Some(selection) = config::find_selection(&arguments)? {
-        config::load(&selection)?
-    } else {
-        Options::default()
-    };
-    options.command = command;
-    let mut args = arguments.into_iter().peekable();
+    if arguments.is_empty() {
+        print_help(command);
+        std::process::exit(0);
+    }
+    parse_arguments(&arguments, command, None)
+}
 
+fn parse_arguments(
+    arguments: &[OsString],
+    command: SearchCommand,
+    profile_options: Option<Options>,
+) -> Result<Options> {
+    let load_config = profile_options.is_none();
+    let mut options = profile_options.unwrap_or_default();
+    options.command = command;
+    let mut args = arguments.iter().cloned().peekable();
+    let mut config_path = None;
+    let mut profile = None;
     let mut simple = Vec::new();
     let mut positional_patterns = Vec::new();
     let mut selected_case_mode = None;
@@ -437,6 +446,7 @@ pub(crate) fn parse_args() -> Result<Options> {
     let mut pattern_files = Vec::new();
     let mut positionals = Vec::new();
     let mut regex = false;
+    let mut find_glob_inputs = false;
     while let Some(argument) = args.next() {
         if command != SearchCommand::Legacy && !argument.as_encoded_bytes().starts_with(b"-") {
             positionals.push(argument);
@@ -458,7 +468,10 @@ pub(crate) fn parse_args() -> Result<Options> {
                 super::completions::print(&next_utf8(&mut args, "--completions")?)?;
                 std::process::exit(0);
             }
-            "--glob" => options.positive.push(next_utf8(&mut args, "--glob")?),
+            "--glob" => {
+                find_glob_inputs |= command == SearchCommand::Find && positionals.is_empty();
+                options.positive.push(next_utf8(&mut args, "--glob")?);
+            }
             "--exclude" => options.negative.push(next_utf8(&mut args, "--exclude")?),
             "--ignore-file" => options
                 .ignore_files
@@ -473,20 +486,7 @@ pub(crate) fn parse_args() -> Result<Options> {
                     .push(extension.trim_start_matches('.').as_bytes().to_vec());
             }
             "--type" => {
-                options.wanted_type = match next_utf8(&mut args, "--type")?.as_str() {
-                    "file" | "f" => EntryType::File,
-                    "dir" | "directory" | "d" => EntryType::Dir,
-                    "symlink" | "link" | "l" => EntryType::Symlink,
-                    "socket" | "s" => EntryType::Socket,
-                    "fifo" | "pipe" | "p" => EntryType::Fifo,
-                    "block-device" | "b" => EntryType::BlockDevice,
-                    "char-device" | "c" => EntryType::CharDevice,
-                    other => {
-                        return Err(AppError(format!(
-                            "invalid --type {other}; expected file, dir, symlink, socket, fifo, block-device, or char-device"
-                        )));
-                    }
-                };
+                options.wanted_type = next_utf8(&mut args, "--type")?.parse()?;
                 if !selected_type {
                     options.entry_types.clear();
                     selected_type = true;
@@ -494,6 +494,10 @@ pub(crate) fn parse_args() -> Result<Options> {
                 if !options.entry_types.contains(&options.wanted_type) {
                     options.entry_types.push(options.wanted_type);
                 }
+            }
+            "--where" => {
+                find_glob_inputs |= command == SearchCommand::Find && positionals.is_empty();
+                options.predicate = Some(next_utf8(&mut args, "--where")?.parse()?);
             }
             "--empty" => options.require_empty = true,
             "--executable" => options.require_executable = true,
@@ -727,10 +731,20 @@ pub(crate) fn parse_args() -> Result<Options> {
             "--explain" => options.explain = true,
             "--why" => options.why = Some(PathBuf::from(next_os(&mut args, "--why")?)),
             "--config" => {
-                next_os(&mut args, "--config")?;
+                if config_path
+                    .replace(PathBuf::from(next_os(&mut args, "--config")?))
+                    .is_some()
+                {
+                    return Err(AppError("--config may be specified only once".into()));
+                }
             }
             "--profile" => {
-                next_utf8(&mut args, "--profile")?;
+                if profile
+                    .replace(next_utf8(&mut args, "--profile")?)
+                    .is_some()
+                {
+                    return Err(AppError("--profile may be specified only once".into()));
+                }
             }
             "--strict" => options.strict = true,
             "-" if command == SearchCommand::Grep => positionals.push(argument),
@@ -756,10 +770,25 @@ pub(crate) fn parse_args() -> Result<Options> {
             _ => simple.push(text.to_owned()),
         }
     }
+    if load_config {
+        if let Some(path) = config_path {
+            let options = config::load(&path, profile.as_deref())?;
+            return parse_arguments(arguments, command, Some(options));
+        }
+        if profile.is_some() {
+            return Err(AppError(
+                "--profile requires an explicit --config file".into(),
+            ));
+        }
+    }
     if command != SearchCommand::Legacy {
-        let mut values = positionals.into_iter();
+        let mut values = positionals.into_iter().peekable();
         let explicit_patterns = !options.content.is_empty() || !pattern_files.is_empty();
-        if command != SearchCommand::Grep || !explicit_patterns {
+        let glob_inputs = find_glob_inputs && !regex;
+        if glob_inputs && values.peek().is_some_and(|value| value.is_empty()) {
+            values.next();
+        }
+        if !glob_inputs && (command != SearchCommand::Grep || !explicit_patterns) {
             if let Some(value) = values.next() {
                 let pattern = value
                     .into_string()
@@ -928,18 +957,6 @@ fn context_lines(args: &mut impl Iterator<Item = OsString>, flag: &str) -> Resul
         .ok_or_else(|| AppError(format!("{flag} expects a line count between 0 and 1024")))
 }
 
-fn has_immediate_control(arguments: &[OsString]) -> bool {
-    arguments
-        .iter()
-        .take_while(|argument| *argument != "--")
-        .any(|argument| {
-            argument == "-h"
-                || argument == "--help"
-                || argument == "--version"
-                || argument == "--completions"
-        })
-}
-
 fn positive_integer(value: &str, option: &str) -> Result<usize> {
     let result = value
         .parse::<usize>()
@@ -1044,7 +1061,7 @@ Usage: branchcut grep [OPTIONS] PATTERN [PATH...]
 
   branchcut grep TODO src/
   branchcut grep -i -C 2 'connection refused' logs/
-  branchcut-regex grep -E 'ERROR [0-9]+' logs/
+  branchcut grep -E 'ERROR [0-9]+' logs/
   cat app.log | branchcut grep ERROR -
 
 Paths default to the current directory. Use - for stdin and -- before a
@@ -1052,7 +1069,7 @@ pattern or path that starts with a dash. Exit codes: 0 match, 1 no match,
 2 error.
 
 Matching:
-  -E, --regex             Regular expressions (branchcut-regex)
+  -E, --regex             Regular expressions (requires the regex feature)
   -F, --fixed-strings     Literal pattern (default)
   -e, --regexp PATTERN    Add a pattern (repeatable)
   -f, --pattern-file FILE Read patterns, one per line
@@ -1060,6 +1077,7 @@ Matching:
   -w, --word-regexp       Match whole words
   -x, --line-regexp       Match whole lines
   -v, --invert-match      Select nonmatching lines
+  --where EXPR            Apply a grouped file predicate before content search
   --glob GLOB             Filter paths before searching contents
   --ignore                Apply Git and .ignore rules
 
@@ -1083,14 +1101,15 @@ See branchcut --help for encoding, other output formats, and traversal options."
 Usage: branchcut find [OPTIONS] PATTERN [PATH...]
 
   branchcut find config src/
-  branchcut find --glob '**/*.rs' '' src/
-  branchcut-regex find -E '^test_.*[.]py$' tests/
+  branchcut find --glob '**/*.rs' src/
+  branchcut find -E '^test_.*[.]py$' tests/
 
 Paths default to the current directory. An empty pattern selects all names.
 
-  -E, --regex           Regular expressions (branchcut-regex)
+  -E, --regex           Regular expressions (requires the regex feature)
   -F, --fixed-strings   Literal pattern (default)
   -i, --ignore-case     Ignore case
+  --where EXPR          Group type, name, glob, ext, size and empty with and/or/not
   --full-path           Match against the root-relative path
   --glob GLOB           Filter paths by glob
   --type TYPE           Filter by entry type
@@ -1103,7 +1122,8 @@ See branchcut --help for additional path filters and output options."#
         SearchCommand::Legacy => {}
     }
     println!(
-        r#"branchcut — compile the query, cut the tree
+        r#"Branchcut searches filenames and file contents.
+Use globs, ignore rules, and metadata filters to narrow the search.
 
 USAGE:
   branchcut [PATTERN|SEARCH]
@@ -1131,6 +1151,7 @@ SEARCH OPTIONS:
   --smart-case            Ignore case unless the query has uppercase letters
   --unicode               Use Unicode scalar wildcards and case matching
   --escaped-globs         Treat backslashes as pattern escapes, not Windows separators
+  --where EXPR          Group type, name, glob, ext, size and empty with and/or/not
   --full-path             Search simple terms in the cwd-relative path
   --filename              Search simple terms in the entry name (default)
   --size EXPR             Filter by size, e.g. '>10M' (repeatable, AND)
@@ -1149,7 +1170,7 @@ SEARCH OPTIONS:
 CONTENT SEARCH:
   --content PATTERN       Search selected file contents (repeatable; alias --grep)
   --pattern-file FILE     Add patterns from a UTF-8 file, one per line
-  --regex                 Use regular expressions (in branchcut-regex)
+  --regex                 Use regular expressions (requires the regex feature)
   --content-mode MODE     Select lines matching any, all, or none of the patterns
   -w, --word-regexp       Require whole-word matches
   -x, --line-regexp       Require whole-line matches

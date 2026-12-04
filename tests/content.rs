@@ -124,7 +124,7 @@ fn find_accepts_roots_and_keeps_the_legacy_literal_shortcut() {
     let output = fixture.run(&["find", "config.json", "src"]);
     assert!(output.status.success(), "{}", stderr(&output));
     assert_eq!(stdout(&output), "src/config.json\n");
-    assert_eq!(stdout(&fixture.run(&["find"])), "find.txt\n");
+    assert_eq!(stdout(&fixture.run(&["--", "find"])), "find.txt\n");
 }
 
 #[test]
@@ -443,4 +443,87 @@ fn content_mode_never_emits_directories() {
 
     let output = fixture.run(&["--glob", "**/*", "--content", "needle"]);
     assert_eq!(stdout(&output), "dir/nested.txt:1:1:needle\n");
+}
+
+#[test]
+fn option_looking_literals_preserve_config_and_scope() {
+    let fixture = Fixture::new();
+    fixture.write("saved.conf", b"[default]\nglob z.txt\n");
+    fixture.write("z.txt", b"--help --config --profile\n");
+    fixture.write("other.txt", b"--help --config --profile\n");
+    for term in ["--help", "--config", "--profile"] {
+        let output = fixture.run(&["grep", "--config", "saved.conf", "-e", term, "-l"]);
+        assert!(output.status.success(), "{}", stderr(&output));
+        assert_eq!(stdout(&output), "z.txt\n");
+    }
+}
+
+#[test]
+fn explicit_directory_uses_invocation_rule_file_and_explains_the_selection() {
+    let fixture = Fixture::new();
+    fixture.write("rules", b"skip.txt\n");
+    fixture.write("src/keep.txt", b"hit\n");
+    fixture.write("src/skip.txt", b"hit\n");
+    let output = fixture.run(&[
+        "grep",
+        "hit",
+        "src",
+        "--ignore-file",
+        "rules",
+        "--sort",
+        "--explain-matches",
+        "--json",
+    ]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let text = stdout(&output);
+    assert!(
+        text.contains("src/keep.txt") && text.contains("positive patterns:"),
+        "{text}"
+    );
+    assert!(!text.contains("src/skip.txt"));
+    assert!(
+        stdout(&fixture.run(&["grep", "absent", "--why", "src/keep.txt"]))
+            .contains("ELIGIBLE FOR CONTENT SEARCH")
+    );
+    assert_eq!(
+        stdout(&fixture.run(&["find", "--glob", "keep*.txt", "src"])),
+        "src/keep.txt\n"
+    );
+    assert_eq!(
+        stdout(&fixture.run(&["find", "keep", "--glob", "**/*.txt", "src"])),
+        "src/keep.txt\n"
+    );
+    assert!(stdout(&fixture.run(&["grep"])).contains("Usage: branchcut grep"));
+}
+
+#[test]
+fn open_stdin_delivers_a_match_before_eof() {
+    use std::{sync::mpsc, time::Duration};
+    let mut child = Command::new(env!("CARGO_BIN_EXE_branchcut"))
+        .args(["grep", "hit", "-", "--first"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = child.stdin.take().unwrap();
+    input.write_all(b"hit\n").unwrap();
+    input.flush().unwrap();
+    let (done, result) = mpsc::channel();
+    let worker = std::thread::spawn(move || done.send(child.wait_with_output().unwrap()).ok());
+    let output = result.recv_timeout(Duration::from_secs(5));
+    drop(input);
+    worker.join().unwrap();
+    assert_eq!(
+        stdout(&output.expect("first match should not need EOF")),
+        "-:1:1:hit\n"
+    );
+}
+
+#[test]
+fn early_stop_does_not_inspect_later_inputs() {
+    let fixture = Fixture::new();
+    fixture.write("hit.txt", b"hit\n");
+    let output = fixture.run(&["grep", "hit", "hit.txt", "absent", "--first"]);
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output), "hit.txt:1:1:hit\n");
 }

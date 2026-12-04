@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Complete command-line reference for Branchcut 0.3.0.
+description: Command-line reference for the current Branchcut source.
 icon: SquareTerminal
 ---
 
@@ -18,7 +18,7 @@ Files are the default result type. Hidden paths are excluded, traversal uses ada
 
 ## Command selection
 
-`find` searches filenames or root-relative paths, and `grep` searches contents. Both use literal patterns by default. The optional executable supports `branchcut-regex find -E PATTERN` and `branchcut-regex grep -E PATTERN`. `-F` explicitly selects literals. Paths default to the current directory.
+`find` searches filenames or root-relative paths, and `grep` searches contents. Both use literal patterns by default. The default build supports `branchcut find -E PATTERN` and `branchcut grep -E PATTERN`. `-F` explicitly selects literals. Paths default to the current directory.
 
 ```sh
 branchcut find config src/
@@ -30,7 +30,7 @@ branchcut grep ERROR -
 
 `grep -e` (`--regexp`) and `-f` (`--pattern-file`) supply patterns explicitly. When either is present, all remaining positionals are paths. In `grep`, positional `-` reads standard input. `find` accepts an empty pattern to select all names, for example `branchcut find '' src/ --glob '**/*.rs'`. Use `branchcut grep --help` or `branchcut find --help` for focused help.
 
-Bare `branchcut grep` and `branchcut find` retain the original one-word filename shortcut. Use `branchcut -- grep find` to treat both words as ordinary literal search terms. The legacy flag-based interface remains available, including `--content` and `--regex`.
+Bare `branchcut grep` and `branchcut find` show command-specific help. Use `branchcut -- grep` or `branchcut -- find` for literal filename searches.
 
 ## Query inputs
 
@@ -40,7 +40,7 @@ Bare `branchcut grep` and `branchcut find` retain the original one-word filename
 | `--exclude PATTERN` | Add an exclusion. Repeatable. |
 | `--and TEXT` | Require an additional literal search term; repeatable. |
 | `--content PATTERN`, `--grep PATTERN` | Search selected regular files. See [Content search](#content-search). |
-| `branchcut-regex find -E PATTERN [PATH...]` | Match a filename regex. `--full-path` selects slash-separated root-relative paths. |
+| `branchcut find -E PATTERN [PATH...]` | Match a filename regex. `--full-path` selects slash-separated root-relative paths. |
 | positional glob | Shorthand when the argument contains glob syntax. |
 | positional text | Literal filename containment search; case behavior is controlled by the case-mode options. |
 | `--cwd PATH` | Set the filesystem root. Output remains relative to it. |
@@ -81,6 +81,26 @@ An unrecognized option is an error. Put `--` before a literal term that begins w
 | `--contents-first` | Emit matching directories after descendants; selects sequential traversal. |
 | `--escaped-globs` | Treat backslashes as pattern escapes instead of Windows path separators. |
 
+### Grouped file predicates
+
+```bash
+branchcut --where '(type file and name *.log and size >100MiB) or (type dir and empty)'
+branchcut find --where 'glob src/**/*.rs and not name "old *"' .
+```
+
+Quote the whole expression so the shell passes it as one argument. Use parentheses to group tests. Without parentheses, `not` binds first, followed by `and`, then `or`. Tests run left to right and stop once the result is known. Put cheap type or name checks before size or directory-emptiness tests.
+
+| Test | Meaning |
+|---|---|
+| `type KIND` | Any supported entry type or its CLI alias |
+| `name GLOB` | Glob against the filename |
+| `glob GLOB` | Glob against the root-relative path |
+| `ext EXTENSION` | Final filename extension, with an optional leading dot |
+| `size COMPARISON` | Size of a regular file, using the units and comparisons from `--size` |
+| `empty` | Zero-byte regular file or directory containing no entries |
+
+Quote a value inside the expression if it contains whitespace or parentheses. With `--where`, filename searches consider all supported entry types unless `--type` narrows them. Content search still selects regular files. Global globs, exclusions, ignores and other CLI filters apply to the whole expression. Grouped globs filter candidates; use a top-level `--glob` for a shared prefix that should narrow traversal. Saved profiles accept `where EXPRESSION`.
+
 Different case-mode options cannot be combined. By default, wildcard matching is byte-oriented and case folding is ASCII-only; non-ASCII bytes are exact. `--unicode` opts valid UTF-8 names into Unicode scalar wildcard matching and simple lowercase case matching. It does not perform full Unicode case folding, normalization, or grapheme matching; invalid native byte names fall back to byte matching. Ignore-file rules are case-sensitive regardless of these options. Case-insensitive mode searches from cwd because literal-prefix root narrowing could miss differently cased directory names on case-sensitive filesystems. On Windows, full-path literal matching treats either slash form as a separator; emitted paths retain native spelling.
 
 Saved profiles use an explicit `--config FILE` path and independent named sections; see [Saved project queries](../guides/project-queries.md). Profile query options are loaded first. Command-line scalar options override the profile, and repeatable query options append. Output and execution behavior stays on the command line.
@@ -102,7 +122,7 @@ Content reads apply only to selected regular files. Globs, exclusions, ignore ru
 | `PATTERN` | Positional literal pattern for `grep`. |
 | `-e PATTERN`, `--regexp PATTERN` | Add a pattern. Repeatable. Remaining positionals are paths. |
 | `-f FILE`, `--pattern-file FILE` | Add UTF-8 patterns, one per line. Remaining positionals are paths. |
-| `-E`, `--regex` | Interpret patterns as Rust regexes in `branchcut-regex`. |
+| `-E`, `--regex` | Interpret patterns as Rust regexes. |
 | `-F`, `--fixed-strings` | Interpret patterns literally. Default. |
 | `--content-mode any\|all\|none` | Select lines matching any pattern, every pattern, or no pattern. |
 | `-w`, `--word-regexp` | Require word boundaries. Also works with literal patterns. |
@@ -128,7 +148,7 @@ Content reads apply only to selected regular files. Globs, exclusions, ignore ru
 | `--explain-matches` | Add path-selection reasons to result records. |
 | `--summary` | Add totals to structured output or to stderr in text mode. |
 
-The ordinary CLI uses literal matching. Build the optional regex executable from a checkout with `cargo install --locked --path integrations/content-regex`. `branchcut-regex find -E PATTERN` selects names or paths, while `branchcut-regex grep -E PATTERN` selects content lines. The integration has its own declared dependency graph.
+Literal matching is the default search mode. Regex support is included in the default build and can be omitted with `--no-default-features`. `branchcut find -E PATTERN` selects names or paths, while `branchcut grep -E PATTERN` selects content lines.
 
 Line numbers and columns are one-based. Columns count decoded UTF-8 bytes. Structured `byte_offset` and spans are zero-based decoded byte coordinates after BOM removal, and span ends are exclusive. `--json` aliases JSONL in content mode. `--json-metadata` adds file facts to JSON/JSONL records. `--format` accepts content fields including `{path}`, `{line}`, `{column}`, `{text}`, and `{spans}`.
 

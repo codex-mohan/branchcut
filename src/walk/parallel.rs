@@ -595,7 +595,11 @@ impl<'a> ParallelWorker<'a> {
                         .states_match(&positive, &negative, &name, &relative)
                         && self.plan.extension_matches(&name)
                         && self.plan.depth_matches(depth))
-                && self.passes_entry_metadata(&entry.path(), followed_metadata.as_ref())?
+                && self.passes_entry_metadata(
+                    &entry.path(),
+                    file_type,
+                    followed_metadata.as_ref(),
+                )?
             {
                 if self.needs_path {
                     self.emit(relative.clone());
@@ -627,7 +631,11 @@ impl<'a> ParallelWorker<'a> {
                                     .states_match(&positive, &negative, &name, relative)
                             },
                         ))
-                && self.passes_entry_metadata(&entry.path(), followed_metadata.as_ref())?
+                && self.passes_entry_metadata(
+                    &entry.path(),
+                    file_type,
+                    followed_metadata.as_ref(),
+                )?
             {
                 if self.needs_path {
                     self.emit(relative.expect("path consumers require a relative path"));
@@ -644,9 +652,10 @@ impl<'a> ParallelWorker<'a> {
     fn passes_metadata(
         &mut self,
         absolute: &std::path::Path,
+        kind: fs::FileType,
         cached: Option<&fs::Metadata>,
     ) -> io::Result<bool> {
-        match metadata_matches(self.plan, absolute, &mut self.stats, self.now, cached) {
+        match metadata_matches(self.plan, absolute, kind, &mut self.stats, self.now, cached) {
             Ok(matches) => Ok(matches),
             Err(error) => {
                 self.record_error(absolute, error)?;
@@ -658,12 +667,13 @@ impl<'a> ParallelWorker<'a> {
     fn passes_entry_metadata(
         &mut self,
         absolute: &std::path::Path,
+        kind: fs::FileType,
         cached: Option<&fs::Metadata>,
     ) -> io::Result<bool> {
-        if !self.plan.needs_metadata() {
+        if self.plan.query().predicate.is_none() && !self.plan.needs_metadata() {
             return Ok(true);
         }
-        self.passes_metadata(absolute, cached)
+        self.passes_metadata(absolute, kind, cached)
     }
 }
 
@@ -720,16 +730,22 @@ pub(crate) fn visit_parallel<V: Visitor>(
         && plan.extension_matches(root_name)
         && plan.depth_matches(plan.root_relative.components().count())
     {
-        let selected =
-            match metadata_matches(plan, &plan.root, &mut stats, now, Some(&start.metadata)) {
-                Ok(selected) => selected,
-                Err(error) if strict => return Err(error),
-                Err(error) => {
-                    stats.errors += 1;
-                    visitor.error(&plan.root, &error)?;
-                    false
-                }
-            };
+        let selected = match metadata_matches(
+            plan,
+            &plan.root,
+            start.file_type,
+            &mut stats,
+            now,
+            Some(&start.metadata),
+        ) {
+            Ok(selected) => selected,
+            Err(error) if strict => return Err(error),
+            Err(error) => {
+                stats.errors += 1;
+                visitor.error(&plan.root, &error)?;
+                false
+            }
+        };
         if selected {
             stats.matches += 1;
             let outcome = if visitor_needs_path {
@@ -907,6 +923,7 @@ pub(crate) fn run_parallel(
             match metadata_matches(
                 plan,
                 &plan.root,
+                start.file_type,
                 &mut initial_stats,
                 now,
                 Some(&start.metadata),
@@ -954,7 +971,7 @@ pub(crate) fn run_parallel(
         )
         && plan.extension_matches(plan.root.file_name().unwrap_or_default())
         && plan.depth_matches(plan.root_relative.components().count())
-        && main_worker.passes_metadata(&plan.root, Some(&start.metadata))?
+        && main_worker.passes_metadata(&plan.root, start.file_type, Some(&start.metadata))?
     {
         main_worker.output.push(plan.root_relative.clone());
         main_worker.stats.matches += 1;

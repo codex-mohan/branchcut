@@ -31,6 +31,6 @@ branchcut --glob 'src/**/*.rs' --gitignore --limit 10
 
 ## Release status
 
-The [release archives](https://github.com/codex-mohan/branchcut/releases) cover Windows x64, Linux x64, Intel Mac, and Apple Silicon. In v0.3.0, the ordinary `branchcut` executable supports literal content search. `branchcut-regex` adds regular expressions for filenames, paths, and content lines. See the [content search guide](./guides/content-search.md) for inputs, results, and examples.
+The [release archives](https://github.com/codex-mohan/branchcut/releases) cover Windows x64, Linux x64, Intel Mac, and Apple Silicon. `branchcut grep` searches file contents. Use `-E` with `find` or `grep` for regex in new default builds. See the [content search guide](./guides/content-search.md) for inputs, results, and examples.
 
 See [how traversal works](./concepts/traversal-and-pruning.md) and the [measured timings and memory usage](./evidence/current-cli-comparison.md).

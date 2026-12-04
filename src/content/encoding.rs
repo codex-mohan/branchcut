@@ -100,7 +100,18 @@ pub(super) fn prepare<R: Read>(
     while filled < probe.len() {
         match reader.read(&mut probe[filled..]) {
             Ok(0) => break,
-            Ok(n) => filled += n,
+            Ok(n) => {
+                filled += n;
+                // Once a BOM is ruled out, wait only for the requested binary sample.
+                let prefix = &probe[..filled];
+                if filled >= binary_probe.min(probe_limit)
+                    && ![UTF8_BOM, UTF16_LE_BOM, UTF16_BE_BOM]
+                        .iter()
+                        .any(|bom| bom.starts_with(prefix) && bom.len() > filled)
+                {
+                    break;
+                }
+            }
             Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
             Err(error) => return Err(error),
         }

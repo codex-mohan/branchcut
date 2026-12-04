@@ -22,24 +22,24 @@ const searchApi = `${basePath}/api/search`;
 
 export const metadata: Metadata = {
   title: {
-    default: 'Branchcut — compile the query, cut the tree',
+    default: 'Branchcut | File and content search',
     template: '%s · Branchcut',
   },
   description:
-    'A modular, zero-crate-core Rust filesystem query engine that compiles queries into pruned traversal plans.',
+    'Find files and search their contents with globs, ignore rules, and metadata filters.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   openGraph: {
     type: 'website',
-    title: 'Branchcut — compile the query, cut the tree',
+    title: 'Branchcut | File and content search',
     description:
-      'A modular, zero-crate-core Rust filesystem query engine that plans before it walks.',
+      'Find files and search their contents with Branchcut. Globs, ignore rules, and metadata filters narrow each search.',
     images: ['/og.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Branchcut — compile the query, cut the tree',
+    title: 'Branchcut | File and content search',
     description:
-      'A modular, zero-crate-core Rust filesystem query engine that plans before it walks.',
+      'Find files and search their contents with Branchcut. Globs, ignore rules, and metadata filters narrow each search.',
     images: ['/og.png'],
   },
 };

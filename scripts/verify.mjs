@@ -194,7 +194,7 @@ async function main() {
       if (testCase.hidden) baseArgs.push('--hidden');
       baseArgs.push('--type', 'file', '--sort', '--json');
 
-      const sequential = run(options.binary, baseArgs);
+      const sequential = run(options.binary, [...baseArgs, '--threads', '1']);
       const sequentialPaths = sequential.stdout.trim()
         ? sequential.stdout.trimEnd().split(/\r?\n/).map((line) => JSON.parse(line).path)
         : [];

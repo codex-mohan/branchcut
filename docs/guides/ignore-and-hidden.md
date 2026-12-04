@@ -29,7 +29,7 @@ branchcut --glob '**/*' --ignore
 branchcut --glob '**/*' --ignore-file .branchcut-ignore
 ```
 
-`--gitignore` reads applicable Git ignore configuration, global excludes, repository `info/exclude`, and root/nested `.gitignore` files. `--ignore` enables those sources and root/nested `.ignore` files. `--ignore-file` adds named rule files even without discovery; each file is applied at highest priority, in command-line order. The precedence is Git sources, then `.ignore`, then explicit `--ignore-file` rules. Within a source level, later matching rules override earlier ones.
+`--gitignore` reads applicable Git ignore configuration, global excludes, repository `info/exclude`, and root/nested `.gitignore` files. `--ignore` enables those sources and root/nested `.ignore` files. `--ignore-file` adds named rule files even without discovery; relative filenames resolve from the original query cwd for every positional input. Each file is applied at highest priority, in command-line order. The precedence is Git sources, then `.ignore`, then explicit `--ignore-file` rules. Within a source level, later matching rules override earlier ones.
 
 Git config include files are read where their paths can be resolved. `includeIf gitdir:`, `includeIf gitdir/i:`, and `includeIf onbranch:` are supported. `includeIf hasconfig:` is unsupported and reported as an ignore-source error. Branchcut honors `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM`, and reads `GIT_CONFIG_SYSTEM` only when that path is explicitly set; it does not guess an implicit system config path on Windows. It does not read Git's command-line `-c` settings or `GIT_CONFIG_COUNT` overrides.
 

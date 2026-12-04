@@ -282,7 +282,8 @@ fn depth_is_cwd_relative_even_when_a_literal_prefix_narrows_the_walk() {
         fixture.run(&["--glob", "src/**/*.rs", "--max-depth", "1", "--stats"]);
     assert_success(&before_narrowed_root);
     assert!(output_lines(&before_narrowed_root).is_empty());
-    assert_eq!(stat(&before_narrowed_root, "directories opened"), 0);
+    // Only the parent is opened to verify the literal prefix spelling.
+    assert_eq!(stat(&before_narrowed_root, "directories opened"), 1);
 
     let min_depth = fixture.run(&["--glob", "**/*.rs", "--min-depth", "2"]);
     assert_success(&min_depth);
@@ -635,4 +636,92 @@ fn config_directory_and_relative_cwd_anchor_saved_queries() {
         .expect("run nested profile without an explicit --cwd");
     assert_success(&nested);
     assert_eq!(output_lines(&nested), ["nested.rs"]);
+}
+
+#[test]
+fn grouped_filters_short_circuit_and_agree_across_entry_points() {
+    use branchcut::Predicate;
+    let fixture = Fixture::new();
+    fixture.write("logs/big.log", b"123456");
+    fixture.write("logs/little.log", b"1");
+    fixture.write("logs/big.txt", b"123456");
+    fs::create_dir(fixture.0.join("vacant")).unwrap();
+    let expr = "(type file and ext log and size >3B) or (type dir and empty)";
+    let expected = ["logs/big.log", "vacant"];
+    for workers in ["1", "2"] {
+        let out = fixture.run(&["--where", expr, "--sort", "--threads", workers]);
+        assert_success(&out);
+        assert_eq!(output_lines(&out), expected);
+        let mut query = Query::matching(Predicate::Any(vec![
+            Predicate::All(vec![
+                Predicate::Type(EntryType::File),
+                Predicate::Extension("log".into()),
+                Predicate::Size(">3B".parse().unwrap()),
+            ]),
+            Predicate::All(vec![Predicate::Type(EntryType::Dir), Predicate::Empty]),
+        ]));
+        query.cwd = fixture.0.clone();
+        let plan = query.compile().unwrap();
+        let result = plan
+            .collect_parallel(workers.parse().unwrap(), true)
+            .unwrap();
+        assert_eq!(result.paths.len(), 2);
+        assert_eq!(result.report.stats.metadata_calls, 3); // root plus two .log lengths
+        for path in expected {
+            assert!(result.paths.contains(&PathBuf::from(path)));
+            assert!(plan.explain_path(path).unwrap().selected);
+        }
+        assert!(!plan.explain_path("logs/big.txt").unwrap().selected);
+    }
+    fixture.write("logs/(old file).txt", b"");
+    let out = fixture.run(&[
+        "--where",
+        r#"name "(old file).txt" or glob logs/*.log and not name little*"#,
+        "--sort",
+    ]);
+    assert_success(&out);
+    assert_eq!(output_lines(&out), ["logs/(old file).txt", "logs/big.log"]);
+    let out = Command::new(env!("CARGO_BIN_EXE_branchcut"))
+        .current_dir(&fixture.0)
+        .args(["find", "--where", "type file and size >3B", "logs"])
+        .output()
+        .unwrap();
+    assert_success(&out);
+    assert_eq!(output_lines(&out).len(), 2);
+    fixture.write("queries", b"[logs]\nwhere name *.log and size >3B\n");
+    let profile = fixture.run(&[
+        "--config",
+        fixture.0.join("queries").to_str().unwrap(),
+        "--profile",
+        "logs",
+    ]);
+    assert_success(&profile);
+    assert_eq!(output_lines(&profile), ["logs/big.log"]);
+    let grep = Command::new(env!("CARGO_BIN_EXE_branchcut"))
+        .current_dir(&fixture.0)
+        .args(["grep", "--where", "ext log and not size <3B", "-l", "123"])
+        .output()
+        .unwrap();
+    assert_success(&grep);
+    assert_eq!(output_lines(&grep), ["logs/big.log"]);
+}
+
+#[test]
+fn grouped_predicates_reject_incomplete_expressions_and_excess_nesting() {
+    for expr in [
+        "",
+        "empty or",
+        "(empty",
+        "empty empty",
+        "not )",
+        "size xxx",
+        "name \"unterminated",
+    ] {
+        assert!(expr.parse::<branchcut::Predicate>().is_err(), "{expr}");
+    }
+    assert!(
+        format!("{}empty", "not ".repeat(80))
+            .parse::<branchcut::Predicate>()
+            .is_err()
+    );
 }

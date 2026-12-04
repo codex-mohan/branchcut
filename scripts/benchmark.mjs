@@ -193,11 +193,11 @@ async function filesystemInfo(root) {
     try {
       const result = run('pwsh', [
         '-NoProfile', '-NonInteractive', '-Command',
-        `$volume = Get-Volume -DriveLetter '${drive}' -ErrorAction Stop; [Console]::Out.Write($volume.FileSystem)`,
+        `[Console]::Write([System.IO.DriveInfo]::new('${drive}').DriveFormat)`,
       ]).stdout.trim();
       return { name: result || 'unknown' };
     } catch {
-      return { name: 'unknown', detail: 'Get-Volume was unavailable or returned no filesystem name' };
+      return { name: 'unknown', detail: 'could not read the corpus volume format' };
     }
   }
   try {

@@ -1,6 +1,6 @@
 use branchcut::{ContentMatchOptions, ContentMatcher, ContentSpan};
 use regex::bytes::{Regex, RegexBuilder};
-use std::{io, process::ExitCode, sync::Arc};
+use std::{io, sync::Arc};
 
 // Bound the amount of compiled state a pattern set can keep per thread.
 const MAX_PATTERNS: usize = 128;
@@ -8,10 +8,6 @@ const REGEX_COMPILED_LIMIT: usize = 2 * 1024 * 1024;
 const REGEX_CACHE_LIMIT: usize = 128 * 1024;
 // Pass one additional span so the scanner can report its per-line limit.
 const SPAN_OVERFLOW: usize = 65_537;
-
-fn main() -> ExitCode {
-    branchcut::cli::run_with_content_matcher(compile)
-}
 
 struct RegexMatcher(Vec<Regex>);
 
@@ -24,12 +20,21 @@ impl ContentMatcher for RegexMatcher {
         out.clear();
         if all {
             for (pattern, regex) in self.0.iter().enumerate() {
-                let room = SPAN_OVERFLOW - out.len();
-                out.extend(regex.find_iter(line).take(room).map(|found| ContentSpan {
-                    start: found.start(),
-                    end: found.end(),
-                    pattern,
-                }));
+                let mut offset = 0;
+                while offset <= line.len() {
+                    let Some(found) = regex.find_at(line, offset) else {
+                        break;
+                    };
+                    out.push(ContentSpan {
+                        start: found.start(),
+                        end: found.end(),
+                        pattern,
+                    });
+                    if out.len() == SPAN_OVERFLOW || found.start() == line.len() {
+                        break;
+                    }
+                    offset = found.start() + 1;
+                }
                 if out.len() == SPAN_OVERFLOW {
                     return;
                 }
@@ -57,7 +62,7 @@ fn span_order(span: &ContentSpan) -> (usize, usize, usize) {
     (span.start, span.pattern, span.end)
 }
 
-fn compile(
+pub(crate) fn compile(
     patterns: &[Vec<u8>],
     options: ContentMatchOptions,
 ) -> io::Result<Arc<dyn ContentMatcher>> {
@@ -149,7 +154,7 @@ mod tests {
                 b"E12 X9",
                 true
             ),
-            [(0, 2, 1), (1, 3, 0), (5, 6, 0), (6, 6, 2)]
+            [(0, 2, 1), (1, 3, 0), (2, 3, 0), (5, 6, 0), (6, 6, 2)]
         );
     }
 
@@ -190,7 +195,7 @@ mod tests {
         };
         assert_eq!(
             spans(&["é.*e"], insensitive, "ÉTÉE".as_bytes(), true),
-            [(0, 6, 0)]
+            [(0, 6, 0), (3, 6, 0)]
         );
         assert_eq!(
             spans(
@@ -199,7 +204,7 @@ mod tests {
                 b"a\xff\xffz",
                 true
             ),
-            [(1, 3, 0)]
+            [(1, 3, 0), (2, 3, 0)]
         );
     }
 

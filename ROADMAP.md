@@ -89,15 +89,25 @@ Validate everyday, developer and power-user workflows with users. Package-manage
 
 ## Phase 9 — Opt-in content search
 
-**Status: implemented for v0.3.0.** `branchcut grep` scans selected regular files with any/all/none matching, word/line bounds, inversion, context, case modes, encoding detection, stdin and path lists, bounded workers, and exact line/file limits. Results support text, JSONL, JSON, CSV, TSV, templates, span provenance, explanations, and summaries. The separately built `branchcut-regex` executable adds filename/path regex and line-oriented content regex. The ordinary CLI and library retain an empty third-party dependency graph.
+**Status: implemented for v0.3.0.** `branchcut grep` scans selected regular files with any/all/none matching, word/line bounds, inversion, context, case modes, encoding detection, stdin and path lists, bounded workers, and exact line/file limits. Results support text, JSONL, JSON, CSV, TSV, templates, span provenance, explanations, and summaries. The default CLI now includes filename/path and line-oriented content regex through Cargo features. The minimal build and core engine remain dependency-free.
 
 **Remaining evaluation:** capture-group output, multiline content matching, and replacement. Compare content-search throughput and memory on representative workloads and retain losses before claiming performance. Release status is established by the published tag and CI artifacts, separately from this implementation inventory.
 
-**Exit criteria met:** content reads happen only when requested; filename and metadata queries keep their semantics; the core and ordinary CLI remain std-only.
+**Exit criteria met:** content reads happen only when requested; filename and metadata queries keep their semantics; the core and minimal CLI build remain std-only.
+
+## Required - Native Rust bindings for Python and JavaScript/TypeScript
+
+**Status: filesystem query bindings implemented and verified from locally installed packages on Windows x64.** Build instructions are available for [Python](bindings/python/README.md) and [Node.js](bindings/node/README.md). Registry distribution, cross-platform execution, and comparative benchmarks are pending.
+
+Both SDKs must call the existing Branchcut Rust query engine in process. A Python data-preparation job can reuse a compiled query across dataset roots. A JavaScript or TypeScript build tool can stream source paths and cancel traversal when its consumer exits.
+
+- Package the Python binding as wheels using PyO3 and maturin. Package the Node.js binding as a native Node-API addon using napi-rs, with a JavaScript entry point and TypeScript declarations in the same npm package. Keep binding dependencies in the adapter packages.
+- Start with compiling a query, including grouped predicates, and streaming paths through a Python iterator or a Node async iterator. Preserve native filenames losslessly, distinguish empty results from traversal errors, and stop traversal when an iterator closes. Evaluate content-search records after path search works end to end.
+- Before release, install the wheels and npm package in clean Windows, Linux, and macOS environments. Exercise the Node.js package from both plain JavaScript and TypeScript. Compare results with the Rust SDK and measure one-shot and repeated queries against invoking the CLI from each language. Record time to first path, total time, and peak memory on a slow consumer.
 
 ## Scope guardrails
 
-- Preserve the zero-third-party-crate core and the std-only ordinary CLI.
+- Preserve the zero-third-party-crate core and the std-only minimal CLI.
 - Keep optional integration dependencies outside the core dependency graph.
 - Ship one package and a library boundary before considering a multi-package workspace.
 - Do not combine semantic changes with the library extraction.

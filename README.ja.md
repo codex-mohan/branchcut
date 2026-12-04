@@ -79,6 +79,12 @@ branchcut --glob 'src/**/*.rs'
 branchcut config
 ```
 
+
+```sh
+branchcut grep TODO src/ --glob '**/*.rs'
+branchcut grep -E 'TODO|FIXME' src/
+```
+
 パターン、除外条件、ファイルの絞り込み条件、結果件数の上限を組み合わせます。
 
 ```sh
@@ -146,7 +152,7 @@ branchcut --glob '**/*.log' --json-metadata
 各結果を引数として直接コマンドに渡し、シェルによるパスの解釈を介さずに実行します。
 
 ```sh
-branchcut --glob '**/*.tmp' --exec 'rm {}'
+branchcut --glob '**/*.tmp' --exec 'echo {}' --exec-preview
 ```
 
 結果が多い場合は、`--exec-batch` でパスを上限付きのグループにまとめて実行できます。`--exec-preview` を使うと、コマンドを実行せずに引数リストを確認できます。プレースホルダー、プラットフォームごとの詳細、失敗時の動作については、[出力とコマンド実行](docs/guides/output-and-exec.md)を参照してください。

@@ -231,11 +231,25 @@ fn explain_path(
         );
     }
 
+    if let Some(predicate) = &plan.query().predicate {
+        record(
+            &mut checks,
+            "grouped predicate",
+            predicate.matches(
+                plan,
+                &absolute,
+                file_type,
+                &mut || Ok(metadata.len()),
+                &mut crate::Stats::default(),
+            )?,
+            predicate.to_string(),
+        );
+    }
     if plan.needs_metadata() {
         record(
             &mut checks,
             "metadata predicates",
-            plan.matches_metadata(&metadata, &absolute, now)?,
+            plan.matches_metadata(&metadata, &absolute, now, &mut crate::Stats::default())?,
             metadata_detail(plan),
         );
     } else {

@@ -90,9 +90,10 @@ Relative hot-path observations:
 ```text
 fast-glob / Branchcut:  1.70x
 tinyglobby / Branchcut: 1.61x
-zlob / Branchcut:       6.04x
 ```
 
+
+The zlob figure above is an average from a temporary API harness. Its individual samples are unavailable. Refer to the [later CLI comparison](docs/evidence/current-cli-comparison.md) for the reproducible zlob comparison.
 
 ## Cold CLI speed
 

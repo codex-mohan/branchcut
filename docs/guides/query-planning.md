@@ -56,7 +56,7 @@ The requested file type and extension set. Specialized suffix matching handles c
 
 Size and time filters request metadata only after type, path, extension, and glob checks pass; one fetch is shared by the requested predicates. Queries without those filters avoid per-entry metadata calls. A size filter requires regular-file selection. A time filter on a directory affects that directory's result only and never removes its descendants from traversal.
 
-Case-insensitive matching disables literal-prefix root narrowing because directory names may differ in ASCII case on case-sensitive filesystems. `--explain` reports the disabled prefix. Depth is always relative to `--cwd`, even when traversal begins at a deeper literal-prefix root.
+Case-sensitive traversal verifies the spelling of prefix components against directory entries before entering them. These directory opens and entries contribute to `--stats`. Case-insensitive matching disables literal-prefix root narrowing because directory names may differ in ASCII case on case-sensitive filesystems. `--explain` reports the disabled prefix. Depth is always relative to `--cwd`, even when traversal begins at a deeper literal-prefix root.
 
 ### Termination
 

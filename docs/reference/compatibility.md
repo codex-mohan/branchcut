@@ -11,7 +11,7 @@ Branchcut intentionally implements a focused filesystem-query surface. It is not
 - `*`, `?`, component-level `**`;
 - byte classes, ranges, and negated classes;
 - nested/multiple brace groups and bounded stepped integer/ASCII-letter ranges;
-- component-local positive extglobs and whole-component negation;
+- component-local extglobs including nested and composed negation;
 - shared multiple positive patterns;
 - explicit subtree exclusions;
 - file, directory, and symlink result types;
@@ -26,7 +26,7 @@ Branchcut intentionally implements a focused filesystem-query surface. It is not
 - native NUL-delimited output, absolute path output, and bounded batch command execution;
 - bounded parallel traversal;
 - opt-in literal content search with any/all/none patterns, word/line bounds, inversion, context, explicit inputs, and streaming encodings;
-- optional filename/path and line-oriented content regex in `branchcut-regex`;
+- filename/path and line-oriented content regex via `-E`;
 - content text, JSONL, JSON, CSV, TSV, templates, spans, explanations, summaries, and file-list output;
 - symlink following with cycle detection, Unix one-filesystem traversal, contents-first directory output, and bounded open-directory handling;
 - explicit named saved-query profiles;
@@ -34,7 +34,7 @@ Branchcut intentionally implements a focused filesystem-query surface. It is not
 
 ## Deliberate gaps
 
-- prefix/suffix negated extglobs and every shell-specific repetition edge case;
+- exact parity with every shell and micromatch dialect;
 - captures and watch mode;
 - multiline content matching, capture-group output, replacement, and PCRE lookaround/backreferences;
 - full Unicode case folding or normalization (the opt-in Unicode mode uses simple lowercase conversion);
@@ -60,7 +60,7 @@ Branchcut intentionally implements a focused filesystem-query surface. It is not
 - `--gitignore` loads Git ignore sources, including repository/global excludes and hierarchical `.gitignore`; `--ignore` additionally loads hierarchical `.ignore`; repeatable `--ignore-file` sources override both. Precedence is Git sources < `.ignore` < explicit files. `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM` are honored; `GIT_CONFIG_SYSTEM` is read only when explicitly set. Git `-c` and `GIT_CONFIG_COUNT` overrides are not read. Unsupported `includeIf hasconfig:` conditions are reported. An implicit Windows system config path is not guessed.
 - `--one-file-system` is Unix-only. Following directory symlinks and contents-first output use sequential traversal. At the `--max-open` limit, the walker buffers an ancestor's pending entries and closes its handle. It later resumes from those buffered entries.
 - The sequential walker uses explicit directory frames, tested at 600 components. Operating-system handle/path limits still apply; parallel queue-overflow fallback remains recursive.
-- `--content` scans only selected regular files. Literals are provided by the ordinary CLI and line-oriented regex by the optional executable. Decoded byte offsets, spans, context, encodings, input lists, output-mode compatibility, and resource bounds follow the [content guide](../guides/content-search.md). File-list modes accept NUL output, and text mode supports content templates. Content scans reject command execution and preview.
+- `--content` scans only selected regular files. Use literal patterns or pass `-E` for line-oriented regex with the default build. Decoded byte offsets, spans, context, encodings, input lists, output-mode compatibility, and resource bounds follow the [content guide](../guides/content-search.md). File-list modes accept NUL output, and text mode supports content templates. Content scans reject command execution and preview.
 
 See [feature status and replacements](./feature-status.md) for the full implemented surface and remaining gaps. The supported ignore subset includes excluded-parent semantics, checked against Git; advanced Git configuration and escaping behavior remains outside the compatibility claim.
 
@@ -77,8 +77,8 @@ Ordering is not compared unless deterministic sorting is explicitly selected.
 
 ## Command and legacy syntax
 
-The preferred commands are `branchcut find PATTERN [PATH...]` and `branchcut grep PATTERN [PATH...]`. Both default to literals. The optional executable supports regex with `branchcut-regex find -E PATTERN [PATH...]` and `branchcut-regex grep -E PATTERN [PATH...]`.
+The preferred commands are `branchcut find PATTERN [PATH...]` and `branchcut grep PATTERN [PATH...]`. Both default to literals. The default build supports regex with `branchcut find -E PATTERN [PATH...]` and `branchcut grep -E PATTERN [PATH...]`.
 
 Legacy `--content PATTERN` (alias `--grep PATTERN`) and `--regex` remain supported. Existing legacy no-match exit codes are preserved. The `grep` command follows 0 for a selected result, 1 for no result, and 2 for errors. In `grep`, `-e`/`--regexp` adds a pattern and `-f`/`--pattern-file` reads patterns; either makes all remaining positionals input paths. `-c` means per-file line counts, while `--count` remains the total line count.
 
-Bare `branchcut grep` and `branchcut find` preserve the original filename shortcut. Use `branchcut -- grep find` to search those words as ordinary terms alongside other terms.
+Bare `branchcut grep` and `branchcut find` show command-specific help. Use `branchcut -- grep` or `branchcut -- find` for literal filename searches.

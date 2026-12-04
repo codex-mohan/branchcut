@@ -6,7 +6,6 @@ on:
       - ".github/workflows/install-matrix.yml"
       - "Cargo.lock"
       - "Cargo.toml"
-      - "integrations/content-regex/**"
       - "scripts/**"
       - "src/**"
       - "tests/**"
@@ -15,7 +14,6 @@ on:
       - ".github/workflows/install-matrix.yml"
       - "Cargo.lock"
       - "Cargo.toml"
-      - "integrations/content-regex/**"
       - "scripts/**"
       - "src/**"
       - "tests/**"
@@ -61,14 +59,11 @@ jobs:
       - name: Run Clippy
         run: cargo clippy --locked --all-targets -- -D warnings
 
-      - name: Check optional regex integration formatting
-        run: cargo fmt --manifest-path integrations/content-regex/Cargo.toml -- --check
+      - name: Test dependency-free build
+        run: cargo test --locked --no-default-features --no-fail-fast
 
-      - name: Test optional regex integration
-        run: cargo test --locked --manifest-path integrations/content-regex/Cargo.toml --no-fail-fast
-
-      - name: Check optional regex integration with Clippy
-        run: cargo clippy --locked --manifest-path integrations/content-regex/Cargo.toml --all-targets -- -D warnings
+      - name: Lint dependency-free build
+        run: cargo clippy --locked --no-default-features --all-targets -- -D warnings
 
       - name: Set up Node.js for the pinned behavioral oracle
         uses: actions/setup-node@v4

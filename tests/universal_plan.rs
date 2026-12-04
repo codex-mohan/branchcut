@@ -165,7 +165,15 @@ fn universal_selection_still_validates_patterns_and_does_not_select_cwd_itself()
         ..Query::default()
     };
     for workers in [1, 4] {
-        assert!(select(&query, workers).0.is_empty());
+        assert_eq!(
+            query
+                .compile()
+                .unwrap()
+                .collect_parallel(workers, false)
+                .unwrap_err()
+                .kind(),
+            io::ErrorKind::NotADirectory
+        );
     }
 }
 
