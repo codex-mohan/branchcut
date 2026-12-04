@@ -24,4 +24,4 @@ npm --prefix bindings/node run build
 npm pack ./bindings/target/node-package
 ```
 
-Install the resulting archive with `npm install ./branchcut-node-0.3.0.tgz`. TypeScript projects use `@types/node` for Node types such as `Buffer`. The addon requires Node.js 18 or later.
+Install the resulting archive with `npm install ./branchcut-node-0.4.0.tgz`. TypeScript projects use `@types/node` for Node types such as `Buffer`. The addon requires Node.js 18 or later.

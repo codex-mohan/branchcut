@@ -1,6 +1,10 @@
-# Branchcut release notes
+# Branchcut v0.4.0
 
-Branchcut can now search file contents after narrowing the search with the same glob, ignore, and metadata filters used for filesystem queries.
+Branchcut now ships one command for filename and content searches, with regex included by default.
+
+- Use the Cargo `full` feature for the standard CLI, or build with `--no-default-features` for a dependency-free binary.
+- Combine metadata and path tests with grouped predicates. Run `branchcut` without arguments to see help.
+- Build native Python and Node.js query bindings from source. The Node.js package includes TypeScript declarations.
 
 ```sh
 branchcut config

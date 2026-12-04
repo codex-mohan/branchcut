@@ -19,7 +19,7 @@ From the repository, build and install a wheel for the current platform:
 
 ```sh
 maturin build --locked --release --manifest-path bindings/python/Cargo.toml
-python -m pip install path/to/branchcut-0.3.0-cp310-abi3-platform.whl
+python -m pip install path/to/branchcut-0.4.0-cp310-abi3-platform.whl
 ```
 
 The wheel targets CPython 3.10 and later.
