@@ -354,6 +354,32 @@ fn strict_mode_fails_on_unreadable_ignore_files() {
 }
 
 #[test]
+fn strict_narrowed_root_fails_before_output_with_one_or_four_workers() {
+    let fixture = Fixture::new();
+    fixture.write("packages/core/src/lib.rs", b"");
+    fs::create_dir(fixture.0.join("packages/.gitignore")).unwrap();
+
+    for threads in ["1", "4"] {
+        let args = [
+            "--glob",
+            "packages/core/src/**/*.rs",
+            "--gitignore",
+            "--threads",
+            threads,
+        ];
+        let best_effort = fixture.run(&args);
+        assert!(best_effort.status.success());
+        assert_eq!(stdout_lines(&best_effort), ["packages/core/src/lib.rs"]);
+        assert!(String::from_utf8_lossy(&best_effort.stderr).contains(".gitignore"));
+
+        let strict = fixture.run(&[args.as_slice(), &["--strict"]].concat());
+        assert_eq!(strict.status.code(), Some(2));
+        assert!(strict.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&strict.stderr).contains(".gitignore"));
+    }
+}
+
+#[test]
 fn parallel_limits_handle_missing_roots_without_an_option_conflict() {
     let fixture = Fixture::new();
     let missing_root = fixture.0.join("does not exist");
