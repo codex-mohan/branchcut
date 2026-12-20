@@ -13,6 +13,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut warmups = 2_usize;
     let mut limit = None;
     let mut threads = 1;
+    let mut roots = Vec::new();
     let mut streaming = false;
     let mut interactive = false;
     while let Some(arg) = args.next() {
@@ -22,6 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "--gitignore" => query.gitignore = true,
             "--ignore-case" => query.case_mode = CaseMode::Insensitive,
             "--cwd" => query.cwd = args.next().ok_or("missing cwd")?.into(),
+            "--search-path" => roots.push(args.next().ok_or("missing search path")?),
             "--glob" => query.patterns.push(args.next().ok_or("missing glob")?),
             "--exclude" => query.exclusions.push(args.next().ok_or("missing exclude")?),
             "--size" => query
@@ -38,14 +40,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             _ => return Err(format!("unknown probe option: {arg}").into()),
         }
     }
-    if iterations == 0 || threads == 0 || threads > 64 || limit == Some(0) {
+    if threads == 0 {
+        threads = std::thread::available_parallelism()
+            .map(|count| count.get().min(16))
+            .unwrap_or(1);
+    }
+    if iterations == 0 || threads > 64 || limit == Some(0) {
         return Err("invalid iteration, thread, or limit value".into());
     }
-    if threads > 1 && limit.is_some() {
-        return Err("parallel probe does not support limits".into());
+    if threads > 1 && !streaming && (limit.is_some() || !roots.is_empty()) {
+        return Err("parallel limits and search paths require --stream".into());
     }
     let started = Instant::now();
-    let plan = query.compile()?;
+    let (plan, multi_root) = if roots.is_empty() {
+        (Some(query.compile()?), None)
+    } else {
+        (None, Some(query.compile_roots(&roots)?))
+    };
     let compile_ns = started.elapsed().as_nanos();
     println!("{{\"compile_ns\":{compile_ns}}}");
     io::stdout().flush()?;
@@ -66,7 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut first = None;
         let mut count = 0;
         let stats = if threads > 1 && !streaming {
-            let result = plan.collect_parallel(threads, true)?;
+            let result = plan.as_ref().unwrap().collect_parallel(threads, true)?;
             count = result.paths.len() as u64;
             result.report.stats
         } else {
@@ -81,10 +92,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     ControlFlow::Continue(())
                 })
             };
-            if threads > 1 {
-                plan.visit_parallel(threads, true, &mut visitor)?.stats
-            } else {
-                plan.visit(&mut visitor)?.stats
+            match (&plan, &multi_root, threads > 1) {
+                (Some(plan), _, true) => plan.visit_parallel(threads, true, &mut visitor)?.stats,
+                (Some(plan), _, false) => plan.visit(&mut visitor)?.stats,
+                (_, Some(plan), true) => plan.visit_parallel(threads, true, &mut visitor)?.stats,
+                (_, Some(plan), false) => plan.visit(&mut visitor)?.stats,
+                _ => unreachable!("a query plan was compiled"),
             }
         };
         let elapsed_ns = started.elapsed().as_nanos();
