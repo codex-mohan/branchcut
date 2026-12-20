@@ -273,7 +273,7 @@ fn strict_directory_query_reports_unreadable_subtree() {
     fixture.dir("blocked/descendant");
     let blocked = fixture.0.join("blocked");
     let original = fs::metadata(&blocked).unwrap().permissions();
-    fs::set_permissions(&blocked, fs::Permissions::from_mode(0)).unwrap();
+    fs::set_permissions(&blocked, fs::Permissions::from_mode(0o0)).unwrap();
     let access = fs::read_dir(&blocked);
     let denied = access
         .as_ref()
