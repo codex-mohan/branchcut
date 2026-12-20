@@ -19,6 +19,8 @@ type Workload = {
   verification: string;
   multiplier: string;
   multiplierContext: string;
+  method?: string;
+  rawUrl?: string;
   results: Result[];
 };
 
@@ -161,42 +163,45 @@ const workloads: Workload[] = [
     "id": "limit",
     "title": "First 10 Rust files",
     "label": "First 10 Rust",
-    "description": "Early termination becomes part of traversal.",
+    "description": "Ten paths from a generated 100,000-file tree, measured with native limits, bounded stream consumers, or array slicing.",
     "matches": "10",
-    "mode": "four workers",
-    "command": "branchcut --glob '**/*.rs' --limit 10 --threads 4",
+    "mode": "default workers",
+    "command": "branchcut --glob '**/*.rs' --limit 10",
     "verification": "Exactly ten unique paths from the complete valid set.",
-    "multiplier": "2.78×",
-    "multiplierContext": "vs zlob",
+    "multiplier": "1.23×",
+    "multiplierContext": "vs ripgrep",
+    "method": "December 5 rerun. Branchcut, fd, and zlob use native limits. The runner closes ripgrep’s output pipe and fast-glob’s stream after ten paths. Tinyglobby collects all matches before taking ten.",
+    "rawUrl": "https://github.com/codex-mohan/branchcut/blob/master/benchmarks/results/2026-12-05-first-10-rust.json",
     "results": [
       {
         "tool": "Branchcut",
-        "time": 35.41
+        "version": "0.4.0",
+        "time": 47.88
+      },
+      {
+        "tool": "ripgrep",
+        "version": "15.1.0 · pipe",
+        "time": 58.84
       },
       {
         "tool": "fd",
         "version": "10.4.2",
-        "time": 46.00
+        "time": 59.51
       },
       {
         "tool": "zlob",
         "version": "1.7.0",
-        "time": 98.46
-      },
-      {
-        "tool": "ripgrep",
-        "version": "15.1.0",
-        "time": null
-      },
-      {
-        "tool": "fast-glob",
-        "version": "3.3.3",
-        "time": null
+        "time": 142.37
       },
       {
         "tool": "tinyglobby",
-        "version": "0.2.14",
-        "time": null
+        "version": "0.2.14 · collect + slice",
+        "time": 297.28
+      },
+      {
+        "tool": "fast-glob",
+        "version": "3.3.3 · stream",
+        "time": 425.53
       }
     ]
   }
@@ -258,11 +263,11 @@ const summaries = [
   "caption": "37,501 matches · automatic workers"
   },
   { workload: workloads[3],
-  "time": 35.41,
-  "comparison": "zlob",
-  "comparisonTime": 98.46,
-  "callout": "2.78× faster than zlob",
-  "caption": "10 matches · four workers"
+  "time": 47.88,
+  "comparison": "ripgrep",
+  "comparisonTime": 58.84,
+  "callout": "1.23× speedup vs ripgrep",
+  "caption": "10 matches · default workers"
   }
 ];
 
@@ -335,7 +340,7 @@ function BenchmarkChart({ workload, index }: { workload: Workload; index: number
               )}
             </div>
             <output>
-              {format(result.time) ?? <small>not comparable</small>}
+              {format(result.time) ?? <small>not tested</small>}
               {result.time !== null && result.tool !== 'Branchcut' && (
                 <em>{(result.time / workload.results[0].time!).toFixed(2)}× more</em>
               )}
@@ -359,8 +364,8 @@ function BenchmarkChart({ workload, index }: { workload: Workload; index: number
           </div>
           <div>
             <span>Method</span>
-            <p>Three warmups and nine measured fresh processes per configuration.</p>
-            <a href={rawBenchmarkUrl}>Raw record</a>
+            <p>{workload.method ?? 'Three warmups and nine measured fresh processes per configuration.'}</p>
+            <a href={workload.rawUrl ?? rawBenchmarkUrl}>Raw record</a>
           </div>
         </div>
       </details>
@@ -483,7 +488,7 @@ export function BenchmarkLab() {
                 className={`bc-memory-row ${result.tool === 'Branchcut' ? 'is-branchcut' : 'other'}`}
                 key={result.tool}
               >
-                <span>{result.tool} <small>{result.version}</small></span>
+                <span>{result.tool} <small>{result.tool === 'Branchcut' ? `v${result.version} benchmark` : result.version}</small></span>
                 <i
                   style={{
                     '--mini-width': barWidth(result.memory, Math.max(...memoryResults.map((item) => item.memory))),
@@ -505,9 +510,9 @@ export function BenchmarkLab() {
       <footer className="bc-performance-foot">
         <span>
           <strong>Method:</strong> fresh-process wall-clock time · 3 warmups ·
-          9 measured samples · exact path sets verified
+          9 measured samples · path results verified
         </span>
-        <span>18 Nov 2026 · Windows / NTFS · fastest tested workers · raw data retained</span>
+        <span>18 Nov and 5 Dec 2026 · Windows / NTFS · raw data retained</span>
         <button type="button" onClick={replay}>Replay animation</button>
       </footer>
     </div>

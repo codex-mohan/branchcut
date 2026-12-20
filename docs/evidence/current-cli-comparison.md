@@ -60,6 +60,27 @@ This table selects the lowest median among the recorded worker configurations. I
 
 Branchcut leads nine default rows; zlob leads the default fixed-prefix query. Four-worker Branchcut reverses that fixed-prefix result in this run. Sorted and prefix comparisons are close enough that variation matters. Retaining both tables avoids presenting a tuned result as a default or claiming universal superiority.
 
+## First 10 Rust follow-up
+
+The December 5 follow-up reran all six tools on the 100,000-file generator with the Branchcut v0.4.0 Windows release executable. Each fresh-process sample returned ten unique paths from the 37,501 eligible non-hidden Rust files. The run includes startup, search, output capture, and process exit, with three warmups and nine measured samples per configuration. [Raw record](https://github.com/codex-mohan/branchcut/blob/master/benchmarks/results/2026-12-05-first-10-rust.json)
+
+Branchcut, fd, and zlob use their native result limits. The runner closes ripgrep's `--files` output pipe after receiving ten paths and waits for ripgrep to exit. It closes the fast-glob stream after consuming ten matches. Tinyglobby returns an array, so the runner collects every match and slices the result to ten. These timings measure the cost of yielding ten usable paths, including any additional work each invocation performs.
+
+| Tool | Selection strategy | Median | P90 |
+|---|---|---:|---:|
+| Branchcut 0.4.0 | Native limit, default workers | 47.88 ms | 58.98 ms |
+| ripgrep 15.1.0 | `--files` with a capped output pipe | 58.84 ms | 72.71 ms |
+| fd 10.4.2 | Native `--max-results` | 59.51 ms | 73.83 ms |
+| zlob 1.7.0 | Native `-n` | 142.37 ms | 147.23 ms |
+| tinyglobby 0.2.14 | Collect all, then slice | 297.28 ms | 310.32 ms |
+| fast-glob 3.3.3 | Consume ten via `stream` | 425.53 ms | 468.43 ms |
+
+Branchcut's four-worker run had a 50.84 ms median. Automatic workers had a 52.37 ms median. The chart uses the default invocation, which had the lowest Branchcut median in this run.
+
+```sh
+node scripts/compare-cli.mjs --binary PATH_TO_BRANCHCUT_0_4_0 --zlob PATH_TO_ZLOB --oracle-dir target/oracle --workload limit-10-rust --sizes 100000 --warmups 3 --iterations 9 --output benchmarks/results/FIRST_10_RECORD.json
+```
+
 ## Memory on the same broad-files query
 
 Memory uses separate fresh runs of the **same broad-files invocations and 100,002-path output contract**, with three samples per configuration. The measuring parent captures and validates stdout; its own memory is excluded. The sampler observes the child's Windows OS peak working set at start and approximately every 1 ms, so peaks after the final observation can be missed. This is observed process working set, not allocator usage or Unix RSS. Memory-run timings are not used in the timing tables.

@@ -2,19 +2,21 @@
 // Official-CLI comparison. Lower-level walker probes are intentionally excluded.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { access, mkdtemp, mkdir, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
+import { createInterface } from 'node:readline';
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 const NEW_TIME = new Date('2024-01-01T00:00:00Z');
 
 function usage() {
-  return 'node scripts/compare-cli.mjs --binary PATH --zlob PATH --oracle-dir PATH --output PATH [--sizes 100000] [--warmups 2] [--iterations 7] [--memory-samples 0]\n';
+  return 'node scripts/compare-cli.mjs --binary PATH --zlob PATH --oracle-dir PATH --output PATH [--workload NAME] [--sizes 100000] [--warmups 2] [--iterations 7] [--memory-samples 0]\n';
 }
 
 function parseArgs(argv) {
@@ -25,13 +27,14 @@ function parseArgs(argv) {
       process.stdout.write(usage());
       process.exit(0);
     }
-    if (!['--binary', '--zlob', '--oracle-dir', '--output', '--sizes', '--warmups', '--iterations', '--memory-samples'].includes(option)) {
+    if (!['--binary', '--zlob', '--oracle-dir', '--output', '--workload', '--sizes', '--warmups', '--iterations', '--memory-samples'].includes(option)) {
       throw new Error(`unknown option ${option}\n${usage()}`);
     }
     const value = argv[++index];
     if (!value || value.startsWith('--')) throw new Error(`missing value for ${option}`);
     const key = option.slice(2).replaceAll('-', '_');
     if (key === 'sizes') options.sizes = value.split(',').map(Number);
+    else if (key === 'workload') options.workload = value;
     else if (key === 'warmups' || key === 'iterations' || key === 'memory_samples') options[key] = Number(value);
     else options[key] = path.resolve(value);
   }
@@ -58,6 +61,27 @@ function run(program, args, extra = {}) {
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`${program} ${args.join(' ')} exited ${result.status}:\n${result.stderr}`);
   return result;
+}
+
+async function readFirstPaths(program, args, cwd, limit) {
+  const child = spawn(program, args, { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  const finished = once(child, 'close');
+  const lines = createInterface({ input: child.stdout, crlfDelay: Infinity });
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
+  const selected = [];
+  async function consume() {
+    for await (const line of lines) {
+      selected.push(line);
+      if (selected.length === limit) {
+        child.stdout.destroy();
+        break;
+      }
+    }
+  }
+  const [[status]] = await Promise.all([finished, consume()]);
+  if (status !== 0) throw new Error(`${program} ${args.join(' ')} exited ${status}:\n${stderr}`);
+  return { stdout: selected.join('\n') + '\n' };
 }
 
 function normalize(values) {
@@ -276,10 +300,10 @@ function makeCases(corpus) {
       limit: 10,
       unordered: true,
       branchcut: (root) => ['--cwd', root, '--glob', '**/*.rs', '--limit', '10'],
-      rg: null,
+      rg: () => ['--files', '--no-ignore', '--no-hidden', '--glob', '**/*.rs', '--glob', '!**/.*', '--glob', '!.*', '.'],
       fd: () => ['--type', 'file', '--no-ignore', '--no-hidden', '--max-results', '10', '--glob', '*.rs'],
       zlob: (root) => ['-n', '10', '-G', '**/*.rs', root],
-      fastglob: null,
+      fastglob: { patterns: ['**/*.rs'], options: { onlyFiles: true } },
       matrix: false,
     },
     {
@@ -316,8 +340,20 @@ const { createRequire } = require('node:module');
 const req = createRequire(path.join(process.argv[1], 'branchcut-oracle-loader.cjs'));
 const spec = JSON.parse(process.argv[2]);
 const loaded = req(spec.library);
-const glob = spec.library === 'fast-glob' ? loaded : loaded.glob;
-glob(spec.patterns, spec.options)
+async function select() {
+  if (spec.limit && spec.library === 'fast-glob') {
+    const selected = [];
+    for await (const entry of loaded.stream(spec.patterns, spec.options)) {
+      selected.push(entry);
+      if (selected.length === spec.limit) break;
+    }
+    return selected;
+  }
+  const glob = spec.library === 'fast-glob' ? loaded : loaded.glob;
+  const paths = await glob(spec.patterns, spec.options);
+  return spec.limit ? paths.slice(0, spec.limit) : paths;
+}
+select()
   .then((paths) => process.stdout.write(paths.join('\\n') + (paths.length ? '\\n' : '')))
   .catch((error) => { process.stderr.write(String(error.stack || error)); process.exitCode = 1; });`;
 }
@@ -340,6 +376,7 @@ function commandSet(test, fixture, tools, oracleDir) {
     library,
     patterns: test.fastglob.patterns,
     options: fastOptions,
+    limit: test.limit,
   })]);
   const commands = {
     branchcut: command(tools.branchcut, test.branchcut(fixture)),
@@ -355,6 +392,7 @@ function commandSet(test, fixture, tools, oracleDir) {
     fast_glob: test.fastglob ? nodeCommand('fast-glob') : null,
     tinyglobby: test.fastglob ? nodeCommand('tinyglobby') : null,
   };
+  if (test.rg && test.limit) commands.rg = () => readFirstPaths(tools.rg, test.rg(), fixture, test.limit);
   if (!test.limit || test.unordered) {
     commands.branchcut_4 = command(tools.branchcut, [...test.branchcut(fixture), '--threads', '4']);
     commands.branchcut_auto = command(tools.branchcut, [...test.branchcut(fixture), '--threads', '0']);
@@ -383,7 +421,10 @@ function describeCommands(test, fixture) {
       argv: ['branchcut', ...redact(test.branchcut(fixture)), '--threads', '0'],
     };
   }
-  if (test.rg) descriptions.rg = { cwd: '$FIXTURE', argv: ['rg', ...test.rg()] };
+  if (test.rg) descriptions.rg = {
+    cwd: '$FIXTURE', argv: ['rg', ...test.rg()],
+    ...(test.limit && { limit: test.limit, output_strategy: 'Close the stdout pipe after consuming the requested number of paths and wait for ripgrep to exit.' }),
+  };
   if (test.fd) descriptions.fd = { cwd: '$FIXTURE', argv: ['fd', ...test.fd()] };
   if (test.zlob) {
     descriptions.zlob = {
@@ -403,6 +444,12 @@ function describeCommands(test, fixture) {
     };
     descriptions.fast_glob = { api: 'fast-glob', patterns: test.fastglob.patterns, options };
     descriptions.tinyglobby = { api: 'tinyglobby', patterns: test.fastglob.patterns, options };
+    if (test.limit) {
+      descriptions.fast_glob.limit = test.limit;
+      descriptions.fast_glob.output_strategy = 'Consume fast-glob.stream and close the stream after the requested number of paths.';
+      descriptions.tinyglobby.limit = test.limit;
+      descriptions.tinyglobby.output_strategy = 'Collect every match via tinyglobby.glob, then slice the result.';
+    }
   }
   if (test.matrix) {
     descriptions.rg_1 = { cwd: '$FIXTURE', argv: ['rg', ...test.rg(), '--threads', '1'] };
@@ -515,10 +562,12 @@ async function main() {
       await mkdir(fixture);
       process.stdout.write(`Generating ${size} files\n`);
       const corpus = await makeCorpus(fixture, size);
-      for (const test of makeCases(corpus)) {
+      const cases = makeCases(corpus).filter((test) => !options.workload || test.name === options.workload);
+      if (!cases.length) throw new Error(`unknown workload ${options.workload}`);
+      for (const test of cases) {
         const commands = commandSet(test, fixture, tools, options.oracle_dir);
         for (const [name, command] of Object.entries(commands)) {
-          validate(`${name}/${size}/${test.name}`, test.expected, readPaths(command().stdout, test.outputMode), test);
+          validate(`${name}/${size}/${test.name}`, test.expected, readPaths((await command()).stdout, test.outputMode), test);
         }
         const workload = {
           name: test.name,
@@ -540,7 +589,7 @@ async function main() {
           const rotated = [...names.slice(sample % names.length), ...names.slice(0, sample % names.length)];
           for (const name of rotated) {
             const started = performance.now();
-            const output = commands[name]();
+            const output = await commands[name]();
             const elapsed_ms = performance.now() - started;
             validate(`${name}/${size}/${test.name}/sample-${sample}`, test.expected, readPaths(output.stdout, test.outputMode), test);
             if (sample >= options.warmups) {
