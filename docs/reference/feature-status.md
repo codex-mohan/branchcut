@@ -36,7 +36,8 @@ This page covers the current source checkout. See the [roadmap](../project/roadm
 | Errors | Invalid query diagnostics; reported best-effort traversal errors; strict failure mode; failing commands fail the query; broken output pipes end quietly |
 | Statistics | Matches, opened/considered/pruned directories, entries, candidates, metadata calls, filesystem errors, content files/bytes/binary skips, elapsed time |
 | Library | Typed reusable queries; path/metadata visitors; sequential/parallel/cancellable execution; multi-root unions; filesystem-independent PathMatcher with matching input IDs; path escaping; reports and candidate explanations |
-| Structure | One Cargo package; focused library modules and thin binary; no third-party production crates |
+| Native SDKs | Source builds for [Python](https://github.com/codex-mohan/branchcut/tree/v0.4.0/bindings/python) and [JavaScript/TypeScript](https://github.com/codex-mohan/branchcut/tree/v0.4.0/bindings/node) expose reusable queries and streaming paths; Windows x64 verified |
+| Structure | Standard-library engine and minimal CLI build; the default CLI adds regex; SDK adapters have their own dependencies |
 | Planner | Shared pattern states; case-sensitive common-literal-root narrowing; positive/exclusion/ignore/depth pruning; type/extension/name checks before requested metadata |
 
 The [CLI reference](./cli.md) describes option interactions. Ordinary name-only queries avoid per-entry metadata fetches; root/ancestor validation still uses metadata. Statistics count explicit metadata requests, not every operating-system call inside the standard library.
@@ -57,9 +58,9 @@ An alternative is useful only within its stated boundary. These do not establish
 | Very large CLI pattern lists | Saved query files or the typed Rust query API avoid operating-system command-line length limits | No dedicated response-file flag is implemented |
 | Full fast-glob API compatibility | Use the supported glob subset and the Rust query API | This is a filesystem query tool, not an npm API replacement |
 | Capture-group output | Full-expression spans and zero-based pattern IDs in structured results | Individual capture-group serialization remains open |
-| Multiline content, PCRE lookaround/backreferences, and replacement | Line-oriented Rust regex in the optional executable, or a specialized external processor | Cross-line matches, PCRE-specific syntax, capture-group output, and rewriting files remain outside this release |
+| Multiline content, PCRE lookaround/backreferences, and replacement | Use `branchcut grep -E` for line-oriented regex or a specialized external processor | Cross-line matches, PCRE-specific syntax, capture-group output, and rewriting files remain outside this release |
 | Cross-platform ownership/device boundaries | Numeric ownership and filesystem IDs on Unix; explicit unsupported errors elsewhere | Windows ownership and exact one-filesystem enforcement need a separately approved platform implementation |
-| Bindings, virtual filesystem adapters, POSIX glob ABI | Invoke the executable or Rust API | JavaScript/C/Zig bindings, custom filesystem adapters, and POSIX/glibc API compatibility are not shipped |
+| Other language bindings, virtual filesystem adapters, POSIX glob ABI | Invoke the executable or Rust API | C/Zig bindings, custom filesystem adapters, and POSIX/glibc API compatibility remain outside the current release |
 | Package-manager installation | [GitHub release archives](https://github.com/codex-mohan/branchcut/releases/latest), source installers and Cargo installation | Package-manager submissions remain open |
 
 Content search reads only selected regular files. Patterns are literal by default. Pass `-E` for filename/path and line-oriented content regex. See the [content guide](../guides/content-search.md) for the complete input, encoding, result-schema, and resource-bound contract. Multiline matching, capture-group output, replacement, indexing, GUI/TUI, watchers, and service protocols remain outside this release.

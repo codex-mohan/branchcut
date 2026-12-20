@@ -15,7 +15,7 @@ branchcut = { path = "../branchcut", default-features = false }
 
 ## Search by name or glob
 
-The following convenience constructors are available in the development checkout after v0.3.0.
+Branchcut v0.4.0 provides convenience constructors for filename and glob queries.
 
 ```rust
 use branchcut::Query;
