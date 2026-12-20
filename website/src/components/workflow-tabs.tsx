@@ -2,7 +2,7 @@
 
 import { Check, Copy } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { copyText } from '@/lib/clipboard';
 
 type Workflow = {
@@ -57,7 +57,7 @@ const workflows: Workflow[] = [
       'Globs, exclusions, metadata predicates, and limits are compiled together and evaluated from cheapest to most expensive.',
     points: ['Repeatable globs', 'Extension and type filters', 'Size and modification time', 'Limit without unnecessary metadata'],
     command:
-      "branchcut\n  --glob '**/*.{rs,toml}'\n  --exclude '**/target/**'\n  --limit 4 --stats",
+      "branchcut --glob '**/*.{rs,toml}' --exclude '**/target/**' --limit 4 --stats",
     path: '~/workspace/branchcut',
     branch: 'git:main ✓',
     guide: '/docs/guides/query-planning',
@@ -70,6 +70,23 @@ const workflows: Workflow[] = [
         ['FILE', 'src/cli/config.rs'],
       ],
       stats: [['directories opened', '17'], ['entries inspected', '133'], ['metadata calls', '1']],
+    },
+  },
+  {
+    id: 'content',
+    label: 'Content search',
+    title: 'Search the files your query selects.',
+    description:
+      'Select log files and match an error pattern. Path filters run before Branchcut reads file contents.',
+    points: ['Literal and line-oriented regex matching', 'Context, word boundaries, and case controls', 'Search files or stdin', 'Text, JSON Lines, CSV, and TSV output'],
+    command: "branchcut grep -i -E 'error [0-9]+' logs/ --glob '**/*.log'",
+    path: '~/workspace/branchcut',
+    branch: 'git:main ·',
+    guide: '/docs/guides/content-search',
+    output: {
+      meta: ['2 matching lines', 'Example output'],
+      raw: 'logs/server.log:3:1:ERROR 503 upstream unavailable\nlogs/server.log:8:1:ERROR 504 upstream timeout',
+      stats: [['file filter', '**/*.log'], ['matcher', 'regex'], ['case', 'insensitive']],
     },
   },
   {
@@ -96,15 +113,25 @@ const workflows: Workflow[] = [
     description:
       'The CLI is a thin adapter over the reusable library. Build a typed query, compile it, and visit paths with cancellation and error handling.',
     points: ['Typed query API', 'Reusable compiled plans', 'Sequential and parallel visitors', 'Candidate explanations'],
-    command:
-      "cargo run --release --example measure_engine -- --glob '**/*.rs' --cwd . --iterations 2",
+    command: `use branchcut::Query;
+use std::ops::ControlFlow;
+use std::path::Path;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let plan = Query::glob("src/**/*.rs").compile()?;
+    plan.visit(&mut |path: &Path| {
+        println!("{}", path.display());
+        Ok(ControlFlow::Continue(()))
+    })?;
+    Ok(())
+}`,
     path: '~/workspace/branchcut',
     branch: 'git:main ✓',
-    guide: '/docs/concepts/library-and-modules',
+    guide: '/docs/tutorials/rust-library',
     output: {
-      meta: ['compiled plan', '2 traversals'],
-      raw: '{"compile_ns":58400}\n{"elapsed_ns":275267200,"first_match_ns":1351400,"matches":227,"dirs_opened":3614,"metadata_calls":1}\n{"elapsed_ns":387633200,"first_match_ns":913500,"matches":227,"dirs_opened":3614,"metadata_calls":1}',
-      stats: [['completion', 'Complete'], ['first match', '0.91 ms'], ['native paths', 'yes']],
+      meta: ['Native paths', 'Example output'],
+      raw: 'src/cli/args.rs\nsrc/cli/config.rs\nsrc/lib.rs',
+      stats: [['query', 'compiled once'], ['results', 'streamed']],
     },
   },
 ];
@@ -119,8 +146,24 @@ export function WorkflowTabs() {
     setCopied(false);
   }
 
+  function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = workflows.length;
+    const destinations: Partial<Record<string, number>> = {
+      ArrowLeft: (index + count - 1) % count,
+      ArrowRight: (index + 1) % count,
+      Home: 0,
+      End: count - 1,
+    };
+    const nextIndex = destinations[event.key];
+    if (nextIndex === undefined) return;
+    event.preventDefault();
+    const next = workflows[nextIndex];
+    selectWorkflow(next.id);
+    document.getElementById(`workflow-tab-${next.id}`)?.focus();
+  }
+
   async function copyCommand() {
-    await navigator.clipboard.writeText(selected.command);
+    if (!(await copyText(selected.command))) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
   }
@@ -128,29 +171,32 @@ export function WorkflowTabs() {
   return (
     <div className="bc-feature-showcase" data-reveal="up">
       <header className="bc-feature-heading" data-reveal="left">
-        <h2>One query. Every workflow.</h2>
+        <h2>See Branchcut in use</h2>
         <p>
-          Start with a filename, compose a precise query, stream paths into
-          another program, or embed the same compiled engine in Rust.
+          Pick a workflow to see a command or code example and its output.
         </p>
       </header>
 
       <div className="bc-feature-tabs" role="tablist" aria-label="Branchcut workflow">
-        {workflows.map((workflow) => (
+        {workflows.map((workflow, index) => (
           <button
             type="button"
             role="tab"
+            id={`workflow-tab-${workflow.id}`}
             aria-selected={workflow.id === selected.id}
+            aria-controls="workflow-panel"
+            tabIndex={workflow.id === selected.id ? 0 : -1}
             className={workflow.id === selected.id ? 'active' : ''}
             key={workflow.id}
             onClick={() => selectWorkflow(workflow.id)}
+            onKeyDown={(event) => navigateTabs(event, index)}
           >
             {workflow.label}
           </button>
         ))}
       </div>
 
-      <div className="bc-feature-panel" key={selected.id}>
+      <div className="bc-feature-panel" id="workflow-panel" role="tabpanel" aria-labelledby={`workflow-tab-${selected.id}`} key={selected.id}>
         <div className="bc-feature-copy">
           <h3>{selected.title}</h3>
           <p>{selected.description}</p>
@@ -167,8 +213,8 @@ export function WorkflowTabs() {
           <div className="bc-console-window">
             <div className="bc-console-bar">
               <span className="bc-window-controls" aria-hidden="true"><i /><i /><i /></span>
-              <span>{selected.id === 'library' ? 'measure_engine · main.rs' : 'branchcut · powershell'}</span>
-              <button type="button" onClick={copyCommand} aria-label={copied ? 'Copied' : 'Copy command'}>
+              <span>Branchcut · example session</span>
+              <button type="button" onClick={copyCommand} aria-label={copied ? 'Copied' : 'Copy example'}>
                 {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
               </button>
             </div>
@@ -211,12 +257,6 @@ export function WorkflowTabs() {
         </div>
       </div>
 
-      <div className="bc-feature-strip" aria-label="Core capabilities">
-        <article><span>Selection</span><strong>Globs, literals, types, extensions</strong><p>Positive patterns form a union; filters compose with AND.</p></article>
-        <article><span>Traversal</span><strong>Prefixes, pruning, depth, early stop</strong><p>The query changes what the walker opens and when it stops.</p></article>
-        <article><span>Policy</span><strong>Hidden paths and nested ignores</strong><p>Explicit exclusions and opt-in Git-compatible ignore rules.</p></article>
-        <article><span>Evidence</span><strong>Explain, why, and real work counters</strong><p>See the compiled plan and the filesystem work performed.</p></article>
-      </div>
     </div>
   );
 }
