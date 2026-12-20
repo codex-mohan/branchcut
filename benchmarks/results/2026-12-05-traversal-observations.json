@@ -1,0 +1,3904 @@
+{
+  "recorded_at": "2026-12-05T13:06:21.988Z",
+  "binaries": {
+    "cli_sha256": "ed8db65ae9bd3f9aafd19d8a85421b3991e9b5bd960aad0f7c77262efdb2796b",
+    "engine_sha256": "37b3b4fcb0a0b111effe717be8aacf9a5e561779eea52138ab81378330b913df",
+    "version": "branchcut 0.4.0"
+  },
+  "sources": {
+    "runner_sha256": "1834537d8f7e27e5eaae7e55b521b74d06196e2f658f2628243dc397d0c31808",
+    "probe_sha256": "594c1ecb531d91b718e1d0afa49645b828eb7e82554fa7b530b8482998faf940"
+  },
+  "system": {
+    "os": "Windows_NT 10.0.26200 x64",
+    "cpu": "Intel(R) Core(TM) 5 210H",
+    "logical_cpus": 12,
+    "ram_bytes": 16788987904,
+    "node": "v25.2.1",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "method": "Rotated fresh CLI processes capture output and stats. Warm-engine observations are grouped per workload and reuse one compiled query. Engine checks counts and CLI independently verifies path sets or limit membership. Filesystem cache state is uncontrolled. Explicit roots use the existing public multi-root API as a proxy for a future planner change.",
+  "corpus_files": 30720,
+  "manifest_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3",
+  "warmups": 3,
+  "iterations": 9,
+  "cli_launch_ms": [
+    39.3682000000008,
+    36.00170000000071,
+    35.51420000000144,
+    37.37810000000172,
+    36.26050000000032,
+    32.85649999999805,
+    36.06529999999839,
+    36.04519999999684,
+    35.907100000000355
+  ],
+  "cli_launch_median_ms": 36.04519999999684,
+  "workloads": [
+    {
+      "name": "single-prefix",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 39.39860000000044,
+          "first_output_chunk_ms": 37.38160000000062,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 41.48800000000119,
+          "first_output_chunk_ms": 39.008099999999104,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 42.35389999999825,
+          "first_output_chunk_ms": 39.53399999999965,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 39.080699999998615,
+          "first_output_chunk_ms": 37.025299999997515,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 39.757000000001426,
+          "first_output_chunk_ms": 37.89990000000034,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 42.17649999999776,
+          "first_output_chunk_ms": 39.80869999999777,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 41.04290000000037,
+          "first_output_chunk_ms": 39.02219999999943,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 41.51469999999972,
+          "first_output_chunk_ms": 39.09349999999904,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 41.51170000000275,
+          "first_output_chunk_ms": 39.43090000000302,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 650,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        }
+      ],
+      "compile_ns": 112500,
+      "engine": [
+        {
+          "elapsed_ns": 2216700,
+          "first_match_ns": 1000000,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2057700,
+          "first_match_ns": 1014100,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 1899200,
+          "first_match_ns": 872400,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 1884600,
+          "first_match_ns": 945300,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 1978900,
+          "first_match_ns": 929200,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3017200,
+          "first_match_ns": 1804900,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2161000,
+          "first_match_ns": 1147200,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2161900,
+          "first_match_ns": 1012900,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 1650700,
+          "first_match_ns": 918900,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 650,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 41.48800000000119,
+        "first_output_chunk_ms": 39.02219999999943,
+        "engine_ms": 2.0577,
+        "first_match_ms": 1,
+        "dirs_opened": 7,
+        "entries_seen": 650,
+        "metadata_calls": 4
+      },
+      "expected_matches": 320
+    },
+    {
+      "name": "same-parent-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "packages/p01/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 41.960399999999936,
+          "first_output_chunk_ms": 38.14649999999892,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 41.45379999999932,
+          "first_output_chunk_ms": 36.94800000000032,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 43.3070000000007,
+          "first_output_chunk_ms": 38.90260000000126,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 42.06580000000031,
+          "first_output_chunk_ms": 39.22399999999834,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 40.58690000000206,
+          "first_output_chunk_ms": 35.970100000002276,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 39.55340000000069,
+          "first_output_chunk_ms": 36.408800000001065,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 41.58929999999964,
+          "first_output_chunk_ms": 37.442299999998795,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 43.76880000000165,
+          "first_output_chunk_ms": 39.84379999999874,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 42.81710000000021,
+          "first_output_chunk_ms": 38.69949999999881,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 1320,
+            "candidate_files": 1280,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        }
+      ],
+      "compile_ns": 75000,
+      "engine": [
+        {
+          "elapsed_ns": 2148900,
+          "first_match_ns": 527500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2080100,
+          "first_match_ns": 511400,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 3288100,
+          "first_match_ns": 1034100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2112900,
+          "first_match_ns": 606100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2941000,
+          "first_match_ns": 508900,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2861400,
+          "first_match_ns": 593700,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 3337700,
+          "first_match_ns": 748500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2455700,
+          "first_match_ns": 695900,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 2164700,
+          "first_match_ns": 570100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 1320,
+          "metadata_calls": 2
+        }
+      ],
+      "summary": {
+        "cli_ms": 41.960399999999936,
+        "first_output_chunk_ms": 38.14649999999892,
+        "engine_ms": 2.4557,
+        "first_match_ms": 0.5937,
+        "dirs_opened": 12,
+        "entries_seen": 1320,
+        "metadata_calls": 2
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "same-parent-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "packages/p01/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 44.6791000000012,
+          "first_output_chunk_ms": 39.71090000000186,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 46.49629999999888,
+          "first_output_chunk_ms": 41.85329999999885,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 45.07140000000072,
+          "first_output_chunk_ms": 40.45820000000094,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 50.42439999999988,
+          "first_output_chunk_ms": 45.211599999998725,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 44.373899999998685,
+          "first_output_chunk_ms": 40.19919999999911,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 41.86280000000261,
+          "first_output_chunk_ms": 38.16500000000087,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 42.43640000000232,
+          "first_output_chunk_ms": 37.46689999999944,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 40.451099999998405,
+          "first_output_chunk_ms": 35.83459999999832,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 41.64180000000124,
+          "first_output_chunk_ms": 38.187800000003335,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        }
+      ],
+      "compile_ns": 96500,
+      "engine": [
+        {
+          "elapsed_ns": 3507800,
+          "first_match_ns": 421900,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3798400,
+          "first_match_ns": 401900,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3716000,
+          "first_match_ns": 364500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3738300,
+          "first_match_ns": 418500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4072900,
+          "first_match_ns": 375200,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3688500,
+          "first_match_ns": 455100,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3919200,
+          "first_match_ns": 431500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3764400,
+          "first_match_ns": 408400,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4238100,
+          "first_match_ns": 682300,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 44.373899999998685,
+        "first_output_chunk_ms": 39.71090000000186,
+        "engine_ms": 3.7644,
+        "first_match_ms": 0.4185,
+        "dirs_opened": 8,
+        "entries_seen": 1287,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "disjoint-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 46.981800000001385,
+          "first_output_chunk_ms": 42.66540000000168,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.82389999999941,
+          "first_output_chunk_ms": 41.80229999999938,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.2612999999983,
+          "first_output_chunk_ms": 41.08009999999922,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 50.95010000000184,
+          "first_output_chunk_ms": 46.5586000000003,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 39.4458999999988,
+          "first_output_chunk_ms": 35.6906999999992,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 44.47569999999905,
+          "first_output_chunk_ms": 40.53909999999814,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 42.6317999999992,
+          "first_output_chunk_ms": 37.68089999999938,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 44.640000000003056,
+          "first_output_chunk_ms": 40.026700000002165,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 40.19270000000324,
+          "first_output_chunk_ms": 36.553100000000995,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 1325,
+            "candidate_files": 1280,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        }
+      ],
+      "compile_ns": 74100,
+      "engine": [
+        {
+          "elapsed_ns": 3162100,
+          "first_match_ns": 587400,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2917600,
+          "first_match_ns": 743500,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3385900,
+          "first_match_ns": 930600,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3535800,
+          "first_match_ns": 682200,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3001600,
+          "first_match_ns": 757800,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3115600,
+          "first_match_ns": 509300,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2741400,
+          "first_match_ns": 705500,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2849900,
+          "first_match_ns": 517100,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3777000,
+          "first_match_ns": 1016100,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 1325,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 44.640000000003056,
+        "first_output_chunk_ms": 40.53909999999814,
+        "engine_ms": 3.1156,
+        "first_match_ms": 0.7055,
+        "dirs_opened": 13,
+        "entries_seen": 1325,
+        "metadata_calls": 1
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "disjoint-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "tools/cli/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 42.765699999999924,
+          "first_output_chunk_ms": 38.60250000000087,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 43.7474000000002,
+          "first_output_chunk_ms": 39.24529999999868,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.756499999999505,
+          "first_output_chunk_ms": 40.78279999999722,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 53.21209999999701,
+          "first_output_chunk_ms": 48.053799999997864,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 39.54449999999997,
+          "first_output_chunk_ms": 36.21429999999964,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 38.47119999999995,
+          "first_output_chunk_ms": 34.887399999999616,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.28739999999743,
+          "first_output_chunk_ms": 40.797999999998865,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 42.870999999999185,
+          "first_output_chunk_ms": 39.35520000000179,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 40.745999999999185,
+          "first_output_chunk_ms": 35.96819999999934,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        }
+      ],
+      "compile_ns": 83400,
+      "engine": [
+        {
+          "elapsed_ns": 2537500,
+          "first_match_ns": 241400,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2675600,
+          "first_match_ns": 249500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2546600,
+          "first_match_ns": 305500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2544000,
+          "first_match_ns": 243400,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2487300,
+          "first_match_ns": 295000,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2364700,
+          "first_match_ns": 232700,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3261800,
+          "first_match_ns": 290500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2846000,
+          "first_match_ns": 305900,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 2543400,
+          "first_match_ns": 267600,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 42.870999999999185,
+        "first_output_chunk_ms": 39.24529999999868,
+        "engine_ms": 2.544,
+        "first_match_ms": 0.2676,
+        "dirs_opened": 8,
+        "entries_seen": 1287,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "four-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "packages/p01/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs",
+        "--glob",
+        "tools/docs/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 46.51840000000084,
+          "first_output_chunk_ms": 37.649600000000646,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 47.63390000000072,
+          "first_output_chunk_ms": 38.448599999999715,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 45.35399999999936,
+          "first_output_chunk_ms": 38.543799999999464,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 49.16579999999885,
+          "first_output_chunk_ms": 40.69679999999789,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 45.02079999999842,
+          "first_output_chunk_ms": 37.55149999999776,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 50.93950000000041,
+          "first_output_chunk_ms": 41.79950000000099,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 46.20190000000002,
+          "first_output_chunk_ms": 37.64520000000266,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 45.19410000000062,
+          "first_output_chunk_ms": 37.58640000000014,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 46.41740000000209,
+          "first_output_chunk_ms": 38.535500000001775,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 2621,
+            "candidate_files": 2560,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        }
+      ],
+      "compile_ns": 61200,
+      "engine": [
+        {
+          "elapsed_ns": 4974900,
+          "first_match_ns": 621200,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 4081100,
+          "first_match_ns": 526600,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3746500,
+          "first_match_ns": 430800,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5089300,
+          "first_match_ns": 903500,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 4977200,
+          "first_match_ns": 475900,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6088400,
+          "first_match_ns": 663000,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5794500,
+          "first_match_ns": 631700,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6038000,
+          "first_match_ns": 758300,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6784000,
+          "first_match_ns": 1518100,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 2621,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 46.41740000000209,
+        "first_output_chunk_ms": 38.448599999999715,
+        "engine_ms": 5.0893,
+        "first_match_ms": 0.6317,
+        "dirs_opened": 23,
+        "entries_seen": 2621,
+        "metadata_calls": 1
+      },
+      "expected_matches": 1280
+    },
+    {
+      "name": "four-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "packages/p01/src",
+        "--search-path",
+        "tools/cli/src",
+        "--search-path",
+        "tools/docs/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 51.96879999999874,
+          "first_output_chunk_ms": 41.49490000000151,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 50.08550000000105,
+          "first_output_chunk_ms": 38.933099999998376,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 50.75379999999859,
+          "first_output_chunk_ms": 39.30110000000059,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 48.90869999999995,
+          "first_output_chunk_ms": 38.30159999999887,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 46.33030000000144,
+          "first_output_chunk_ms": 38.55879999999888,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 53.34519999999975,
+          "first_output_chunk_ms": 42.3250999999982,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 45.553100000000995,
+          "first_output_chunk_ms": 36.55110000000059,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 47.39979999999923,
+          "first_output_chunk_ms": 38.15090000000055,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 50.39270000000033,
+          "first_output_chunk_ms": 39.707800000000134,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        }
+      ],
+      "compile_ns": 87200,
+      "engine": [
+        {
+          "elapsed_ns": 7982900,
+          "first_match_ns": 397600,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7564800,
+          "first_match_ns": 392300,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7688600,
+          "first_match_ns": 403200,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 8314000,
+          "first_match_ns": 644900,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 8118300,
+          "first_match_ns": 386700,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 9440200,
+          "first_match_ns": 508100,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7914400,
+          "first_match_ns": 428700,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 6802600,
+          "first_match_ns": 375200,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7578400,
+          "first_match_ns": 453000,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        }
+      ],
+      "summary": {
+        "cli_ms": 50.08550000000105,
+        "first_output_chunk_ms": 38.933099999998376,
+        "engine_ms": 7.9144,
+        "first_match_ms": 0.4032,
+        "dirs_opened": 16,
+        "entries_seen": 2573,
+        "metadata_calls": 8
+      },
+      "expected_matches": 1280
+    },
+    {
+      "name": "overlap-combined",
+      "args": [
+        "--glob",
+        "packages/p00/**/*.rs",
+        "--glob",
+        "packages/p00/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 47.288699999997334,
+          "first_output_chunk_ms": 42.7055999999975,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 41.313600000001315,
+          "first_output_chunk_ms": 37.13260000000082,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 43.439800000000105,
+          "first_output_chunk_ms": 39.585000000002765,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 42.30169999999998,
+          "first_output_chunk_ms": 39.02980000000025,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 40.081099999999424,
+          "first_output_chunk_ms": 36.31330000000162,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 42.92489999999816,
+          "first_output_chunk_ms": 38.67729999999938,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 42.51269999999931,
+          "first_output_chunk_ms": 38.5708999999988,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 43.85649999999805,
+          "first_output_chunk_ms": 39.752699999997276,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 44.587899999998626,
+          "first_output_chunk_ms": 40.40610000000015,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 1294,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        }
+      ],
+      "compile_ns": 73200,
+      "engine": [
+        {
+          "elapsed_ns": 3061500,
+          "first_match_ns": 876900,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 2988900,
+          "first_match_ns": 814100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 2773000,
+          "first_match_ns": 810300,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 2197600,
+          "first_match_ns": 672000,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 1986600,
+          "first_match_ns": 552500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 1989800,
+          "first_match_ns": 546800,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 1917800,
+          "first_match_ns": 537500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 2006200,
+          "first_match_ns": 546800,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 2009400,
+          "first_match_ns": 555700,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 1294,
+          "metadata_calls": 3
+        }
+      ],
+      "summary": {
+        "cli_ms": 42.92489999999816,
+        "first_output_chunk_ms": 39.02980000000025,
+        "engine_ms": 2.0094,
+        "first_match_ms": 0.5557,
+        "dirs_opened": 12,
+        "entries_seen": 1294,
+        "metadata_calls": 3
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "overlap-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00",
+        "--search-path",
+        "packages/p00/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 45.300200000001496,
+          "first_output_chunk_ms": 39.19550000000163,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 45.25529999999708,
+          "first_output_chunk_ms": 39.463299999999435,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 48.553899999998976,
+          "first_output_chunk_ms": 41.029899999997724,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 52.06620000000112,
+          "first_output_chunk_ms": 43.5724999999984,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 49.361799999998766,
+          "first_output_chunk_ms": 42.68119999999908,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 47.73370000000068,
+          "first_output_chunk_ms": 40.52570000000196,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 45.522899999999936,
+          "first_output_chunk_ms": 38.06209999999919,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 45.751799999998184,
+          "first_output_chunk_ms": 39.30689999999959,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 45.898699999997916,
+          "first_output_chunk_ms": 40.353800000000774,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        }
+      ],
+      "compile_ns": 71400,
+      "engine": [
+        {
+          "elapsed_ns": 5871000,
+          "first_match_ns": 461200,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5829600,
+          "first_match_ns": 557500,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 7334300,
+          "first_match_ns": 646700,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5698800,
+          "first_match_ns": 555500,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5749900,
+          "first_match_ns": 714300,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5902100,
+          "first_match_ns": 512600,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5548900,
+          "first_match_ns": 506100,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6034400,
+          "first_match_ns": 531100,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5521500,
+          "first_match_ns": 574500,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 45.898699999997916,
+        "first_output_chunk_ms": 40.353800000000774,
+        "engine_ms": 5.8296,
+        "first_match_ms": 0.5555,
+        "dirs_opened": 14,
+        "entries_seen": 1934,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "filtered-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs",
+        "--gitignore",
+        "--exclude",
+        "**/generated/**"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 44.869699999999284,
+          "first_output_chunk_ms": 42.84219999999914,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 46.6150000000016,
+          "first_output_chunk_ms": 44.69800000000032,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 48.11410000000251,
+          "first_output_chunk_ms": 45.6720000000023,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 51.390699999999924,
+          "first_output_chunk_ms": 48.897899999999936,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 42.81239999999889,
+          "first_output_chunk_ms": 40.9359000000004,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 44.79109999999855,
+          "first_output_chunk_ms": 42.72019999999975,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 57.28030000000217,
+          "first_output_chunk_ms": 54.7502999999997,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 47.85080000000016,
+          "first_output_chunk_ms": 45.55619999999908,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 47.27929999999833,
+          "first_output_chunk_ms": 44.955699999998615,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 685,
+            "candidate_files": 638,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        }
+      ],
+      "compile_ns": 65300,
+      "engine": [
+        {
+          "elapsed_ns": 7427100,
+          "first_match_ns": 2218000,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7227600,
+          "first_match_ns": 2150600,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6432300,
+          "first_match_ns": 2162700,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5719800,
+          "first_match_ns": 1836300,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8153800,
+          "first_match_ns": 2796500,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8602400,
+          "first_match_ns": 3028600,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7937900,
+          "first_match_ns": 2276500,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7725800,
+          "first_match_ns": 2201800,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7185700,
+          "first_match_ns": 2283200,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 685,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 47.27929999999833,
+        "first_output_chunk_ms": 44.955699999998615,
+        "engine_ms": 7.4271,
+        "first_match_ms": 2.218,
+        "dirs_opened": 9,
+        "entries_seen": 685,
+        "metadata_calls": 1
+      },
+      "expected_matches": 318
+    },
+    {
+      "name": "filtered-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "tools/cli/src",
+        "--glob",
+        "**/*.rs",
+        "--gitignore",
+        "--exclude",
+        "**/generated/**"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 45.67199999999866,
+          "first_output_chunk_ms": 43.36650000000009,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 47.313500000000204,
+          "first_output_chunk_ms": 45.06079999999929,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 46.8250999999982,
+          "first_output_chunk_ms": 44.48670000000129,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 45.00480000000243,
+          "first_output_chunk_ms": 42.792199999999866,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 42.05910000000222,
+          "first_output_chunk_ms": 39.76590000000215,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 43.79070000000138,
+          "first_output_chunk_ms": 41.42729999999938,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 45.81239999999889,
+          "first_output_chunk_ms": 43.56529999999839,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 45.45369999999821,
+          "first_output_chunk_ms": 42.85979999999836,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 48.7445000000007,
+          "first_output_chunk_ms": 46.64559999999983,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        }
+      ],
+      "compile_ns": 98900,
+      "engine": [
+        {
+          "elapsed_ns": 6340100,
+          "first_match_ns": 2514600,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5960100,
+          "first_match_ns": 2451800,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5991700,
+          "first_match_ns": 2000500,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6634700,
+          "first_match_ns": 2010800,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6888000,
+          "first_match_ns": 2131700,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 7191600,
+          "first_match_ns": 2281300,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 7403100,
+          "first_match_ns": 2841500,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6911600,
+          "first_match_ns": 2163400,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 5584400,
+          "first_match_ns": 1953900,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 45.67199999999866,
+        "first_output_chunk_ms": 43.36650000000009,
+        "engine_ms": 6.6347,
+        "first_match_ms": 2.1634,
+        "dirs_opened": 4,
+        "entries_seen": 647,
+        "metadata_calls": 4
+      },
+      "expected_matches": 318
+    },
+    {
+      "name": "broad-one-worker",
+      "args": [
+        "--glob",
+        "**/*"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 163.9757000000027,
+          "first_output_chunk_ms": 37.49750000000131,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 186.92909999999756,
+          "first_output_chunk_ms": 37.04479999999967,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 182.7331000000013,
+          "first_output_chunk_ms": 36.751000000000204,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 212.97829999999885,
+          "first_output_chunk_ms": 61.2374000000018,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 187.87119999999777,
+          "first_output_chunk_ms": 36.791300000000774,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 179.59979999999996,
+          "first_output_chunk_ms": 37.33950000000186,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 189.33830000000307,
+          "first_output_chunk_ms": 39.316100000000006,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 185.91629999999714,
+          "first_output_chunk_ms": 39.93799999999828,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 183.33499999999913,
+          "first_output_chunk_ms": 37.08740000000034,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        }
+      ],
+      "compile_ns": 52100,
+      "engine": [
+        {
+          "elapsed_ns": 53493300,
+          "first_match_ns": 465700,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 67446200,
+          "first_match_ns": 662000,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 59974600,
+          "first_match_ns": 553500,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 66257800,
+          "first_match_ns": 652400,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 48726600,
+          "first_match_ns": 644100,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 66601800,
+          "first_match_ns": 675200,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 43240000,
+          "first_match_ns": 497900,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 52730300,
+          "first_match_ns": 440900,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 61263800,
+          "first_match_ns": 718800,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 185.91629999999714,
+        "first_output_chunk_ms": 37.33950000000186,
+        "engine_ms": 59.9746,
+        "first_match_ms": 0.6441,
+        "dirs_opened": 243,
+        "entries_seen": 30965,
+        "metadata_calls": 1
+      },
+      "expected_matches": 30720
+    },
+    {
+      "name": "broad-auto",
+      "args": [
+        "--glob",
+        "**/*"
+      ],
+      "threads": "0",
+      "cli": [
+        {
+          "elapsed_ms": 103.6085000000021,
+          "first_output_chunk_ms": 40.578199999999924,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 125.48489999999947,
+          "first_output_chunk_ms": 46.93959999999788,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 108.61219999999958,
+          "first_output_chunk_ms": 40.611400000001595,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 106.41569999999774,
+          "first_output_chunk_ms": 39.73389999999927,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 101.59330000000045,
+          "first_output_chunk_ms": 42.61040000000139,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 111.39849999999933,
+          "first_output_chunk_ms": 40.9416999999994,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 110.82550000000265,
+          "first_output_chunk_ms": 42.76250000000073,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 110.62290000000212,
+          "first_output_chunk_ms": 45.37390000000232,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        },
+        {
+          "elapsed_ms": 101.44369999999981,
+          "first_output_chunk_ms": 40.418299999997544,
+          "stats": {
+            "matched": 30720,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 30965,
+            "candidate_files": 30720,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "29abd70f889b2d192312f32b26302a9d275498ac464e1c8e22b063033d6385f3"
+        }
+      ],
+      "compile_ns": 52700,
+      "engine": [
+        {
+          "elapsed_ns": 16030500,
+          "first_match_ns": 1640500,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14720900,
+          "first_match_ns": 1118800,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14327800,
+          "first_match_ns": 1860600,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14125300,
+          "first_match_ns": 1623200,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14056000,
+          "first_match_ns": 1580200,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14978800,
+          "first_match_ns": 1664800,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14682800,
+          "first_match_ns": 1671000,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 13902900,
+          "first_match_ns": 1314700,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14156000,
+          "first_match_ns": 1036300,
+          "matches": 30720,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 30965,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 108.61219999999958,
+        "first_output_chunk_ms": 40.9416999999994,
+        "engine_ms": 14.3278,
+        "first_match_ms": 1.6232,
+        "dirs_opened": 243,
+        "entries_seen": 30965,
+        "metadata_calls": 1
+      },
+      "expected_matches": 30720
+    },
+    {
+      "name": "first-ten-workers-1",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "1",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 40.966599999999744,
+          "first_output_chunk_ms": 38.2625999999982,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 41.071100000001024,
+          "first_output_chunk_ms": 38.488900000000285,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 37.701499999999214,
+          "first_output_chunk_ms": 35.98979999999938,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 36.89829999999711,
+          "first_output_chunk_ms": 34.55149999999776,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 38.32390000000305,
+          "first_output_chunk_ms": 36.27720000000045,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 45.360499999998865,
+          "first_output_chunk_ms": 43.12259999999878,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 33.90649999999732,
+          "first_output_chunk_ms": 32.24369999999908,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 41.610099999998056,
+          "first_output_chunk_ms": 38.786700000000565,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 43.15799999999945,
+          "first_output_chunk_ms": 40.71140000000014,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 24,
+            "candidate_files": 19,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        }
+      ],
+      "compile_ns": 37600,
+      "engine": [
+        {
+          "elapsed_ns": 535600,
+          "first_match_ns": 483200,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 709100,
+          "first_match_ns": 655000,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 719100,
+          "first_match_ns": 667000,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 835300,
+          "first_match_ns": 798800,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 551200,
+          "first_match_ns": 515200,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 418200,
+          "first_match_ns": 384100,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 415700,
+          "first_match_ns": 381900,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 523700,
+          "first_match_ns": 485500,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 430900,
+          "first_match_ns": 397400,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 24,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 40.966599999999744,
+        "first_output_chunk_ms": 38.2625999999982,
+        "engine_ms": 0.5356,
+        "first_match_ms": 0.4855,
+        "dirs_opened": 4,
+        "entries_seen": 24,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    },
+    {
+      "name": "first-ten-workers-4",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "4",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 42.69850000000224,
+          "first_output_chunk_ms": 40.539700000001176,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 393,
+            "candidate_files": 345,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f54de969c80b10e65e058e8c35462d6cdb500e5a10edf4759dea60e049fbf517"
+        },
+        {
+          "elapsed_ms": 43.589599999999336,
+          "first_output_chunk_ms": 40.643599999999424,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 278,
+            "candidate_files": 230,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e14025762e292e3d1591367883d158ade7b0214584528795e72359c5b971eba2"
+        },
+        {
+          "elapsed_ms": 41.551799999997456,
+          "first_output_chunk_ms": 38.90879999999743,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 156,
+            "candidate_files": 108,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 41.023300000000745,
+          "first_output_chunk_ms": 38.31130000000121,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 121,
+            "candidate_files": 83,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 39.10359999999855,
+          "first_output_chunk_ms": 37.08139999999912,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 158,
+            "candidate_files": 120,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 42.19289999999819,
+          "first_output_chunk_ms": 39.89009999999689,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 157,
+            "candidate_files": 109,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 38.723799999999756,
+          "first_output_chunk_ms": 36.162899999999354,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 401,
+            "candidate_files": 353,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "cc297d15ee6b530506178599ada0f951d87b21f05745c84405450be5e7d943ee"
+        },
+        {
+          "elapsed_ms": 44.05619999999908,
+          "first_output_chunk_ms": 41.276599999997416,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 116,
+            "candidate_files": 68,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 38.266600000002654,
+          "first_output_chunk_ms": 35.827500000003056,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 11,
+            "directories_opened": 11,
+            "directories_pruned": 0,
+            "entries_inspected": 344,
+            "candidate_files": 296,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "8738903124efcac92e42fdaff2e333463fb032c4b85b25acff86d70191368564"
+        }
+      ],
+      "compile_ns": 53000,
+      "engine": [
+        {
+          "elapsed_ns": 1794500,
+          "first_match_ns": 1334200,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 138,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1832400,
+          "first_match_ns": 1452800,
+          "matches": 10,
+          "dirs_opened": 10,
+          "dirs_pruned": 0,
+          "entries_seen": 117,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1780100,
+          "first_match_ns": 1306900,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 337,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1697100,
+          "first_match_ns": 1331800,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 131,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1687500,
+          "first_match_ns": 1376600,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 132,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1378900,
+          "first_match_ns": 1033800,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 129,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1173300,
+          "first_match_ns": 965400,
+          "matches": 10,
+          "dirs_opened": 9,
+          "dirs_pruned": 0,
+          "entries_seen": 131,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1619500,
+          "first_match_ns": 1166500,
+          "matches": 10,
+          "dirs_opened": 11,
+          "dirs_pruned": 0,
+          "entries_seen": 120,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 1196000,
+          "first_match_ns": 974600,
+          "matches": 10,
+          "dirs_opened": 10,
+          "dirs_pruned": 0,
+          "entries_seen": 120,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 41.551799999997456,
+        "first_output_chunk_ms": 38.90879999999743,
+        "engine_ms": 1.6875,
+        "first_match_ms": 1.3069,
+        "dirs_opened": 11,
+        "entries_seen": 131,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    },
+    {
+      "name": "first-ten-workers-0",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "0",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 42.47980000000098,
+          "first_output_chunk_ms": 40.191500000000815,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 17,
+            "directories_opened": 17,
+            "directories_pruned": 0,
+            "entries_inspected": 193,
+            "candidate_files": 155,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f54de969c80b10e65e058e8c35462d6cdb500e5a10edf4759dea60e049fbf517"
+        },
+        {
+          "elapsed_ms": 41.534200000001874,
+          "first_output_chunk_ms": 39.65430000000197,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 19,
+            "directories_opened": 19,
+            "directories_pruned": 0,
+            "entries_inspected": 221,
+            "candidate_files": 174,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 45.1288999999997,
+          "first_output_chunk_ms": 43.3836999999985,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 195,
+            "candidate_files": 147,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 41.81390000000101,
+          "first_output_chunk_ms": 39.64589999999953,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 26,
+            "directories_opened": 26,
+            "directories_pruned": 0,
+            "entries_inspected": 518,
+            "candidate_files": 430,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "dcb104e7b5a7ac2680e32c9a1bc8524d6686f717a91392dab3f5e7e5d30e61a1"
+        },
+        {
+          "elapsed_ms": 42.28750000000218,
+          "first_output_chunk_ms": 39.83830000000307,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 17,
+            "directories_opened": 17,
+            "directories_pruned": 0,
+            "entries_inspected": 182,
+            "candidate_files": 144,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "cc297d15ee6b530506178599ada0f951d87b21f05745c84405450be5e7d943ee"
+        },
+        {
+          "elapsed_ms": 41.68629999999757,
+          "first_output_chunk_ms": 39.32389999999941,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 19,
+            "directories_opened": 19,
+            "directories_pruned": 0,
+            "entries_inspected": 240,
+            "candidate_files": 191,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f979b3f9990f1b2cc1c3abfab0679b3cb97f954a599884ec466ebf5aff9a1ac7"
+        },
+        {
+          "elapsed_ms": 39.578999999997905,
+          "first_output_chunk_ms": 37.465699999997014,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 145,
+            "candidate_files": 102,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f696ee3470669712a9dd3b53df97886a55ee9b2969453ea47f0511c76bc3054a"
+        },
+        {
+          "elapsed_ms": 40.603900000001886,
+          "first_output_chunk_ms": 38.38220000000001,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 233,
+            "candidate_files": 190,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f54de969c80b10e65e058e8c35462d6cdb500e5a10edf4759dea60e049fbf517"
+        },
+        {
+          "elapsed_ms": 44.90350000000035,
+          "first_output_chunk_ms": 42.63409999999931,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 19,
+            "directories_opened": 19,
+            "directories_pruned": 0,
+            "entries_inspected": 315,
+            "candidate_files": 266,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "09e3c65fbacec2981e9c5d66298e418bf36fbe6a0b19ba531461cb68be40f422"
+        }
+      ],
+      "compile_ns": 53000,
+      "engine": [
+        {
+          "elapsed_ns": 3740700,
+          "first_match_ns": 3098300,
+          "matches": 10,
+          "dirs_opened": 29,
+          "dirs_pruned": 0,
+          "entries_seen": 725,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2681900,
+          "first_match_ns": 1466700,
+          "matches": 10,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 100,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3066100,
+          "first_match_ns": 2347400,
+          "matches": 10,
+          "dirs_opened": 20,
+          "dirs_pruned": 0,
+          "entries_seen": 220,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2756400,
+          "first_match_ns": 1878400,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 155,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 3296100,
+          "first_match_ns": 1929900,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 168,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2556600,
+          "first_match_ns": 1714700,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 161,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2175600,
+          "first_match_ns": 1449000,
+          "matches": 10,
+          "dirs_opened": 20,
+          "dirs_pruned": 0,
+          "entries_seen": 119,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2900200,
+          "first_match_ns": 1866900,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 122,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 2822400,
+          "first_match_ns": 1868600,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 237,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 41.81390000000101,
+        "first_output_chunk_ms": 39.65430000000197,
+        "engine_ms": 2.8224,
+        "first_match_ms": 1.8686,
+        "dirs_opened": 19,
+        "entries_seen": 161,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    }
+  ]
+}

@@ -160,7 +160,7 @@ impl CompiledQuery {
                 "threads must be between 1 and 64",
             ));
         }
-        if self.requires_sequential_policy() {
+        if (threads == 1 && strict) || self.requires_sequential_policy() {
             let now = SystemTime::now();
             self.metadata.validate_time(now)?;
             let mut adapter = SequentialAdapter {

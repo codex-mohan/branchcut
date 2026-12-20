@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-05T12:21:32.249Z",
+  "scope": "Official CLI/API comparison. No lower-level zlob walker adapter is used.",
+  "method": "Fresh process per sample; every tool searches the same fixture and serializes matching paths. Filesystem cache state is uncontrolled. Combinations without an implemented equivalent invocation in this runner are not measured; this is not a feature-absence claim. ripgrep is measured only in --files mode, not content search.",
+  "correctness": "Complete normalized path sets are checked against a deterministic fixture manifest before timing and after every sample. Limited selections are verified for exact count, membership, and uniqueness.",
+  "system": {
+    "os": "Windows_NT 10.0.26200 x64",
+    "cpu": "Intel(R) Core(TM) 5 210H",
+    "logical_cpus": 12,
+    "ram_bytes": 16788987904,
+    "node": "v25.2.1",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "tools": {
+    "branchcut": "branchcut 0.4.0",
+    "zlob": "zlob 1.7.0",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "fd": "fd 10.4.2",
+    "fast_glob": "3.3.3",
+    "tinyglobby": "0.2.14"
+  },
+  "executable_sha256": {
+    "branchcut": "ed8db65ae9bd3f9aafd19d8a85421b3991e9b5bd960aad0f7c77262efdb2796b",
+    "zlob": "86b221e94edc87572ee63f3125195ff105fbea5af9c974839ab764e9eb6bec27",
+    "rg": "decdd4992f3f1b9a5ef9898f1b40ab16886d579d6516b4efd3d5eaa19364e408",
+    "fd": "4c9d082ee20f0d9e44881ac4e92adf765efc314d82103c53d7f576bd78dc5761"
+  },
+  "source": {
+    "commit": "1a19bbb33f0ea1aa0545dcd10724f8f2e67dffc8",
+    "dirty": true,
+    "source_manifest": [
+      {
+        "file": "Cargo.lock",
+        "sha256": "0d3d7ea561c85eb5715a0cad35ce80fe44e0887c23b715349072bc99bbac93f3"
+      },
+      {
+        "file": "Cargo.toml",
+        "sha256": "a170e3f3e8269f316c989709afe0e8594e559ee90126d2b5bcaccf61219cf30d"
+      },
+      {
+        "file": "scripts/compare-cli.mjs",
+        "sha256": "241e7fd2b63eb34e278ec789660dff1a73a3dbbfa34a39363fbb613c865a9fb7"
+      },
+      {
+        "file": "scripts/measure-process.ps1",
+        "sha256": "df93cc7fef71fb301b92418a6c1f83dc6dea309005fbe6cefd365f1380e9bd78"
+      },
+      {
+        "file": "src/cli/args.rs",
+        "sha256": "dcfcc39fc8c5e9f0ebb28fc8d0bdb36571bb9d16993a478100b005cd61bb88ee"
+      },
+      {
+        "file": "src/cli/completions.rs",
+        "sha256": "3c9188b4b7d8c2e7f2d10228d91c57447d0943f927577379192958567cf65699"
+      },
+      {
+        "file": "src/cli/config.rs",
+        "sha256": "7139366f4f7ab0673100530ba32b56b56704c729ce28ec5b7f7252239e1528ff"
+      },
+      {
+        "file": "src/cli/content_format.rs",
+        "sha256": "93b74fcf5703eb2c01217aeda89dd9e3f513d76ebfdafd9d0b4cf82272934413"
+      },
+      {
+        "file": "src/cli/content_inputs.rs",
+        "sha256": "f86c5b2a98376f198a72f730db9682370204f39947516899c1331a66662583a4"
+      },
+      {
+        "file": "src/cli/content_workers.rs",
+        "sha256": "cd0ba7e1a93b328481cb21cc1f20acfa7192ec43a7acabe09feef3f51d164369"
+      },
+      {
+        "file": "src/cli/exec.rs",
+        "sha256": "25a30b129cd7c9d355ff8cdccf8a008af9e3cdd72ac606ea1763e36f3f68bbd8"
+      },
+      {
+        "file": "src/cli/mod.rs",
+        "sha256": "359880dd580977c182e7529573d2d08cfd0ab74dc1b26b0c145ba531cecb898a"
+      },
+      {
+        "file": "src/cli/output.rs",
+        "sha256": "3466e25452ad44a85d7f7f31728787da394917979abea25d0c7fe54f18d7b77b"
+      },
+      {
+        "file": "src/cli/output/content.rs",
+        "sha256": "f4d8dacbdcd2419ff17dd10298435c891c6fc4d1cf4aabbca311509f85e47155"
+      },
+      {
+        "file": "src/cli_regex.rs",
+        "sha256": "303e27eaf2ce80503ca381bacb217e1a868365fc8e1595a2b40365b92e8c4f07"
+      },
+      {
+        "file": "src/content.rs",
+        "sha256": "e9dc8ac0bd8beecfb904b5242da7e14f08b17d1635b73363d15a2eccbffecb75"
+      },
+      {
+        "file": "src/content/encoding.rs",
+        "sha256": "83298e592e3f9c5fab3d9b2560f5d9ef47a0ef2213de9ae18da6ae5e6b0b3a43"
+      },
+      {
+        "file": "src/content/literal.rs",
+        "sha256": "3ceaac11ff6cf7cf0bbb3844098440f2e268028f3c7b086c56b4d1a044de5163"
+      },
+      {
+        "file": "src/diagnostic.rs",
+        "sha256": "df430e61a2c838a7373be8f1dd9c16d51736e9b6026fa61ebc99e35404e3c1b8"
+      },
+      {
+        "file": "src/entries.rs",
+        "sha256": "39820bb919f610091b29a2ea23816a65b679938cc1964c304c75e6e4fa3c6856"
+      },
+      {
+        "file": "src/error.rs",
+        "sha256": "fe5d0c402fa50eded3963c78183a31546451ee23b8a2aa0973cd4d642b6897a9"
+      },
+      {
+        "file": "src/filters.rs",
+        "sha256": "30c01cefceac871afa386b2d2ad9774e69a1640f3d5ad8f00cdabd4904ab2f13"
+      },
+      {
+        "file": "src/ignore.rs",
+        "sha256": "f76669edd2ad7c52108d9dc1dba03a0309d526434a3b2d9336818f9b1f27a683"
+      },
+      {
+        "file": "src/ignore/sources.rs",
+        "sha256": "16da6f91974a70414e0933649db2bcdbfb75a43652b1fb61be27712e749dbc8f"
+      },
+      {
+        "file": "src/lib.rs",
+        "sha256": "561007200eb38c8d0d356d43375d93807c3985266f39bfbe0904c42090dcbcfc"
+      },
+      {
+        "file": "src/main.rs",
+        "sha256": "f04a62934f47406fcf9e6e68688085482bb29d006a61a483656f0f34b6941e9d"
+      },
+      {
+        "file": "src/matcher.rs",
+        "sha256": "55b61607e7be864d079e26f516b01278093df087c15feb09fd9d3aab8b1e25a5"
+      },
+      {
+        "file": "src/metadata.rs",
+        "sha256": "0c5bdb791727c5ede3250135c2a0038247d2cced509babcec5b1d9a7899f4266"
+      },
+      {
+        "file": "src/multi_root.rs",
+        "sha256": "a0ef1a6b92d45f2c954592fed10f9d8fabf8bf3ecef66d5ed16fe3242ef81022"
+      },
+      {
+        "file": "src/path.rs",
+        "sha256": "6d3e15318520a80de4cd52d4d74e9e3b2751b82fdd9aeec2b38c1e3e7c6ef045"
+      },
+      {
+        "file": "src/pattern/case_tests.rs",
+        "sha256": "301c18e85821c213d78936b68079b14bbc7fe75c569d8d885414d4afc643c427"
+      },
+      {
+        "file": "src/pattern/extglob.rs",
+        "sha256": "0d5c141306a36afe356a11efb610a3df99fc2a88e65d1ad70af3e5d0c07903b7"
+      },
+      {
+        "file": "src/pattern/mod.rs",
+        "sha256": "65b5bc9b5c727bd5b7f226c8049905f6935373bd01768476b974a81c99860b02"
+      },
+      {
+        "file": "src/pattern/parse.rs",
+        "sha256": "ab4fc19a8db586996478489776c0bbf9730c2fc52a24932fe65f9a3e25ae7d2f"
+      },
+      {
+        "file": "src/pattern/program.rs",
+        "sha256": "411262c0edb2a2ad00966122afde10e39349114b76aa781d031adb11737eb527"
+      },
+      {
+        "file": "src/predicate.rs",
+        "sha256": "008d63d3d0b53f2abb1de5d424f4222c3c0335a2b596c56cb1d82b8ad27c0c55"
+      },
+      {
+        "file": "src/query.rs",
+        "sha256": "334412ae133b1e21d945510ce1a98474f9cb29d19e7906e7edd891e10d606371"
+      },
+      {
+        "file": "src/stats.rs",
+        "sha256": "8dd5c238e02eacb145917964b7f47174b0b308fee4dd157e68f33d6fd70b1db8"
+      },
+      {
+        "file": "src/tests.rs",
+        "sha256": "f8c0d00208525b0a106a49113492b47a851a383b312f0522306059079e244195"
+      },
+      {
+        "file": "src/walk/mod.rs",
+        "sha256": "5e2c2e9e30b79d8bd9e514634716b7f567ca54ee066e567550a77c9a44432217"
+      },
+      {
+        "file": "src/walk/parallel.rs",
+        "sha256": "53cd864b479a6586c3e11cb15e6c307df1bbaf8cd2351f57680bbe110fb7cab0"
+      },
+      {
+        "file": "src/walk/sequential.rs",
+        "sha256": "c9b786dc26fa5b814c16473fa2d4442f8615502750d7c301486eb5be51d475bf"
+      }
+    ],
+    "source_manifest_sha256": "336ad7f7730aa6ff149bb511db104e69d57d480742d55391b0de883fc0da2de7"
+  },
+  "sizes": [
+    100000
+  ],
+  "warmups": 3,
+  "iterations": 9,
+  "memory_samples_per_broad_configuration": 0,
+  "memory_method": null,
+  "raw_workloads": [
+    {
+      "name": "limit-10-rust",
+      "corpus_files": 100000,
+      "expected_matches": 10,
+      "output_mode": "paths",
+      "queries": {
+        "branchcut": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "branchcut",
+            "--cwd",
+            "$FIXTURE",
+            "--glob",
+            "**/*.rs",
+            "--limit",
+            "10"
+          ]
+        },
+        "branchcut_4": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "branchcut",
+            "--cwd",
+            "$FIXTURE",
+            "--glob",
+            "**/*.rs",
+            "--limit",
+            "10",
+            "--threads",
+            "4"
+          ]
+        },
+        "branchcut_auto": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "branchcut",
+            "--cwd",
+            "$FIXTURE",
+            "--glob",
+            "**/*.rs",
+            "--limit",
+            "10",
+            "--threads",
+            "0"
+          ]
+        },
+        "rg": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "rg",
+            "--files",
+            "--no-ignore",
+            "--no-hidden",
+            "--glob",
+            "**/*.rs",
+            "--glob",
+            "!**/.*",
+            "--glob",
+            "!.*",
+            "."
+          ],
+          "limit": 10,
+          "output_strategy": "Close the stdout pipe after consuming the requested number of paths and wait for ripgrep to exit."
+        },
+        "fd": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "fd",
+            "--type",
+            "file",
+            "--no-ignore",
+            "--no-hidden",
+            "--max-results",
+            "10",
+            "--glob",
+            "*.rs"
+          ]
+        },
+        "zlob": {
+          "cwd": "$FIXTURE",
+          "argv": [
+            "zlob",
+            "-n",
+            "10",
+            "-G",
+            "**/*.rs",
+            "."
+          ]
+        },
+        "fast_glob": {
+          "api": "fast-glob",
+          "patterns": [
+            "**/*.rs"
+          ],
+          "options": {
+            "cwd": "$FIXTURE",
+            "dot": false,
+            "onlyFiles": true,
+            "onlyDirectories": false,
+            "unique": true,
+            "followSymbolicLinks": false,
+            "ignore": []
+          },
+          "limit": 10,
+          "output_strategy": "Consume fast-glob.stream and close the stream after the requested number of paths."
+        },
+        "tinyglobby": {
+          "api": "tinyglobby",
+          "patterns": [
+            "**/*.rs"
+          ],
+          "options": {
+            "cwd": "$FIXTURE",
+            "dot": false,
+            "onlyFiles": true,
+            "onlyDirectories": false,
+            "unique": true,
+            "followSymbolicLinks": false,
+            "ignore": []
+          },
+          "limit": 10,
+          "output_strategy": "Collect every match via tinyglobby.glob, then slice the result."
+        }
+      },
+      "not_covered": {
+        "zlob": null,
+        "rg": null,
+        "fd": null,
+        "fast_glob": null,
+        "tinyglobby": null
+      },
+      "raw_samples": {
+        "branchcut": [
+          {
+            "elapsed_ms": 45.56459999999788,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 46.941600000005565,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 58.97569999999541,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 49.136799999992945,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 50.15700000000652,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 46.717700000008335,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 47.88169999999809,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 51.11490000000049,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 47.63400000000547,
+            "stdout_bytes": 259
+          }
+        ],
+        "rg": [
+          {
+            "elapsed_ms": 58.28949999999895,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 58.82589999999618,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 58.8350000000064,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 58.30810000000929,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 68.2957000000024,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 61.46110000000044,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 55.505300000004354,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 72.71479999998701,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 68.11320000000705,
+            "stdout_bytes": 360
+          }
+        ],
+        "fd": [
+          {
+            "elapsed_ms": 53.41479999999865,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 57.821100000001024,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 59.51279999999679,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 57.53870000000461,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 73.82660000000033,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 59.45659999999043,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 59.89919999999984,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 61.36630000000878,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 71.7439000000013,
+            "stdout_bytes": 340
+          }
+        ],
+        "zlob": [
+          {
+            "elapsed_ms": 144.43270000000484,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 143.27140000001236,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 142.36660000000848,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 147.23309999999765,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 134.52639999998792,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 144.9386999999988,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 140.28170000000682,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 131.58819999999832,
+            "stdout_bytes": 360
+          },
+          {
+            "elapsed_ms": 141.3874999999971,
+            "stdout_bytes": 360
+          }
+        ],
+        "fast_glob": [
+          {
+            "elapsed_ms": 430.3564000000042,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 441.7465999999986,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 419.26230000000214,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 468.42759999999544,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 416.36149999999907,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 392.77449999999953,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 428.2969000000012,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 425.5268999999971,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 390.4945999999909,
+            "stdout_bytes": 259
+          }
+        ],
+        "tinyglobby": [
+          {
+            "elapsed_ms": 310.3185000000085,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 297.5089000000007,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 306.05740000000515,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 285.82949999999255,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 309.161500000002,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 296.2594000000099,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 282.5865999999951,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 297.28250000000116,
+            "stdout_bytes": 259
+          },
+          {
+            "elapsed_ms": 271.8984999999957,
+            "stdout_bytes": 259
+          }
+        ],
+        "branchcut_4": [
+          {
+            "elapsed_ms": 49.3518999999942,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 50.835900000005495,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 54.611799999998766,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 52.50330000001122,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 43.89579999999842,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 54.55749999999534,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 50.403900000004796,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 52.37380000000121,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 50.18429999999353,
+            "stdout_bytes": 340
+          }
+        ],
+        "branchcut_auto": [
+          {
+            "elapsed_ms": 50.177700000000186,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 65.24299999998766,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 50.760900000008405,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 47.233299999992596,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 52.44499999999243,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 53.52030000000377,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 50.81139999999141,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 52.37260000000242,
+            "stdout_bytes": 340
+          },
+          {
+            "elapsed_ms": 52.89919999999984,
+            "stdout_bytes": 340
+          }
+        ]
+      },
+      "summary": {
+        "branchcut": {
+          "median_ms": 47.88169999999809,
+          "p90_ms": 58.97569999999541,
+          "p95_ms": 58.97569999999541,
+          "standard_deviation_ms": 3.7804292602934817,
+          "dispersion_percent": 7.660892755771028
+        },
+        "rg": {
+          "median_ms": 58.8350000000064,
+          "p90_ms": 72.71479999998701,
+          "p95_ms": 72.71479999998701,
+          "standard_deviation_ms": 5.589302525777054,
+          "dispersion_percent": 8.977219311691401
+        },
+        "fd": {
+          "median_ms": 59.51279999999679,
+          "p90_ms": 73.82660000000033,
+          "p95_ms": 73.82660000000033,
+          "standard_deviation_ms": 6.3425765921014765,
+          "dispersion_percent": 10.293048672673574
+        },
+        "zlob": {
+          "median_ms": 142.36660000000848,
+          "p90_ms": 147.23309999999765,
+          "p95_ms": 147.23309999999765,
+          "standard_deviation_ms": 4.763445660446588,
+          "dispersion_percent": 3.375600248909717
+        },
+        "fast_glob": {
+          "median_ms": 425.5268999999971,
+          "p90_ms": 468.42759999999544,
+          "p95_ms": 468.42759999999544,
+          "standard_deviation_ms": 22.429014645871458,
+          "dispersion_percent": 5.293680580665297
+        },
+        "tinyglobby": {
+          "median_ms": 297.28250000000116,
+          "p90_ms": 310.3185000000085,
+          "p95_ms": 310.3185000000085,
+          "standard_deviation_ms": 12.211236496388038,
+          "dispersion_percent": 4.136437677264366
+        },
+        "branchcut_4": {
+          "median_ms": 50.835900000005495,
+          "p90_ms": 54.611799999998766,
+          "p95_ms": 54.611799999998766,
+          "standard_deviation_ms": 3.056374779028411,
+          "dispersion_percent": 5.996573279903767
+        },
+        "branchcut_auto": {
+          "median_ms": 52.37260000000242,
+          "p90_ms": 65.24299999998766,
+          "p95_ms": 65.24299999998766,
+          "standard_deviation_ms": 4.733274337657979,
+          "dispersion_percent": 8.959568504941434
+        }
+      }
+    }
+  ],
+  "status": "complete"
+}

@@ -49,7 +49,7 @@ pub(crate) fn execute<W: Write>(
             .stats
     } else if options.content_options.stdin || !options.content_options.paths_from.is_empty() {
         Stats::default()
-    } else if options.threads > 1 {
+    } else if options.threads > 1 || options.strict {
         plan.visit_parallel(options.threads.min(64), options.strict, sink)?
             .stats
     } else {

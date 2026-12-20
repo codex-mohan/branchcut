@@ -1,0 +1,3905 @@
+{
+  "recorded_at": "2026-12-05T13:07:39.732Z",
+  "binaries": {
+    "cli_sha256": "ed8db65ae9bd3f9aafd19d8a85421b3991e9b5bd960aad0f7c77262efdb2796b",
+    "engine_sha256": "37b3b4fcb0a0b111effe717be8aacf9a5e561779eea52138ab81378330b913df",
+    "version": "branchcut 0.4.0"
+  },
+  "sources": {
+    "runner_sha256": "83cd8a2c6ebdb097186b3782c72dad68d484231b1fee8e1f5c078b54fa9f6382",
+    "probe_sha256": "594c1ecb531d91b718e1d0afa49645b828eb7e82554fa7b530b8482998faf940"
+  },
+  "system": {
+    "os": "Windows_NT 10.0.26200 x64",
+    "cpu": "Intel(R) Core(TM) 5 210H",
+    "logical_cpus": 12,
+    "ram_bytes": 16788987904,
+    "node": "v25.2.1",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "method": "Rotated fresh CLI processes capture output and stats. Warm-engine observations are grouped per workload and reuse one compiled query. Engine checks counts and CLI independently verifies path sets or limit membership. Filesystem cache state is uncontrolled. Explicit roots use the existing public multi-root API as a proxy for a future planner change.",
+  "fixture_variant": "wide",
+  "corpus_files": 38912,
+  "manifest_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61",
+  "warmups": 3,
+  "iterations": 9,
+  "cli_launch_ms": [
+    36.825300000000425,
+    35.613100000002305,
+    35.84089999999924,
+    35.509799999999814,
+    38.38960000000225,
+    32.880799999999,
+    39.544200000000274,
+    36.62800000000061,
+    37.707000000002154
+  ],
+  "cli_launch_median_ms": 36.62800000000061,
+  "workloads": [
+    {
+      "name": "single-prefix",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 46.66690000000017,
+          "first_output_chunk_ms": 43.8775999999998,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 49.248600000002625,
+          "first_output_chunk_ms": 47.24920000000202,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 48.33950000000186,
+          "first_output_chunk_ms": 46.01269999999931,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 49.638999999999214,
+          "first_output_chunk_ms": 47.32860000000073,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 43.96450000000186,
+          "first_output_chunk_ms": 41.68869999999879,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 44.487700000001496,
+          "first_output_chunk_ms": 42.54320000000007,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 50.29409999999916,
+          "first_output_chunk_ms": 47.7003999999979,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 48.51260000000184,
+          "first_output_chunk_ms": 46.27309999999852,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        },
+        {
+          "elapsed_ms": 43.05429999999615,
+          "first_output_chunk_ms": 41.06339999999909,
+          "stats": {
+            "matched": 320,
+            "directories_considered": 4,
+            "directories_opened": 7,
+            "directories_pruned": 0,
+            "entries_inspected": 8842,
+            "candidate_files": 640,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f1b6f08f7cb524607ea4d405119cfe98c4f4a1da8ef8270058f122a59a416ef6"
+        }
+      ],
+      "compile_ns": 66300,
+      "engine": [
+        {
+          "elapsed_ns": 5501100,
+          "first_match_ns": 4854000,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6208500,
+          "first_match_ns": 5400800,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6301900,
+          "first_match_ns": 5462200,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 9216900,
+          "first_match_ns": 7712300,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 8772700,
+          "first_match_ns": 7799200,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 7252500,
+          "first_match_ns": 6300800,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 8726700,
+          "first_match_ns": 7693200,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 9119700,
+          "first_match_ns": 7874500,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 9324500,
+          "first_match_ns": 8267500,
+          "matches": 320,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 8842,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 48.33950000000186,
+        "first_output_chunk_ms": 46.01269999999931,
+        "engine_ms": 8.7267,
+        "first_match_ms": 7.6932,
+        "dirs_opened": 7,
+        "entries_seen": 8842,
+        "metadata_calls": 4
+      },
+      "expected_matches": 320
+    },
+    {
+      "name": "same-parent-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "packages/p01/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 50.48359999999957,
+          "first_output_chunk_ms": 46.370999999999185,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 53.0599000000002,
+          "first_output_chunk_ms": 48.89289999999892,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 51.145300000000134,
+          "first_output_chunk_ms": 46.49120000000039,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 49.75379999999859,
+          "first_output_chunk_ms": 45.680499999998574,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 50.97979999999734,
+          "first_output_chunk_ms": 46.86109999999826,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 47.05870000000141,
+          "first_output_chunk_ms": 42.99789999999848,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 53.11989999999787,
+          "first_output_chunk_ms": 48.74669999999969,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 50.05200000000332,
+          "first_output_chunk_ms": 45.68899999999849,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 47.87649999999849,
+          "first_output_chunk_ms": 44.07529999999679,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 37,
+            "directories_opened": 12,
+            "directories_pruned": 26,
+            "entries_inspected": 9512,
+            "candidate_files": 5376,
+            "metadata_calls": 2,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        }
+      ],
+      "compile_ns": 69700,
+      "engine": [
+        {
+          "elapsed_ns": 6550300,
+          "first_match_ns": 5013900,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 6919000,
+          "first_match_ns": 5305000,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 6798700,
+          "first_match_ns": 5224100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 7546700,
+          "first_match_ns": 5910500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 9019700,
+          "first_match_ns": 6662200,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 10259500,
+          "first_match_ns": 7837100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 10063700,
+          "first_match_ns": 7708100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 11487900,
+          "first_match_ns": 8307800,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        },
+        {
+          "elapsed_ns": 10789100,
+          "first_match_ns": 8294400,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 26,
+          "entries_seen": 9512,
+          "metadata_calls": 2
+        }
+      ],
+      "summary": {
+        "cli_ms": 50.48359999999957,
+        "first_output_chunk_ms": 46.370999999999185,
+        "engine_ms": 9.0197,
+        "first_match_ms": 6.6622,
+        "dirs_opened": 12,
+        "entries_seen": 9512,
+        "metadata_calls": 2
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "same-parent-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "packages/p01/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 44.20880000000034,
+          "first_output_chunk_ms": 39.693299999999,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 41.85880000000179,
+          "first_output_chunk_ms": 36.94480000000112,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 42.426900000002206,
+          "first_output_chunk_ms": 38.415100000001985,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 50.497699999999895,
+          "first_output_chunk_ms": 44.43790000000081,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 43.33329999999842,
+          "first_output_chunk_ms": 38.74759999999878,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 44.89380000000165,
+          "first_output_chunk_ms": 39.86779999999999,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 43.38230000000112,
+          "first_output_chunk_ms": 37.84319999999934,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 43.08810000000085,
+          "first_output_chunk_ms": 38.5763999999981,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        },
+        {
+          "elapsed_ms": 45.22509999999602,
+          "first_output_chunk_ms": 40.83269999999902,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "24d3522e53377e11c2597feb1f85e65f99134d41d4da7fe234d9f7a04b720267"
+        }
+      ],
+      "compile_ns": 91600,
+      "engine": [
+        {
+          "elapsed_ns": 4301100,
+          "first_match_ns": 507700,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3578200,
+          "first_match_ns": 283000,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3751400,
+          "first_match_ns": 423300,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4346800,
+          "first_match_ns": 429700,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3712900,
+          "first_match_ns": 438700,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3826400,
+          "first_match_ns": 376900,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3761800,
+          "first_match_ns": 386800,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3993300,
+          "first_match_ns": 352300,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3733500,
+          "first_match_ns": 393700,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 43.38230000000112,
+        "first_output_chunk_ms": 38.74759999999878,
+        "engine_ms": 3.7618,
+        "first_match_ms": 0.3937,
+        "dirs_opened": 8,
+        "entries_seen": 1287,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "disjoint-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 51.1807000000008,
+          "first_output_chunk_ms": 48.09490000000005,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 49.576200000003155,
+          "first_output_chunk_ms": 45.71200000000317,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 48.251000000000204,
+          "first_output_chunk_ms": 44.40689999999813,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 50.8765999999996,
+          "first_output_chunk_ms": 46.69609999999739,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 50.183899999999994,
+          "first_output_chunk_ms": 45.40399999999863,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 54.07679999999891,
+          "first_output_chunk_ms": 49.91389999999956,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 50.01959999999963,
+          "first_output_chunk_ms": 46.270300000000134,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 49.97360000000481,
+          "first_output_chunk_ms": 46.095500000003085,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 50.47690000000148,
+          "first_output_chunk_ms": 46.86729999999807,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 43,
+            "directories_opened": 13,
+            "directories_pruned": 30,
+            "entries_inspected": 9517,
+            "candidate_files": 9472,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        }
+      ],
+      "compile_ns": 70400,
+      "engine": [
+        {
+          "elapsed_ns": 8226400,
+          "first_match_ns": 6336500,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 9223700,
+          "first_match_ns": 6624200,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 11299800,
+          "first_match_ns": 8752400,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 9297200,
+          "first_match_ns": 6715700,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 9410100,
+          "first_match_ns": 7529400,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6999200,
+          "first_match_ns": 5355900,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6866900,
+          "first_match_ns": 5202700,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7206200,
+          "first_match_ns": 5491600,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7437200,
+          "first_match_ns": 5588400,
+          "matches": 640,
+          "dirs_opened": 13,
+          "dirs_pruned": 30,
+          "entries_seen": 9517,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 50.183899999999994,
+        "first_output_chunk_ms": 46.270300000000134,
+        "engine_ms": 8.2264,
+        "first_match_ms": 6.3365,
+        "dirs_opened": 13,
+        "entries_seen": 9517,
+        "metadata_calls": 1
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "disjoint-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "tools/cli/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 43.67130000000179,
+          "first_output_chunk_ms": 39.173500000000786,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 46.962399999996705,
+          "first_output_chunk_ms": 41.5679999999993,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 43.548500000000786,
+          "first_output_chunk_ms": 39.177700000000186,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.72060000000056,
+          "first_output_chunk_ms": 40.61079999999856,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 44.72659999999814,
+          "first_output_chunk_ms": 40.12039999999979,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 47.28229999999894,
+          "first_output_chunk_ms": 42.50720000000001,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 44.478900000001886,
+          "first_output_chunk_ms": 39.431000000000495,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 45.36500000000524,
+          "first_output_chunk_ms": 41.02130000000034,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        },
+        {
+          "elapsed_ms": 41.711199999997916,
+          "first_output_chunk_ms": 37.821399999993446,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 1287,
+            "candidate_files": 1280,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d59bb09e7a50340b265057727f1029d230fab1c0a0e78e5f516644f92e97b060"
+        }
+      ],
+      "compile_ns": 78900,
+      "engine": [
+        {
+          "elapsed_ns": 4015800,
+          "first_match_ns": 444400,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4021200,
+          "first_match_ns": 374600,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3837500,
+          "first_match_ns": 376100,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3870500,
+          "first_match_ns": 484300,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3980900,
+          "first_match_ns": 414500,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3672600,
+          "first_match_ns": 411400,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3670100,
+          "first_match_ns": 371300,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3732500,
+          "first_match_ns": 406900,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3859800,
+          "first_match_ns": 409600,
+          "matches": 640,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 1287,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 44.72659999999814,
+        "first_output_chunk_ms": 40.12039999999979,
+        "engine_ms": 3.8598,
+        "first_match_ms": 0.4096,
+        "dirs_opened": 8,
+        "entries_seen": 1287,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "four-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "packages/p01/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs",
+        "--glob",
+        "tools/docs/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 53.66730000000098,
+          "first_output_chunk_ms": 45.53850000000239,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 53.35649999999805,
+          "first_output_chunk_ms": 44.379399999997986,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 54.61300000000119,
+          "first_output_chunk_ms": 47.46310000000085,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 54.25630000000092,
+          "first_output_chunk_ms": 44.897399999998015,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 56.29019999999946,
+          "first_output_chunk_ms": 49.81999999999971,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 54.91790000000037,
+          "first_output_chunk_ms": 46.73660000000018,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 57.14810000000216,
+          "first_output_chunk_ms": 47.89360000000306,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 55.582799999996496,
+          "first_output_chunk_ms": 46.92369999999937,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 56.3234999999986,
+          "first_output_chunk_ms": 48.11479999999574,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 59,
+            "directories_opened": 23,
+            "directories_pruned": 36,
+            "entries_inspected": 10813,
+            "candidate_files": 10752,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        }
+      ],
+      "compile_ns": 78700,
+      "engine": [
+        {
+          "elapsed_ns": 12749700,
+          "first_match_ns": 7857300,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 13408700,
+          "first_match_ns": 8352300,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14125900,
+          "first_match_ns": 7896000,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 10182800,
+          "first_match_ns": 6141300,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 13726000,
+          "first_match_ns": 8307400,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 12324600,
+          "first_match_ns": 7943100,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 12354200,
+          "first_match_ns": 7126200,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 13673700,
+          "first_match_ns": 8605200,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 12702000,
+          "first_match_ns": 7558100,
+          "matches": 1280,
+          "dirs_opened": 23,
+          "dirs_pruned": 36,
+          "entries_seen": 10813,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 54.91790000000037,
+        "first_output_chunk_ms": 46.92369999999937,
+        "engine_ms": 12.7497,
+        "first_match_ms": 7.896,
+        "dirs_opened": 23,
+        "entries_seen": 10813,
+        "metadata_calls": 1
+      },
+      "expected_matches": 1280
+    },
+    {
+      "name": "four-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "packages/p01/src",
+        "--search-path",
+        "tools/cli/src",
+        "--search-path",
+        "tools/docs/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 52.11729999999807,
+          "first_output_chunk_ms": 41.485499999998865,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 51.887000000002445,
+          "first_output_chunk_ms": 39.70100000000093,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 49.15890000000218,
+          "first_output_chunk_ms": 38.63470000000234,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 54.59549999999945,
+          "first_output_chunk_ms": 42.87489999999889,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 52.5,
+          "first_output_chunk_ms": 40.50489999999991,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 52.02300000000105,
+          "first_output_chunk_ms": 40.6237000000001,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 51.83759999999893,
+          "first_output_chunk_ms": 40.48530000000028,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 53.22650000000431,
+          "first_output_chunk_ms": 42.01770000000397,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        },
+        {
+          "elapsed_ms": 50.87890000000334,
+          "first_output_chunk_ms": 40.02440000000206,
+          "stats": {
+            "matched": 1280,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 2573,
+            "candidate_files": 2560,
+            "metadata_calls": 8,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "4608ff28359038c836f01842b7f00944bc88568d40f7f0bdd4e825dd4aba4439"
+        }
+      ],
+      "compile_ns": 86000,
+      "engine": [
+        {
+          "elapsed_ns": 4733200,
+          "first_match_ns": 265200,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 5018700,
+          "first_match_ns": 280500,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 5407800,
+          "first_match_ns": 385400,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 5693700,
+          "first_match_ns": 298700,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7702500,
+          "first_match_ns": 390500,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 7353000,
+          "first_match_ns": 402600,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 5681000,
+          "first_match_ns": 342500,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 4770100,
+          "first_match_ns": 271700,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        },
+        {
+          "elapsed_ns": 4841100,
+          "first_match_ns": 249500,
+          "matches": 1280,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 2573,
+          "metadata_calls": 8
+        }
+      ],
+      "summary": {
+        "cli_ms": 52.02300000000105,
+        "first_output_chunk_ms": 40.50489999999991,
+        "engine_ms": 5.4078,
+        "first_match_ms": 0.2987,
+        "dirs_opened": 16,
+        "entries_seen": 2573,
+        "metadata_calls": 8
+      },
+      "expected_matches": 1280
+    },
+    {
+      "name": "overlap-combined",
+      "args": [
+        "--glob",
+        "packages/p00/**/*.rs",
+        "--glob",
+        "packages/p00/src/**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 48.23029999999926,
+          "first_output_chunk_ms": 43.96140000000014,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 48.798399999999674,
+          "first_output_chunk_ms": 44.75730000000112,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 47.78229999999894,
+          "first_output_chunk_ms": 44.042600000000675,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 50.3169999999991,
+          "first_output_chunk_ms": 46.33939999999711,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 50.93370000000141,
+          "first_output_chunk_ms": 47.134399999999005,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 48.439399999999296,
+          "first_output_chunk_ms": 44.513999999999214,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 51.70300000000134,
+          "first_output_chunk_ms": 46.67380000000048,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 53.988400000002,
+          "first_output_chunk_ms": 49.51559999999881,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 46.92569999999978,
+          "first_output_chunk_ms": 42.45470000000205,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 10,
+            "directories_opened": 12,
+            "directories_pruned": 0,
+            "entries_inspected": 9486,
+            "candidate_files": 1280,
+            "metadata_calls": 3,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        }
+      ],
+      "compile_ns": 69700,
+      "engine": [
+        {
+          "elapsed_ns": 6570500,
+          "first_match_ns": 4962300,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 6841600,
+          "first_match_ns": 5308300,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 6792600,
+          "first_match_ns": 5150700,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 10034600,
+          "first_match_ns": 7427200,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 8381600,
+          "first_match_ns": 6523500,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 8224400,
+          "first_match_ns": 6211600,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 11786000,
+          "first_match_ns": 8609400,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 10425800,
+          "first_match_ns": 8085400,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        },
+        {
+          "elapsed_ns": 9738100,
+          "first_match_ns": 7433100,
+          "matches": 640,
+          "dirs_opened": 12,
+          "dirs_pruned": 0,
+          "entries_seen": 9486,
+          "metadata_calls": 3
+        }
+      ],
+      "summary": {
+        "cli_ms": 48.798399999999674,
+        "first_output_chunk_ms": 44.75730000000112,
+        "engine_ms": 8.3816,
+        "first_match_ms": 6.5235,
+        "dirs_opened": 12,
+        "entries_seen": 9486,
+        "metadata_calls": 3
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "overlap-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00",
+        "--search-path",
+        "packages/p00/src",
+        "--glob",
+        "**/*.rs"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 50.73519999999917,
+          "first_output_chunk_ms": 44.115200000000186,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 50.67900000000009,
+          "first_output_chunk_ms": 43.15289999999732,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 50.47810000000027,
+          "first_output_chunk_ms": 42.540100000001985,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 47.533800000001065,
+          "first_output_chunk_ms": 39.56840000000011,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 44.42229999999836,
+          "first_output_chunk_ms": 37.87510000000111,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 48.17659999999887,
+          "first_output_chunk_ms": 41.380799999999,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 46.89719999999943,
+          "first_output_chunk_ms": 39.47029999999722,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 47.53740000000107,
+          "first_output_chunk_ms": 39.52260000000388,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        },
+        {
+          "elapsed_ms": 47.89459999999963,
+          "first_output_chunk_ms": 40.775000000001455,
+          "stats": {
+            "matched": 640,
+            "directories_considered": 14,
+            "directories_opened": 14,
+            "directories_pruned": 0,
+            "entries_inspected": 1934,
+            "candidate_files": 1920,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "d9945632773078566b832e9dd765c4b6008960011dc47ed45e177297238a498a"
+        }
+      ],
+      "compile_ns": 79800,
+      "engine": [
+        {
+          "elapsed_ns": 3771100,
+          "first_match_ns": 503200,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3558200,
+          "first_match_ns": 324200,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3630200,
+          "first_match_ns": 340500,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3619100,
+          "first_match_ns": 328700,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3983300,
+          "first_match_ns": 350900,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 3625900,
+          "first_match_ns": 349100,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4127300,
+          "first_match_ns": 350800,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4570700,
+          "first_match_ns": 366200,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4269100,
+          "first_match_ns": 376000,
+          "matches": 640,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 1934,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 47.89459999999963,
+        "first_output_chunk_ms": 40.775000000001455,
+        "engine_ms": 3.7711,
+        "first_match_ms": 0.3508,
+        "dirs_opened": 14,
+        "entries_seen": 1934,
+        "metadata_calls": 4
+      },
+      "expected_matches": 640
+    },
+    {
+      "name": "filtered-combined",
+      "args": [
+        "--glob",
+        "packages/p00/src/**/*.rs",
+        "--glob",
+        "tools/cli/src/**/*.rs",
+        "--gitignore",
+        "--exclude",
+        "**/generated/**"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 57.993099999999686,
+          "first_output_chunk_ms": 56.19129999999859,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 53.465799999998126,
+          "first_output_chunk_ms": 51.64289999999892,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 62.222900000000664,
+          "first_output_chunk_ms": 60.41469999999754,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 59.68370000000141,
+          "first_output_chunk_ms": 57.197000000000116,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 59.527500000000146,
+          "first_output_chunk_ms": 57.49380000000019,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 57.27880000000005,
+          "first_output_chunk_ms": 54.852100000000064,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 58.44210000000021,
+          "first_output_chunk_ms": 56.26599999999962,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 58.23429999999644,
+          "first_output_chunk_ms": 55.838199999998324,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 60.4377999999997,
+          "first_output_chunk_ms": 58.29939999999624,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 41,
+            "directories_opened": 9,
+            "directories_pruned": 34,
+            "entries_inspected": 8877,
+            "candidate_files": 8830,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        }
+      ],
+      "compile_ns": 73700,
+      "engine": [
+        {
+          "elapsed_ns": 14208700,
+          "first_match_ns": 9507300,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 16444700,
+          "first_match_ns": 12856600,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 12510600,
+          "first_match_ns": 9021200,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 13431300,
+          "first_match_ns": 9594600,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 14735900,
+          "first_match_ns": 10062000,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 19808800,
+          "first_match_ns": 14321600,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 20105900,
+          "first_match_ns": 14309400,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 20162600,
+          "first_match_ns": 14296300,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 19546600,
+          "first_match_ns": 14282700,
+          "matches": 318,
+          "dirs_opened": 9,
+          "dirs_pruned": 34,
+          "entries_seen": 8877,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 58.44210000000021,
+        "first_output_chunk_ms": 56.26599999999962,
+        "engine_ms": 16.4447,
+        "first_match_ms": 12.8566,
+        "dirs_opened": 9,
+        "entries_seen": 8877,
+        "metadata_calls": 1
+      },
+      "expected_matches": 318
+    },
+    {
+      "name": "filtered-explicit-roots",
+      "args": [
+        "--search-path",
+        "packages/p00/src",
+        "--search-path",
+        "tools/cli/src",
+        "--glob",
+        "**/*.rs",
+        "--gitignore",
+        "--exclude",
+        "**/generated/**"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 47.711599999998725,
+          "first_output_chunk_ms": 45.21309999999721,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 44.41299999999683,
+          "first_output_chunk_ms": 42.55659999999989,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 44.49430000000211,
+          "first_output_chunk_ms": 41.79620000000068,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 48.011600000001636,
+          "first_output_chunk_ms": 45.21740000000136,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 42.73409999999785,
+          "first_output_chunk_ms": 40.66909999999916,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 55.35739999999714,
+          "first_output_chunk_ms": 52.991799999999785,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 50.930599999999686,
+          "first_output_chunk_ms": 48.34370000000126,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 50.059000000001106,
+          "first_output_chunk_ms": 47.76800000000003,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        },
+        {
+          "elapsed_ms": 46.18710000000283,
+          "first_output_chunk_ms": 43.734700000000885,
+          "stats": {
+            "matched": 318,
+            "directories_considered": 6,
+            "directories_opened": 4,
+            "directories_pruned": 4,
+            "entries_inspected": 647,
+            "candidate_files": 638,
+            "metadata_calls": 4,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1447ff2397e417afe2a78bdf8ae18a6fc961bf5f5f9be7a42b3477ca49a23d2a"
+        }
+      ],
+      "compile_ns": 92100,
+      "engine": [
+        {
+          "elapsed_ns": 4352000,
+          "first_match_ns": 1428600,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4645000,
+          "first_match_ns": 1734100,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4429400,
+          "first_match_ns": 1398600,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4384800,
+          "first_match_ns": 1443000,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4977200,
+          "first_match_ns": 1514600,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4375100,
+          "first_match_ns": 1449600,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4745000,
+          "first_match_ns": 1901700,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 4745800,
+          "first_match_ns": 1382200,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        },
+        {
+          "elapsed_ns": 6400400,
+          "first_match_ns": 1947100,
+          "matches": 318,
+          "dirs_opened": 4,
+          "dirs_pruned": 4,
+          "entries_seen": 647,
+          "metadata_calls": 4
+        }
+      ],
+      "summary": {
+        "cli_ms": 47.711599999998725,
+        "first_output_chunk_ms": 45.21309999999721,
+        "engine_ms": 4.645,
+        "first_match_ms": 1.4496,
+        "dirs_opened": 4,
+        "entries_seen": 647,
+        "metadata_calls": 4
+      },
+      "expected_matches": 318
+    },
+    {
+      "name": "broad-one-worker",
+      "args": [
+        "--glob",
+        "**/*"
+      ],
+      "cli": [
+        {
+          "elapsed_ms": 173.77739999999903,
+          "first_output_chunk_ms": 40.40940000000046,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 216.60090000000127,
+          "first_output_chunk_ms": 36.44390000000203,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 203.46979999999894,
+          "first_output_chunk_ms": 36.41869999999835,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 228.17280000000028,
+          "first_output_chunk_ms": 40.721300000001065,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 208.8125,
+          "first_output_chunk_ms": 36.67380000000048,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 211.66829999999754,
+          "first_output_chunk_ms": 36.643599999999424,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 207.20509999999922,
+          "first_output_chunk_ms": 38.69659999999931,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 198.72490000000107,
+          "first_output_chunk_ms": 37.005199999999604,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 208.37230000000272,
+          "first_output_chunk_ms": 41.00089999999909,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        }
+      ],
+      "compile_ns": 51800,
+      "engine": [
+        {
+          "elapsed_ns": 63025800,
+          "first_match_ns": 640100,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 49698400,
+          "first_match_ns": 640800,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 69575000,
+          "first_match_ns": 586400,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 61685700,
+          "first_match_ns": 853300,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 66069800,
+          "first_match_ns": 891100,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 72390800,
+          "first_match_ns": 679300,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 65548100,
+          "first_match_ns": 918100,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 49103300,
+          "first_match_ns": 545600,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 72385700,
+          "first_match_ns": 640800,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 208.37230000000272,
+        "first_output_chunk_ms": 37.005199999999604,
+        "engine_ms": 65.5481,
+        "first_match_ms": 0.6408,
+        "dirs_opened": 243,
+        "entries_seen": 39157,
+        "metadata_calls": 1
+      },
+      "expected_matches": 38912
+    },
+    {
+      "name": "broad-auto",
+      "args": [
+        "--glob",
+        "**/*"
+      ],
+      "threads": "0",
+      "cli": [
+        {
+          "elapsed_ms": 124.12909999999829,
+          "first_output_chunk_ms": 42.16309999999794,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 126.32099999999991,
+          "first_output_chunk_ms": 36.47279999999955,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 119.65980000000127,
+          "first_output_chunk_ms": 39.90810000000056,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 119.52919999999722,
+          "first_output_chunk_ms": 34.14259999999922,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 121.26619999999821,
+          "first_output_chunk_ms": 40.630799999999,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 133.69580000000133,
+          "first_output_chunk_ms": 43.96270000000004,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 103.1369999999988,
+          "first_output_chunk_ms": 33.21949999999924,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 126.01900000000023,
+          "first_output_chunk_ms": 41.33179999999993,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        },
+        {
+          "elapsed_ms": 119.87859999999637,
+          "first_output_chunk_ms": 42.43260000000009,
+          "stats": {
+            "matched": 38912,
+            "directories_considered": 243,
+            "directories_opened": 243,
+            "directories_pruned": 0,
+            "entries_inspected": 39157,
+            "candidate_files": 38912,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "160b91ed75e08707e2214d0c8fecbbab0f7e8cf4446c7a51792396a81eeeaa61"
+        }
+      ],
+      "compile_ns": 55600,
+      "engine": [
+        {
+          "elapsed_ns": 28149300,
+          "first_match_ns": 1108900,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 28019900,
+          "first_match_ns": 1004800,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 30156600,
+          "first_match_ns": 963300,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 30844500,
+          "first_match_ns": 1346300,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 29642700,
+          "first_match_ns": 1478000,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 30331700,
+          "first_match_ns": 913200,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 30993100,
+          "first_match_ns": 1310500,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 32282800,
+          "first_match_ns": 1327500,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 31688000,
+          "first_match_ns": 1372500,
+          "matches": 38912,
+          "dirs_opened": 243,
+          "dirs_pruned": 0,
+          "entries_seen": 39157,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 121.26619999999821,
+        "first_output_chunk_ms": 40.630799999999,
+        "engine_ms": 30.3317,
+        "first_match_ms": 1.3105,
+        "dirs_opened": 243,
+        "entries_seen": 39157,
+        "metadata_calls": 1
+      },
+      "expected_matches": 38912
+    },
+    {
+      "name": "first-ten-workers-1",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "1",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 53.447699999996985,
+          "first_output_chunk_ms": 51.034499999997934,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 42.29349999999977,
+          "first_output_chunk_ms": 40.046800000000076,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 45.43210000000181,
+          "first_output_chunk_ms": 42.938500000000204,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 50.79650000000038,
+          "first_output_chunk_ms": 47.92420000000129,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 48.121399999999994,
+          "first_output_chunk_ms": 46.12439999999697,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 48.068599999998696,
+          "first_output_chunk_ms": 45.57259999999951,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 54.027099999999336,
+          "first_output_chunk_ms": 51.403699999998935,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 48.77810000000318,
+          "first_output_chunk_ms": 46.74399999999878,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        },
+        {
+          "elapsed_ms": 42.40110000000277,
+          "first_output_chunk_ms": 40.65520000000106,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 4,
+            "directories_opened": 4,
+            "directories_pruned": 0,
+            "entries_inspected": 8216,
+            "candidate_files": 8211,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "611cfb66485711256e2ba273ba0b4dc49a31b1e9a95688ca53d1e5388f24d74e"
+        }
+      ],
+      "compile_ns": 66100,
+      "engine": [
+        {
+          "elapsed_ns": 5603200,
+          "first_match_ns": 5562700,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5353400,
+          "first_match_ns": 5312300,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5730100,
+          "first_match_ns": 5680200,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 5929600,
+          "first_match_ns": 5880800,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7349100,
+          "first_match_ns": 7259300,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8593500,
+          "first_match_ns": 8522400,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8539200,
+          "first_match_ns": 8471200,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 9006500,
+          "first_match_ns": 8928400,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8650300,
+          "first_match_ns": 8577700,
+          "matches": 10,
+          "dirs_opened": 4,
+          "dirs_pruned": 0,
+          "entries_seen": 8216,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 48.121399999999994,
+        "first_output_chunk_ms": 46.12439999999697,
+        "engine_ms": 7.3491,
+        "first_match_ms": 7.2593,
+        "dirs_opened": 4,
+        "entries_seen": 8216,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    },
+    {
+      "name": "first-ten-workers-4",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "4",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 46.800200000001496,
+          "first_output_chunk_ms": 44.54170000000158,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 10,
+            "directories_opened": 10,
+            "directories_pruned": 0,
+            "entries_inspected": 4556,
+            "candidate_files": 4533,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 46.425200000001496,
+          "first_output_chunk_ms": 43.84320000000298,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4485,
+            "candidate_files": 4462,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 42.77070000000094,
+          "first_output_chunk_ms": 40.44800000000032,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 8,
+            "directories_opened": 8,
+            "directories_pruned": 0,
+            "entries_inspected": 4198,
+            "candidate_files": 4180,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 47.818299999999,
+          "first_output_chunk_ms": 45.027099999999336,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4440,
+            "candidate_files": 4417,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "3fffb08097b656174259636b04434f78b2c185c45e96ebaa83b137efccfb4ba7"
+        },
+        {
+          "elapsed_ms": 45.90599999999904,
+          "first_output_chunk_ms": 43.325300000000425,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4322,
+            "candidate_files": 4299,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 46.45280000000275,
+          "first_output_chunk_ms": 44.0596000000005,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4327,
+            "candidate_files": 4304,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        },
+        {
+          "elapsed_ms": 46.85420000000158,
+          "first_output_chunk_ms": 44.32840000000215,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4788,
+            "candidate_files": 4765,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f54de969c80b10e65e058e8c35462d6cdb500e5a10edf4759dea60e049fbf517"
+        },
+        {
+          "elapsed_ms": 45.589599999999336,
+          "first_output_chunk_ms": 43.02429999999731,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4826,
+            "candidate_files": 4803,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "5ac0501026b8a74e16a5a2c93408f98775679de66b801aef382b9a5ac9138548"
+        },
+        {
+          "elapsed_ms": 42.787899999995716,
+          "first_output_chunk_ms": 40.53280000000086,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 9,
+            "directories_opened": 9,
+            "directories_pruned": 0,
+            "entries_inspected": 4409,
+            "candidate_files": 4386,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "e88680b3fd833c0515833ce16a149aa15e0144133378c4a454a069d7ecba765f"
+        }
+      ],
+      "compile_ns": 53400,
+      "engine": [
+        {
+          "elapsed_ns": 6843200,
+          "first_match_ns": 6366600,
+          "matches": 10,
+          "dirs_opened": 9,
+          "dirs_pruned": 0,
+          "entries_seen": 4191,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7343700,
+          "first_match_ns": 6684500,
+          "matches": 10,
+          "dirs_opened": 9,
+          "dirs_pruned": 0,
+          "entries_seen": 4240,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6847700,
+          "first_match_ns": 6469900,
+          "matches": 10,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 4203,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6893500,
+          "first_match_ns": 6531000,
+          "matches": 10,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 4193,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6893900,
+          "first_match_ns": 6223500,
+          "matches": 10,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 4187,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6516800,
+          "first_match_ns": 6003300,
+          "matches": 10,
+          "dirs_opened": 7,
+          "dirs_pruned": 0,
+          "entries_seen": 4193,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6944100,
+          "first_match_ns": 6693400,
+          "matches": 10,
+          "dirs_opened": 8,
+          "dirs_pruned": 0,
+          "entries_seen": 4237,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7408700,
+          "first_match_ns": 6969800,
+          "matches": 10,
+          "dirs_opened": 9,
+          "dirs_pruned": 0,
+          "entries_seen": 4482,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 6827000,
+          "first_match_ns": 6476800,
+          "matches": 10,
+          "dirs_opened": 9,
+          "dirs_pruned": 0,
+          "entries_seen": 4366,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 46.425200000001496,
+        "first_output_chunk_ms": 43.84320000000298,
+        "engine_ms": 6.8935,
+        "first_match_ms": 6.4768,
+        "dirs_opened": 8,
+        "entries_seen": 4203,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    },
+    {
+      "name": "first-ten-workers-0",
+      "args": [
+        "--glob",
+        "**/*.rs",
+        "--limit",
+        "10"
+      ],
+      "threads": "0",
+      "limit": 10,
+      "cli": [
+        {
+          "elapsed_ms": 45.522799999998824,
+          "first_output_chunk_ms": 42.19670000000042,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4637,
+            "candidate_files": 4609,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "687034ecc4a4f458a4271aa0cec467d65362fbc55c0f65bbe987cc6be7a2900f"
+        },
+        {
+          "elapsed_ms": 48.10190000000148,
+          "first_output_chunk_ms": 45.294999999998254,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4627,
+            "candidate_files": 4599,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "926dad6f36524ae0546df2b6aac64c5a39e7fb8d3ed0feac9baf9f6d15a1f8cc"
+        },
+        {
+          "elapsed_ms": 44.65640000000349,
+          "first_output_chunk_ms": 42.415500000002794,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 16,
+            "directories_opened": 16,
+            "directories_pruned": 0,
+            "entries_inspected": 4286,
+            "candidate_files": 4263,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "8a13b43710419c7c83e447154d8be1ba9c748ebfea4e89eb9a13f7ec0b38cf9c"
+        },
+        {
+          "elapsed_ms": 44.81790000000183,
+          "first_output_chunk_ms": 42.42900000000009,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4467,
+            "candidate_files": 4439,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "53c1ab3b54c4533e58b4b652a289f4bad774b2b792d637fa2f3bc44580f206c4"
+        },
+        {
+          "elapsed_ms": 48.35559999999896,
+          "first_output_chunk_ms": 45.20809999999983,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4603,
+            "candidate_files": 4575,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "3507b85954fab2f047ff0852290c245da761e01c3ee58f487370c29c3fbec8ea"
+        },
+        {
+          "elapsed_ms": 47.449099999998,
+          "first_output_chunk_ms": 44.67369999999937,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4657,
+            "candidate_files": 4629,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "3507b85954fab2f047ff0852290c245da761e01c3ee58f487370c29c3fbec8ea"
+        },
+        {
+          "elapsed_ms": 47.223799999999756,
+          "first_output_chunk_ms": 44.926900000002206,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 19,
+            "directories_opened": 19,
+            "directories_pruned": 0,
+            "entries_inspected": 4551,
+            "candidate_files": 4522,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "1740e2de2bdf511aecc9f788523bb1952b22d415dff6a81d921f5ac6659a4bae"
+        },
+        {
+          "elapsed_ms": 44.73700000000099,
+          "first_output_chunk_ms": 42.5570000000007,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4630,
+            "candidate_files": 4602,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "b68a71dd06d25aba7cbe90847bc94acdb8376ae94fb4e08b912fbff483135224"
+        },
+        {
+          "elapsed_ms": 44.96860000000015,
+          "first_output_chunk_ms": 43.02070000000094,
+          "stats": {
+            "matched": 10,
+            "directories_considered": 18,
+            "directories_opened": 18,
+            "directories_pruned": 0,
+            "entries_inspected": 4768,
+            "candidate_files": 4739,
+            "metadata_calls": 1,
+            "filesystem_errors": 0
+          },
+          "output_sha256": "f979b3f9990f1b2cc1c3abfab0679b3cb97f954a599884ec466ebf5aff9a1ac7"
+        }
+      ],
+      "compile_ns": 52800,
+      "engine": [
+        {
+          "elapsed_ns": 8002500,
+          "first_match_ns": 6859700,
+          "matches": 10,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 4269,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7693600,
+          "first_match_ns": 6695800,
+          "matches": 10,
+          "dirs_opened": 17,
+          "dirs_pruned": 0,
+          "entries_seen": 4365,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8065500,
+          "first_match_ns": 7222400,
+          "matches": 10,
+          "dirs_opened": 18,
+          "dirs_pruned": 0,
+          "entries_seen": 4692,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7403800,
+          "first_match_ns": 6356700,
+          "matches": 10,
+          "dirs_opened": 18,
+          "dirs_pruned": 0,
+          "entries_seen": 4254,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7578000,
+          "first_match_ns": 6498200,
+          "matches": 10,
+          "dirs_opened": 16,
+          "dirs_pruned": 0,
+          "entries_seen": 4197,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8318400,
+          "first_match_ns": 7407500,
+          "matches": 10,
+          "dirs_opened": 18,
+          "dirs_pruned": 0,
+          "entries_seen": 4926,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8029200,
+          "first_match_ns": 7126000,
+          "matches": 10,
+          "dirs_opened": 19,
+          "dirs_pruned": 0,
+          "entries_seen": 4684,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 7742600,
+          "first_match_ns": 6826200,
+          "matches": 10,
+          "dirs_opened": 14,
+          "dirs_pruned": 0,
+          "entries_seen": 4433,
+          "metadata_calls": 1
+        },
+        {
+          "elapsed_ns": 8288000,
+          "first_match_ns": 7350500,
+          "matches": 10,
+          "dirs_opened": 18,
+          "dirs_pruned": 0,
+          "entries_seen": 4227,
+          "metadata_calls": 1
+        }
+      ],
+      "summary": {
+        "cli_ms": 45.522799999998824,
+        "first_output_chunk_ms": 43.02070000000094,
+        "engine_ms": 8.0025,
+        "first_match_ms": 6.8597,
+        "dirs_opened": 18,
+        "entries_seen": 4365,
+        "metadata_calls": 1
+      },
+      "expected_matches": 10
+    }
+  ]
+}
