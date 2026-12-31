@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="bc-install-window">
             <div className="bc-install-window-bar">
               <span className="bc-window-controls" aria-hidden="true"><i /><i /><i /></span>
-              <span>install · branchcut v0.4.0</span>
+              <span>install · branchcut v0.4.1</span>
               <b>ready</b>
             </div>
             <InstallTabs />

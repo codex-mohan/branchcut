@@ -53,7 +53,7 @@ curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/codex-mo
 **Cargo:**
 
 ```sh
-cargo install --locked --git https://github.com/codex-mohan/branchcut.git
+cargo install --locked branchcut --version 0.4.1
 ```
 
 Verify the command is available:

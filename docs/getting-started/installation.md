@@ -35,7 +35,8 @@ Open [GitHub Releases](https://github.com/codex-mohan/branchcut/releases/latest)
 | Method | Best for | Requires a checkout? | Upgrade method |
 |---|---|:---:|---|
 | Platform bootstrap | Clean Windows, Linux, or macOS setup | No | Re-run the platform command |
-| `cargo install --git` | Users who already have Rust and Cargo | No | Re-run with `--force` |
+| `cargo install branchcut` | Install a published version with Rust and Cargo | No | Install the newer version |
+| `cargo install --git` | Build a Git revision | No | Re-run with `--force` |
 | Checkout installer | Contributors working inside the repository | Yes | Update the checkout and re-run |
 | `cargo build --release` | Testing or portable/manual copies | Yes | Rebuild and replace manually |
 
@@ -76,7 +77,13 @@ Review the [POSIX installer](https://github.com/codex-mohan/branchcut/blob/maste
 
 ## Direct Cargo install with an existing Rust toolchain
 
-This method does not require cloning the repository:
+Install the published release from crates.io without cloning:
+
+```bash
+cargo install --locked branchcut --version 0.4.1
+```
+
+To build directly from Git instead:
 
 ```bash
 cargo install --locked --git https://github.com/codex-mohan/branchcut.git
@@ -221,7 +228,7 @@ PowerShell example:
 branchcut --cwd C:\path\to\project --glob "**/*.rs" --first
 ```
 
-The version command prints the installed version, for example `branchcut 0.4.0` for the v0.4.0 archive. The final command should print at most one matching Rust path and exit successfully.
+The version command prints the installed version, for example `branchcut 0.4.1` for the v0.4.1 archive. The final command should print at most one matching Rust path and exit successfully.
 
 ## Upgrade
 

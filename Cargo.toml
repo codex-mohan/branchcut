@@ -1,9 +1,12 @@
 [package]
 name = "branchcut"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 description = "Find files and search their contents with globs, ignore rules, and metadata filters"
 license = "MIT"
+repository = "https://github.com/codex-mohan/branchcut"
+homepage = "https://codex-mohan.github.io/branchcut/"
+documentation = "https://docs.rs/branchcut"
 
 [features]
 default = ["full"]
