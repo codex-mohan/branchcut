@@ -22,7 +22,7 @@ The [feature reference](../reference/feature-status.md) covers the published CLI
 | Parallel traversal | Implemented | Bounded workers, streaming coordinator, sequential compatibility fallback |
 | Performance work | Measured on Windows | Raw results and losses retained; broader platforms remain separate evidence |
 | Cross-platform confidence | Native CI passes | [Windows, Linux and Intel macOS](https://github.com/codex-mohan/branchcut/actions/runs/44349839187); release artifact builds remain separate gates |
-| Release artifacts and packaging | [v0.4.1 published](https://github.com/codex-mohan/branchcut/releases/tag/v0.4.1) | Four target archives with SHA-256 checksums and regex in the default CLI |
+| Release artifacts and packaging | [Latest published release](https://github.com/codex-mohan/branchcut/releases/latest) | Four target archives with SHA-256 checksums and regex in the default CLI |
 
 ## Completed foundations
 

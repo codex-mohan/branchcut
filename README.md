@@ -34,7 +34,7 @@ The default CLI includes regex support. The core engine uses only the Rust stand
 
 ## Installation
 
-Download the archive for your system from [GitHub Releases](https://github.com/codex-mohan/branchcut/releases/latest), verify it against `SHA256SUMS`, extract it, and put the executable on your `PATH`. Prebuilt binaries do not require Rust or Cargo. The v0.3.0 archive used `branchcut-regex` for regex. The current source and new release workflow include regex in `branchcut`. See the [archive instructions](docs/contributing/releases.md#verify-and-install-an-archive).
+Download the archive for your system from [GitHub Releases](https://github.com/codex-mohan/branchcut/releases/latest), verify it against `SHA256SUMS`, extract it, and put the executable on your `PATH`. Prebuilt binaries do not require Rust or Cargo. Since v0.4.0, release archives include regex support in `branchcut`; v0.3.0 used a separate `branchcut-regex` executable. See the [archive instructions](docs/contributing/releases.md#verify-and-install-an-archive).
 
 The script installers can bootstrap Rust when Cargo is missing. Direct Cargo installation requires an existing Rust toolchain. Each method builds Branchcut from source:
 
@@ -53,7 +53,7 @@ curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/codex-mo
 **Cargo:**
 
 ```sh
-cargo install --locked branchcut --version 0.4.1
+cargo install --locked branchcut --version 0.4.2
 ```
 
 Verify the command is available:

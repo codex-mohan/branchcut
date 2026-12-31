@@ -51,7 +51,7 @@ rustc --version
 cargo --version
 ```
 
-Branchcut uses Rust edition 2024. Development and release gates have been exercised with Rust 1.96.0.
+Branchcut uses Rust edition 2024. Local validation uses Rust 1.96.0, while CI tracks current stable Rust.
 
 If `cargo` is not recognized after installing Rust, restart the terminal before changing `PATH` manually.
 
@@ -80,7 +80,7 @@ Review the [POSIX installer](https://github.com/codex-mohan/branchcut/blob/maste
 Install the published release from crates.io without cloning:
 
 ```bash
-cargo install --locked branchcut --version 0.4.1
+cargo install --locked branchcut --version 0.4.2
 ```
 
 To build directly from Git instead:
@@ -228,7 +228,7 @@ PowerShell example:
 branchcut --cwd C:\path\to\project --glob "**/*.rs" --first
 ```
 
-The version command prints the installed version, for example `branchcut 0.4.1` for the v0.4.1 archive. The final command should print at most one matching Rust path and exit successfully.
+The version command prints the installed version, for example `branchcut 0.4.2` for the v0.4.2 archive. The final command should print at most one matching Rust path and exit successfully.
 
 ## Upgrade
 

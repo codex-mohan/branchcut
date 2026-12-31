@@ -6,7 +6,14 @@ icon: Braces
 
 The command-line adapter is built on the `branchcut` library. The same typed query and traversal API is available to Rust applications without shelling out.
 
-The package is not yet published to crates.io. From a checkout, add a local path dependency to the consuming package:
+The `branchcut` library is published on crates.io. To use the latest published release, add it to the consuming package:
+
+```toml
+[dependencies]
+branchcut = { version = "0.4", default-features = false }
+```
+
+To work against this source checkout instead, use a local path dependency:
 
 ```toml
 [dependencies]

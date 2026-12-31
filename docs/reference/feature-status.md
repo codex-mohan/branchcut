@@ -36,7 +36,7 @@ This page covers the current source checkout. See the [roadmap](../project/roadm
 | Errors | Invalid query diagnostics; reported best-effort traversal errors; strict failure mode; failing commands fail the query; broken output pipes end quietly |
 | Statistics | Matches, opened/considered/pruned directories, entries, candidates, metadata calls, filesystem errors, content files/bytes/binary skips, elapsed time |
 | Library | Typed reusable queries; path/metadata visitors; sequential/parallel/cancellable execution; multi-root unions; filesystem-independent PathMatcher with matching input IDs; path escaping; reports and candidate explanations |
-| Native SDKs | Source builds for [Python](https://github.com/codex-mohan/branchcut/tree/v0.4.1/bindings/python) and [JavaScript/TypeScript](https://github.com/codex-mohan/branchcut/tree/v0.4.1/bindings/node) expose reusable queries and streaming paths; Windows x64 verified |
+| Native SDKs | Source builds for [Python](https://github.com/codex-mohan/branchcut/tree/master/bindings/python) and [JavaScript/TypeScript](https://github.com/codex-mohan/branchcut/tree/master/bindings/node) expose reusable queries and streaming paths; Windows x64 verified |
 | Structure | Standard-library engine and minimal CLI build; the default CLI adds regex; SDK adapters have their own dependencies |
 | Planner | Shared pattern states; case-sensitive common-literal-root narrowing; positive/exclusion/ignore/depth pruning; type/extension/name checks before requested metadata |
 

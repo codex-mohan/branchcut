@@ -58,9 +58,9 @@ export default function HomePage() {
             <span>Skip the work.</span>
           </h1>
           <p>
-            Find files and search their contents from the terminal. Branchcut
-            compiles globs, ignore rules, and filters into a query that can skip
-            directories before opening them.
+            Branchcut is a filesystem query engine for the terminal. It compiles
+            globs, ignore rules, metadata filters, and stopping conditions into
+            one traversal plan that can skip directories before opening them.
           </p>
           <div className="bc-hero-actions">
             <Link className="bc-primary-action" href="/docs/getting-started/installation">
@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="bc-install-window">
             <div className="bc-install-window-bar">
               <span className="bc-window-controls" aria-hidden="true"><i /><i /><i /></span>
-              <span>install · branchcut v0.4.1</span>
+              <span>install · branchcut</span>
               <b>ready</b>
             </div>
             <InstallTabs />

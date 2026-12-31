@@ -552,7 +552,7 @@ impl<W: Write> Output<W> {
     fn output_path<'a>(&self, path: &'a Path) -> Cow<'a, Path> {
         self.absolute_root
             .as_ref()
-            .map_or_else(|| Cow::Borrowed(path), |root| Cow::Owned(root.join(path)))
+            .map_or(Cow::Borrowed(path), |root| Cow::Owned(root.join(path)))
     }
 
     fn queue_batch(&mut self, path: PathBuf) -> io::Result<()> {

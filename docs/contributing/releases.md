@@ -26,13 +26,13 @@ git tag v0.3.0
 git push origin v0.3.0
 ```
 
-The workflow only runs for pushed `v*` tags. It rejects tags that do not match `Cargo.toml`, validates the native toolchain or the explicitly supported Intel-to-ARM macOS cross-build, and waits for all platform jobs to pass before publishing. The build matrix runs `cargo fmt -- --check`, `cargo test --locked`, and `cargo clippy --locked --all-targets -- -D warnings` before each release build; the ARM job also checks target-specific source and tests. The optional regex package runs its own formatting, test, and Clippy checks, and both executables are built for each target. Native packaging jobs smoke-test literal and regex content search and regex filename selection before creating archives. The GitHub release is created with the four archives, checksums, and prepared release notes only after every build succeeds.
+The workflow only runs for pushed `v*` tags. It rejects tags that do not match `Cargo.toml`, validates the native toolchain or the explicitly supported Intel-to-ARM macOS cross-build, and waits for all platform jobs to pass before publishing. The build matrix runs `cargo fmt -- --check`, `cargo test --locked`, and `cargo clippy --locked --all-targets -- -D warnings` before each release build; the ARM job also checks target-specific source and tests. Each build also runs the dependency-free test suite, and only the default `branchcut` executable is packaged. Native packaging jobs smoke-test literal content search, regex content search, and regex filename selection before creating archives. The GitHub release is created with the four archives, checksums, and prepared release notes only after every build succeeds.
 
 Do not move or reuse a version tag. A transient runner or environment failure can be retried against the same tagged revision. Source or workflow corrections require a new version and tag; rerunning an old tag does not include later source changes.
 
 ## Publish the matching crate
 
-Use the same clean tagged checkout for both distributions. Run cargo publish --dry-run --locked before tagging and verify the package; after the GitHub release matrix passes, run cargo publish --locked from that exact commit (with the authorized crates.io credential). Verify the published crate's .cargo_vcs_info.json SHA matches the GitHub tag and smoke-test a pinned Cargo install. Never publish a second source revision under the same version.
+Use the same clean tagged checkout for both distributions. Run `cargo publish --dry-run --locked` before tagging and verify the package; after the GitHub release matrix passes, run `cargo publish --locked` from that exact commit (with the authorized crates.io credential). Verify the published crate's .cargo_vcs_info.json SHA matches the GitHub tag and smoke-test a pinned Cargo install. Never publish a second source revision under the same version.
 
 ## Verify and install an archive
 
@@ -62,9 +62,9 @@ Extract the archive and place `branchcut` (or `branchcut.exe`) in a directory on
 ## Release checklist
 
 - Update `Cargo.toml` and `Cargo.lock` together when the package version changes.
-- Run the format, test, and Clippy gates locally.
+- Run the format, default and dependency-free test suites, and both Clippy gates locally.
 - Review `RELEASE_NOTES.md` before tagging and verify the published notes afterward.
 - Download the platform archive, verify its checksum, and run the executable.
-- Confirm the optional integration usage and third-party license notices are included.
+- Confirm the third-party license notices for the default regex dependency tree are included.
 - Confirm the four target assets and `SHA256SUMS` appear in the release.
 - Confirm the crates.io package and GitHub tag identify the same source commit.

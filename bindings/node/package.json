@@ -1,6 +1,6 @@
 {
   "name": "@branchcut/node",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Native Node.js bindings for Branchcut filesystem queries",
   "license": "MIT",
   "engines": { "node": ">=18" },

@@ -1,6 +1,6 @@
 [package]
 name = "branchcut"
-version = "0.4.1"
+version = "0.4.2"
 edition = "2024"
 description = "Find files and search their contents with globs, ignore rules, and metadata filters"
 license = "MIT"
